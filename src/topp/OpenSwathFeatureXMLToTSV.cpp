@@ -346,19 +346,19 @@ protected:
 
   void registerOptionsAndFlags_() override
   {
-    registerInputFileList_("in", "<files>", StringList(), "Input files separated by blank");
+    registerInputFileList_("in", "<files>", StringList(), "Input files separated by blank", "Input file");
     setValidFormats_("in", ListUtils::create<std::string>("featureXML"));
 
-    registerInputFile_("tr", "<file>", "", "TraML transition file");
+    registerInputFile_("tr", "<file>", "", "TraML transition file", "Transition");
     setValidFormats_("tr", ListUtils::create<std::string>("traML"));
-    //registerStringOption_("main_var_name","<varname>","xx_lda_prelim_score","Name of the main variable", false);
+    //registerStringOption_("main_var_name","<varname>","xx_lda_prelim_score","Name of the main variable", "Main variable name", false);
 
-    registerOutputFile_("out", "<file>", "", "tsv output file (mProphet compatible)");
+    registerOutputFile_("out", "<file>", "", "tsv output file (mProphet compatible)", "Output file");
     setValidFormats_("out", ListUtils::create<std::string>("csv"));
 
-    registerFlag_("short_format", "Whether to write short (one peptide per line) or long format (one transition per line).");
+    registerFlag_("short_format", "Whether to write short (one peptide per line) or long format (one transition per line).", "Short format");
 
-    registerStringOption_("best_scoring_peptide", "<varname>", "", "If only the best scoring feature per peptide should be printed, give the variable name", false);
+    registerStringOption_("best_scoring_peptide", "<varname>", "", "If only the best scoring feature per peptide should be printed, give the variable name", "Best scoring peptide", false);
   }
 
   void write_out_body(std::ostream &os, FeatureMap &feature_map,

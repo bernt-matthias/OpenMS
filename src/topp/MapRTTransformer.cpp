@@ -90,16 +90,16 @@ protected:
   {
     std::string file_formats = "mzML,featureXML,featureparquet,consensusXML,consensusparquet,idXML,idparquet";
     // "in" is not required, in case we only want to invert a transformation:
-    registerInputFile_("in", "<file>", "", "Input file to transform (separated by blanks)", false);
+    registerInputFile_("in", "<file>", "", "Input file to transform (separated by blanks)", "Input file", false);
     setValidFormats_("in", ListUtils::create<std::string>(file_formats));
-    registerOutputFile_("out", "<file>", "", "Output file (same file type as 'in'). This option or 'trafo_out' has to be provided; they can be used together.", false);
+    registerOutputFile_("out", "<file>", "", "Output file (same file type as 'in'). This option or 'trafo_out' has to be provided; they can be used together.", "Output file", false);
     setValidFormats_("out", ListUtils::create<std::string>(file_formats));
-    registerInputFile_("trafo_in", "<file>", "", "Transformation to apply");
+    registerInputFile_("trafo_in", "<file>", "", "Transformation to apply", "Transform input");
     setValidFormats_("trafo_in", ListUtils::create<std::string>("trafoXML"));
-    registerOutputFile_("trafo_out", "<file>", "", "Transformation output file. This option or 'out' has to be provided; they can be used together.", false);
+    registerOutputFile_("trafo_out", "<file>", "", "Transformation output file. This option or 'out' has to be provided; they can be used together.", "Transform output", false);
     setValidFormats_("trafo_out", ListUtils::create<std::string>("trafoXML"));
-    registerFlag_("invert", "Invert transformation (approximatively) before applying it");
-    registerFlag_("store_original_rt", "Store the original retention times (before transformation) as meta data in the output file");
+    registerFlag_("invert", "Invert transformation (approximatively) before applying it", "Invert transform");
+    registerFlag_("store_original_rt", "Store the original retention times (before transformation) as meta data in the output file", "Store original RT");
     addEmptyLine_();
 
     registerSubsection_("model", "Options to control the modeling of retention time transformations from data");

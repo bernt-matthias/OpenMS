@@ -100,30 +100,30 @@ public:
 protected:
   void registerOptionsAndFlags_() override
   {
-    registerInputFileList_("in", "<files>", StringList(), "Identifications with q-values (as main score or 'q-value' meta value). Each file is evaluated on its own and all files together.");
+    registerInputFileList_("in", "<files>", StringList(), "Identifications with q-values (as main score or 'q-value' meta value). Each file is evaluated on its own and all files together.", "Input file");
     setValidFormats_("in", {"idXML", "idparquet"});
-    registerOutputFile_("out", "<file>", "", "Optional tab-separated output (one row per file name, class and threshold).", false);
+    registerOutputFile_("out", "<file>", "", "Optional tab-separated output (one row per file name, class and threshold).", "Output file", false);
     setValidFormats_("out", {"tsv"});
-    registerInputFile_("database", "<file>", "", "Searched database (target + entrapment, decoys are skipped). Used to compute T/E (if not given, 'te_ratio' is used), to count an entrapment PSM whose sequence is also a target peptide with I = L as target, and to pair entrapment with target peptides for 'paired_fdp'.", false);
+    registerInputFile_("database", "<file>", "", "Searched database (target + entrapment, decoys are skipped). Used to compute T/E (if not given, 'te_ratio' is used), to count an entrapment PSM whose sequence is also a target peptide with I = L as target, and to pair entrapment with target peptides for 'paired_fdp'.", "Database", false);
     setValidFormats_("database", {"fasta"});
-    registerDoubleOption_("te_ratio", "<ratio>", 1.0, "Ratio of searchable target to entrapment peptides (used if no 'database' is given).", false);
+    registerDoubleOption_("te_ratio", "<ratio>", 1.0, "Ratio of searchable target to entrapment peptides (used if no 'database' is given).", "Peptide target/entrapment", false);
     setMinFloat_("te_ratio", 0.0);
-    registerDoubleOption_("protein_te_ratio", "<ratio>", 1.0, "Ratio of target to entrapment proteins, for the protein levels (used if no 'database' is given).", false);
+    registerDoubleOption_("protein_te_ratio", "<ratio>", 1.0, "Ratio of target to entrapment proteins, for the protein levels (used if no 'database' is given).", "Protein target/entrapment ratio", false);
     setMinFloat_("protein_te_ratio", 0.0);
-    registerStringOption_("entrapment_string", "<string>", "ENTRAP_", "Accession prefix of entrapment proteins.", false);
-    registerStringOption_("decoy_string", "<string>", "DECOY_", "Decoy string of the database. Decoy proteins are skipped when computing T/E, and a hit counts as entrapment if all its non-decoy proteins are entrapment.", false);
-    registerStringOption_("decoy_string_position", "<choice>", "prefix", "Is 'decoy_string' a prefix or a suffix?", false);
+    registerStringOption_("entrapment_string", "<string>", "ENTRAP_", "Accession prefix of entrapment proteins.", "Entrapment string", false);
+    registerStringOption_("decoy_string", "<string>", "DECOY_", "Decoy string of the database. Decoy proteins are skipped when computing T/E, and a hit counts as entrapment if all its non-decoy proteins are entrapment.", "Decoy string", false);
+    registerStringOption_("decoy_string_position", "<choice>", "prefix", "Is 'decoy_string' a prefix or a suffix?", "Decoy string position", false);
     setValidStrings_("decoy_string_position", {"prefix", "suffix"});
-    registerDoubleList_("q_value", "<thresholds>", {0.01}, "q-value thresholds at which to report.", false);
-    registerStringOption_("class_meta_value", "<name>", "", "Also report per value of this peptide hit meta value.", false);
-    registerStringOption_("enzyme", "<enzyme>", "Trypsin", "Enzyme for the in-silico digestion used to compute T/E.", false, true);
-    registerIntOption_("missed_cleavages", "<num>", 2, "Missed cleavages for the T/E digestion.", false, true);
+    registerDoubleList_("q_value", "<thresholds>", {0.01}, "q-value thresholds at which to report.", "q-value threshold", false);
+    registerStringOption_("class_meta_value", "<name>", "", "Also report per value of this peptide hit meta value.", "Class metadata value", false);
+    registerStringOption_("enzyme", "<enzyme>", "Trypsin", "Enzyme for the in-silico digestion used to compute T/E.", "Enzyme", false, true);
+    registerIntOption_("missed_cleavages", "<num>", 2, "Missed cleavages for the T/E digestion.", "Missed cleavages", false, true);
     setMinInt_("missed_cleavages", 0);
-    registerIntOption_("min_length", "<num>", 7, "Minimum peptide length for the T/E digestion.", false, true);
+    registerIntOption_("min_length", "<num>", 7, "Minimum peptide length for the T/E digestion.", "Min length", false, true);
     setMinInt_("min_length", 1);
-    registerIntOption_("max_length", "<num>", 40, "Maximum peptide length for the T/E digestion.", false, true);
+    registerIntOption_("max_length", "<num>", 40, "Maximum peptide length for the T/E digestion.", "Max length", false, true);
     setMinInt_("max_length", 1);
-    registerStringOption_("score_meta_value", "<name>", "", "Peptide hit meta value (higher is better) that ranks peptides with equal q-values against their paired target for 'paired_fdp'. Empty: ties count against the FDP.", false, true);
+    registerStringOption_("score_meta_value", "<name>", "", "Peptide hit meta value (higher is better) that ranks peptides with equal q-values against their paired target for 'paired_fdp'. Empty: ties count against the FDP.", "Score metadata value", false, true);
   }
 
   ExitCodes main_(int, const char**) override

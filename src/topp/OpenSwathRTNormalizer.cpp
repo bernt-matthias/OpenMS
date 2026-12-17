@@ -78,22 +78,22 @@ protected:
 
   void registerOptionsAndFlags_() override
   {
-    registerInputFileList_("in", "<files>", StringList(), "Input files separated by blank");
+    registerInputFileList_("in", "<files>", StringList(), "Input files separated by blank", "Input file");
     setValidFormats_("in", ListUtils::create<std::string>("mzML"));
 
-    registerInputFile_("tr", "<file>", "", "transition file with the RT peptides ('TraML' or 'csv')");
+    registerInputFile_("tr", "<file>", "", "transition file with the RT peptides ('TraML' or 'csv')", "Transition");
     setValidFormats_("tr", ListUtils::create<std::string>("csv,traML"));
     
-    registerOutputFile_("out", "<file>", "", "output file");
+    registerOutputFile_("out", "<file>", "", "output file", "Output file");
     setValidFormats_("out", ListUtils::create<std::string>("trafoXML"));
 
-    registerInputFile_("rt_norm", "<file>", "", "RT normalization file (how to map the RTs of this run to the ones stored in the library)", false);
+    registerInputFile_("rt_norm", "<file>", "", "RT normalization file (how to map the RTs of this run to the ones stored in the library)", "RT normalization", false);
     setValidFormats_("rt_norm", ListUtils::create<std::string>("trafoXML"));
 
-    registerDoubleOption_("min_rsq", "<double>", 0.95, "Minimum r-squared of RT peptides regression", false);
-    registerDoubleOption_("min_coverage", "<double>", 0.6, "Minimum relative amount of RT peptides to keep", false);
+    registerDoubleOption_("min_rsq", "<double>", 0.95, "Minimum r-squared of RT peptides regression", "Min r-squared", false);
+    registerDoubleOption_("min_coverage", "<double>", 0.6, "Minimum relative amount of RT peptides to keep", "Min coverage", false);
 
-    registerFlag_("estimateBestPeptides", "Whether the algorithms should try to choose the best peptides based on their peak shape for normalization. Use this option you do not expect all your peptides to be detected in a sample and too many 'bad' peptides enter the outlier removal step (e.g. due to them being endogenous peptides or using a less curated list of peptides).", false);
+    registerFlag_("estimateBestPeptides", "Whether the algorithms should try to choose the best peptides based on their peak shape for normalization. Use this option you do not expect all your peptides to be detected in a sample and too many 'bad' peptides enter the outlier removal step (e.g. due to them being endogenous peptides or using a less curated list of peptides).", "Estimate best peptides", false);
 
     registerSubsection_("algorithm", "Algorithm parameters section");
 

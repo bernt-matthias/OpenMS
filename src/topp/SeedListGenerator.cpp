@@ -108,12 +108,12 @@ protected:
     void registerOptionsAndFlags_() override
     {
       registerInputFile_("in", "<file>", "",
-                         "Input file (see below for details)");
+                         "Input file (see below for details)", "Input file");
       setValidFormats_("in", ListUtils::create<std::string>("mzML,idXML,featureXML,consensusXML"));
-      registerOutputPrefix_("out_prefix", "<prefix>", std::string(), "Output file prefix");
+      registerOutputPrefix_("out_prefix", "<prefix>", std::string(), "Output file prefix", "Output prefix");
       setValidFormats_("out_prefix", ListUtils::create<std::string>("featureXML"));
       addEmptyLine_();
-      registerFlag_("use_peptide_mass", "[idXML input only] Use the monoisotopic mass of the best peptide hit for the m/z position (default: use precursor m/z)");
+      registerFlag_("use_peptide_mass", "[idXML input only] Use the monoisotopic mass of the best peptide hit for the m/z position (default: use precursor m/z)", "Use peptide mass");
     }
 
     ExitCodes main_(int, const char **) override

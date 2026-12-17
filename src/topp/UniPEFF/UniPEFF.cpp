@@ -842,30 +842,30 @@ public:
 protected:
   void registerOptionsAndFlags_() override
   {
-    registerInputFile_("in", "<file>", "", "Input UniProtKB XML file (plain or gzip; gzip is auto-detected).");
+    registerInputFile_("in", "<file>", "", "Input UniProtKB XML file (plain or gzip; gzip is auto-detected).", "Input file");
     setValidFormats_("in", {"xml"});  // .xml.gz is accepted: FileHandler strips .gz and re-checks
 
-    registerOutputFile_("out", "<file>", "", "Output PEFF 1.0 file.");
+    registerOutputFile_("out", "<file>", "", "Output PEFF 1.0 file.", "Output file");
     setValidFormats_("out", {"peff"});
 
-    registerInputFile_("ptmlist", "<file>", "", "UniProt ptmlist.txt; defaults to the bundled snapshot.", false);
+    registerInputFile_("ptmlist", "<file>", "", "UniProt ptmlist.txt; defaults to the bundled snapshot.", "Modification list", false);
     setValidFormats_("ptmlist", {"txt"});
 
-    registerInputFile_("psimod_obo", "<file>", "", "PSI-MOD.obo for canonical modification names; defaults to the bundled OpenMS PSI-MOD.obo.", false);
+    registerInputFile_("psimod_obo", "<file>", "", "PSI-MOD.obo for canonical modification names; defaults to the bundled OpenMS PSI-MOD.obo.", "PSI-MOD ontology", false);
     setValidFormats_("psimod_obo", {"obo"});
 
-    registerInputFile_("unimod_obo", "<file>", "", "Optional unimod.obo for canonical Unimod names; if absent, names fall back to the UniProt ptmlist IDs.", false);
+    registerInputFile_("unimod_obo", "<file>", "", "Optional unimod.obo for canonical Unimod names; if absent, names fall back to the UniProt ptmlist IDs.", "UniMod ontology", false);
     setValidFormats_("unimod_obo", {"obo"});
 
-    registerStringOption_("prefix", "<string>", "", "Force a single PEFF prefix for every entry (e.g. 'sp'); if empty, sp/tr is derived from the UniProt dataset.", false);
-    registerStringOption_("dbversion", "<string>", "", "Value for the mandatory '# DbVersion=' PEFF header line. If empty, the download date in the input file name is used (e.g. '2025_07_05' for 'uniprotkb_proteome_UP000005640_2025_07_05.xml.gz'), or 'unknown' if it has none.", false);
+    registerStringOption_("prefix", "<string>", "", "Force a single PEFF prefix for every entry (e.g. 'sp'); if empty, sp/tr is derived from the UniProt dataset.", "Prefix", false);
+    registerStringOption_("dbversion", "<string>", "", "Value for the mandatory '# DbVersion=' PEFF header line. If empty, the download date in the input file name is used (e.g. '2025_07_05' for 'uniprotkb_proteome_UP000005640_2025_07_05.xml.gz'), or 'unknown' if it has none.", "Database version", false);
 
-    registerFlag_("annotation_identifiers", "Emit PEFF Option B: assign a global sequential id: prefix to every annotation tuple, referenced by \\DisulfideBond. By default only the \\DisulfideBond tuples and the half-cystines they reference get ids: of K bonds, bond k (counting from 0) labels its half-cystines 2k and 2k+1 and is itself labeled 2K+k.");
-    registerFlag_("omit_molecular_processing", "Skip the \\Processed annotations (initiator methionine, signal/transit peptide, propeptide, chain).");
-    registerFlag_("omit_amino_acid_modifications", "Skip \\ModResPsi / \\ModResUnimod / \\ModRes and \\DisulfideBond; ptmlist is not read.");
-    registerFlag_("omit_sequence_variations", "Skip \\VariantSimple and \\VariantComplex annotations.");
-    registerFlag_("omit_isoforms", "Skip the additional PEFF entries for UniProt isoforms (alternative products whose sequences are reconstructed from splice-variant features).");
-    registerFlag_("omit_canonical_features", "Do not annotate the isoform entries with the canonical entry's annotations. By default they are mapped to isoform coordinates through the isoform's splice variants (UniProt does not assert them for the isoform): annotations in a deleted or replaced region are not mapped, nor are regions overlapping one, except processed regions (e.g. chains), which are mapped if their cleavage sites are kept, nor N- or C-terminal modifications next to one, and UniProt's own annotations of the isoform win over mapped ones they contradict. The annotations UniProt makes on an isoform itself are written either way. No effect with -omit_isoforms.");
+    registerFlag_("annotation_identifiers", "Emit PEFF Option B: assign a global sequential id: prefix to every annotation tuple, referenced by \\DisulfideBond. By default only the \\DisulfideBond tuples and the half-cystines they reference get ids: of K bonds, bond k (counting from 0) labels its half-cystines 2k and 2k+1 and is itself labeled 2K+k.", "Annotation identifiers");
+    registerFlag_("omit_molecular_processing", "Skip the \\Processed annotations (initiator methionine, signal/transit peptide, propeptide, chain).", "Omit molecular processing");
+    registerFlag_("omit_amino_acid_modifications", "Skip \\ModResPsi / \\ModResUnimod / \\ModRes and \\DisulfideBond; ptmlist is not read.", "Skip amino acid mods");
+    registerFlag_("omit_sequence_variations", "Skip \\VariantSimple and \\VariantComplex annotations.", "Omit sequence variations");
+    registerFlag_("omit_isoforms", "Skip the additional PEFF entries for UniProt isoforms (alternative products whose sequences are reconstructed from splice-variant features).", "Omit isoforms");
+    registerFlag_("omit_canonical_features", "Do not annotate the isoform entries with the canonical entry's annotations. By default they are mapped to isoform coordinates through the isoform's splice variants (UniProt does not assert them for the isoform): annotations in a deleted or replaced region are not mapped, nor are regions overlapping one, except processed regions (e.g. chains), which are mapped if their cleavage sites are kept, nor N- or C-terminal modifications next to one, and UniProt's own annotations of the isoform win over mapped ones they contradict. The annotations UniProt makes on an isoform itself are written either way. No effect with -omit_isoforms.", "Omit canonical features");
   }
 
   ExitCodes main_(int, const char**) override

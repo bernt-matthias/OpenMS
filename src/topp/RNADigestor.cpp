@@ -63,21 +63,21 @@ public:
 protected:
   void registerOptionsAndFlags_() override
   {
-    registerInputFile_("in", "<file>", "", "Input file containing RNA sequences");
+    registerInputFile_("in", "<file>", "", "Input file containing RNA sequences", "Input file");
     setValidFormats_("in", ListUtils::create<std::string>("fasta"));
-    registerOutputFile_("out", "<file>", "", "Output file containing sequence fragments");
+    registerOutputFile_("out", "<file>", "", "Output file containing sequence fragments", "Output file");
     setValidFormats_("out", ListUtils::create<std::string>("fasta"));
 
-    registerIntOption_("missed_cleavages", "<number>", 1, "The number of allowed missed cleavages", false);
+    registerIntOption_("missed_cleavages", "<number>", 1, "The number of allowed missed cleavages", "Missed cleavages", false);
     setMinInt_("missed_cleavages", 0);
-    registerIntOption_("min_length", "<number>", 3, "Minimum length of a fragment", false);
-    registerIntOption_("max_length", "<number>", 30, "Maximum length of a fragment", false);
+    registerIntOption_("min_length", "<number>", 3, "Minimum length of a fragment", "Min length", false);
+    registerIntOption_("max_length", "<number>", 30, "Maximum length of a fragment", "Max length", false);
     vector<std::string> all_enzymes;
     RNaseDB::getInstance()->getAllNames(all_enzymes);
-    registerStringOption_("enzyme", "<string>", "RNase_T1", "Digestion enzyme (RNase)", false);
+    registerStringOption_("enzyme", "<string>", "RNase_T1", "Digestion enzyme (RNase)", "Enzyme", false);
     setValidStrings_("enzyme", all_enzymes);
-    registerFlag_("unique", "Report each unique sequence fragment only once");
-    registerFlag_("cdna", "Input file contains cDNA sequences - replace 'T' with 'U')");
+    registerFlag_("unique", "Report each unique sequence fragment only once", "Unique only");
+    registerFlag_("cdna", "Input file contains cDNA sequences - replace 'T' with 'U')", "cDNA input");
   }
 
   ExitCodes main_(int, const char**) override

@@ -105,13 +105,13 @@ protected:
 
   void registerOptionsAndFlags_() override
   {
-    registerInputFile_("in", "<file>", "", "Input file");
+    registerInputFile_("in", "<file>", "", "Input file", "Input file");
     setValidFormats_("in", ListUtils::create<std::string>("mzML"));
 
-    registerInputFile_("tr", "<file>", "", "transition file ('TraML' or 'csv')");
+    registerInputFile_("tr", "<file>", "", "transition file ('TraML' or 'csv')", "Transition");
     setValidFormats_("tr", ListUtils::create<std::string>("csv,traML"));
 
-    registerOutputFile_("out", "<file>", "", "output file");
+    registerOutputFile_("out", "<file>", "", "output file", "Output file");
     setValidFormats_("out", ListUtils::create<std::string>("featureXML"));
 
     registerSubsection_("algorithm", "Algorithm parameters section");

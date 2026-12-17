@@ -140,7 +140,7 @@ private:
     TOPPMapAlignerBase::registerOptionsAndFlagsMapAligners_("featureXML",
                                                             REF_NONE);
     registerSubsection_("algorithm", "Algorithm parameters section");
-    registerStringOption_("copy_data", "String", "true", "Copy data (faster, more memory required) or reload data (slower, less memory required) when aligning many files.", false, false);
+    registerStringOption_("copy_data", "String", "true", "Copy data (faster, more memory required) or reload data (slower, less memory required) when aligning many files.", "Copy data", false, false);
     setValidStrings_("copy_data", {"true","false"});
   }
 

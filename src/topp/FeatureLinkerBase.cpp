@@ -65,12 +65,12 @@ public:
 protected:
   void registerOptionsAndFlags_() override   // only for "unlabeled" algorithms!
   {
-    registerInputFileList_("in", "<files>", ListUtils::create<std::string>(""), "input files separated by blanks", true);
+    registerInputFileList_("in", "<files>", ListUtils::create<std::string>(""), "input files separated by blanks", "Input file", true);
     setValidFormats_("in", ListUtils::create<std::string>("featureXML,consensusXML,featureparquet,consensusparquet"));
-    registerOutputFile_("out", "<file>", "", "Output file", true);
+    registerOutputFile_("out", "<file>", "", "Output file", "Output file", true);
     setValidFormats_("out", ListUtils::create<std::string>("consensusXML,consensusparquet"));
     addEmptyLine_();
-    registerFlag_("keep_subelements", "For consensusXML/consensusparquet input only: If set, the sub-features of the inputs are transferred to the output.");
+    registerFlag_("keep_subelements", "For consensusXML/consensusparquet input only: If set, the sub-features of the inputs are transferred to the output.", "Keep subelements");
   }
 
   ExitCodes common_main_(FeatureGroupingAlgorithm * algorithm,

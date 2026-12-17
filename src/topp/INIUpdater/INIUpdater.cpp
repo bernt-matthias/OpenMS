@@ -71,12 +71,12 @@ protected:
 
   void registerOptionsAndFlags_() override
   {
-    registerInputFileList_("in", "<files>", StringList(), "INI/TOPPAS files that need updating.");
+    registerInputFileList_("in", "<files>", StringList(), "INI/TOPPAS files that need updating.", "Input file");
     setValidFormats_("in", ListUtils::create<std::string>("ini,toppas"));
 
-    registerFlag_("i", "in-place: Override given INI/TOPPAS files with new content (not compatible with -out)");
+    registerFlag_("i", "in-place: Override given INI/TOPPAS files with new content (not compatible with -out)", "Index check");
 
-    registerOutputFileList_("out", "<files>", StringList(), "Optional list of output files (not compatible with -i).", false, false);
+    registerOutputFileList_("out", "<files>", StringList(), "Optional list of output files (not compatible with -i).", "Output file", false, false);
     setValidFormats_("out", ListUtils::create<std::string>("ini,toppas"));
   }
 

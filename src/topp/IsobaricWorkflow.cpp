@@ -258,7 +258,7 @@ protected:
   void registerOptionsAndFlags_() override
   {
     // initialize with the first available type
-    registerStringOption_("type", "<mode>", quant_methods_.begin()->first, "Isobaric Quantitation method used in the experiment.", false);
+    registerStringOption_("type", "<mode>", quant_methods_.begin()->first, "Isobaric Quantitation method used in the experiment.", "Quantitation method", false);
     StringList valid_types;
     for (const auto& qm : quant_methods_)
     {
@@ -266,7 +266,7 @@ protected:
     }
     setValidStrings_("type", valid_types);
 
-    registerInputFileList_("in", "<file>", {}, "input centroided spectrum files (mzML, or vendor files if supported by this build)");
+    registerInputFileList_("in", "<file>", {}, "input centroided spectrum files (mzML, or vendor files if supported by this build)", "Input file");
     setValidFormats_("in", {"mzML",
 #ifdef WITH_OPENTIMS
       "d",
@@ -281,46 +281,46 @@ protected:
       "agreeing on peptidoform and charge, only the best-scoring one is kept. Each spectrum is\n"
       "quantified once: if its identifications differ in peptidoform or charge, it is credited to\n"
       "the best-scoring one that survives filtering, and the others become unassigned. Pass the\n"
-      "results of one search engine rather than concatenating those of several.");
+      "results of one search engine rather than concatenating those of several.", "ID input");
     setValidFormats_("in_id", {"idXML", "mzId", "idparquet"});
-    registerInputFile_("exp_design", "<file>", "", "experimental design file (optional). If not given, the design is assumed to be unfractionated.", false);
+    registerInputFile_("exp_design", "<file>", "", "experimental design file (optional). If not given, the design is assumed to be unfractionated.", "Experimental design", false);
     setValidFormats_("exp_design", {"tsv"});
-    registerOutputFile_("out", "<file>", "", "Optional output consensusXML file. At least one output must be specified.", false, false);
+    registerOutputFile_("out", "<file>", "", "Optional output consensusXML file. At least one output must be specified.", "Output file", false, false);
     setValidFormats_("out", {"consensusXML"});
-    registerOutputFile_("out_mzTab", "<file>", "", "Optional output mzTab file with quantitative information. At least one output must be specified.", false, false);
+    registerOutputFile_("out_mzTab", "<file>", "", "Optional output mzTab file with quantitative information. At least one output must be specified.", "Output mzTab file", false, false);
     setValidFormats_("out_mzTab", {"mzTab"});
 
-    registerOutputDir_("out_qpx", "<directory>", "", "Optional output directory for QPX Parquet files (quantms.feature.parquet, quantms.psm.parquet, quantms.pg.parquet). At least one output must be specified.", false, false);
+    registerOutputDir_("out_qpx", "<directory>", "", "Optional output directory for QPX Parquet files (quantms.feature.parquet, quantms.psm.parquet, quantms.pg.parquet). At least one output must be specified.", "QPX output", false, false);
     registerOutputFile_("out_tsv", "<file>", "", "Optional output: tab-separated table with one row per quantified spectrum and channel: "
                         "uncorrected and isotope-corrected reporter intensities, noise, baseline, uncorrected and corrected "
-                        "signal-to-noise ratios and the final (normalized) value. At least one output must be specified.", false, false);
+                        "signal-to-noise ratios and the final (normalized) value. At least one output must be specified.", "TSV output", false, false);
     setValidFormats_("out_tsv", {"tsv"});
     registerFlag_("store_reporter_values", "Store the per-channel reporter values of 'out_tsv' (uncorrected and corrected intensity, noise, baseline, "
                   "uncorrected and corrected signal-to-noise ratio) as list meta values on the consensus features of 'out' "
-                  "(and thus as optional columns in 'out_mzTab'). Off by default: they make large files much larger.", true);
-    registerFlag_("calculate_id_purity", "Calculate the purity of the precursor ion based on the MS1 spectrum. Only used for MS3, otherwise it is the same as the quant. precursor purity.");
-    registerFlag_("count_sps_matches", "For SPS-MS3: count how many of the co-isolated MS3 precursors (SPS ions) match a b/y fragment ion of the identified peptide. The count is stored as meta value 'sps_matched_ions' on the consensus feature; a spectrum whose identifications name different peptides is not annotated. Off by default.", true);
-    registerDoubleOption_("sps_fragment_mass_tolerance", "<tolerance>", 20.0, "Mass tolerance for matching MS3 SPS precursors to theoretical b/y fragment ions of the identified peptide (only used with 'count_sps_matches').", false, true);
-    registerStringOption_("sps_fragment_mass_tolerance_unit", "<unit>", "ppm", "Unit of 'sps_fragment_mass_tolerance'.", false, true);
+                  "(and thus as optional columns in 'out_mzTab'). Off by default: they make large files much larger.", "Store reporter values", true);
+    registerFlag_("calculate_id_purity", "Calculate the purity of the precursor ion based on the MS1 spectrum. Only used for MS3, otherwise it is the same as the quant. precursor purity.", "Calculate ID purity");
+    registerFlag_("count_sps_matches", "For SPS-MS3: count how many of the co-isolated MS3 precursors (SPS ions) match a b/y fragment ion of the identified peptide. The count is stored as meta value 'sps_matched_ions' on the consensus feature; a spectrum whose identifications name different peptides is not annotated. Off by default.", "Count SPS matches", true);
+    registerDoubleOption_("sps_fragment_mass_tolerance", "<tolerance>", 20.0, "Mass tolerance for matching MS3 SPS precursors to theoretical b/y fragment ions of the identified peptide (only used with 'count_sps_matches').", "SPS fragment mass tolerance", false, true);
+    registerStringOption_("sps_fragment_mass_tolerance_unit", "<unit>", "ppm", "Unit of 'sps_fragment_mass_tolerance'.", "SPS fragment tolerance unit", false, true);
     setValidStrings_("sps_fragment_mass_tolerance_unit", {"ppm", "Da"});
-    //registerIntOption_("max_parallel_files", "<num>", 1, "Maximum number of files to load in parallel.", false);
-    registerDoubleOption_("psm_score", "<score>", NAN, "The score which should be reached by a peptide hit to be kept.  (use 'NAN' to disable this filter)", false);
-    registerDoubleOption_("protein_score", "<score>", NAN, "The score which should be reached by a protein hit to be kept. All proteins are filtered based on their singleton scores irrespective of grouping. Use in combination with 'delete_unreferenced_peptide_hits' to remove affected peptides. (use 'NAN' to disable this filter)", false);
-    registerFlag_("delete_unreferenced_peptide_hits", "Peptides not referenced by any protein are deleted in the IDs.");
-    // registerFlag_("remove_decoys", "Remove decoys according to the information in the user parameters.");
-    registerStringOption_("inference_method", "<option>", "aggregation", "Methods used for protein inference", false);
+    //registerIntOption_("max_parallel_files", "<num>", 1, "Maximum number of files to load in parallel.", "Max parallel files", false);
+    registerDoubleOption_("psm_score", "<score>", NAN, "The score which should be reached by a peptide hit to be kept.  (use 'NAN' to disable this filter)", "PSM score", false);
+    registerDoubleOption_("protein_score", "<score>", NAN, "The score which should be reached by a protein hit to be kept. All proteins are filtered based on their singleton scores irrespective of grouping. Use in combination with 'delete_unreferenced_peptide_hits' to remove affected peptides. (use 'NAN' to disable this filter)", "Protein score", false);
+    registerFlag_("delete_unreferenced_peptide_hits", "Peptides not referenced by any protein are deleted in the IDs.", "Delete unreferenced peptide hits");
+    // registerFlag_("remove_decoys", "Remove decoys according to the information in the user parameters.", "Remove decoys");
+    registerStringOption_("inference_method", "<option>", "aggregation", "Methods used for protein inference", "Inference method", false);
     setValidStrings_("inference_method", ListUtils::create<std::string>("aggregation,bayesian"));
-    registerStringOption_("picked_fdr", "<option>", "false", "Use a picked protein FDR", false, true);
+    registerStringOption_("picked_fdr", "<option>", "false", "Use a picked protein FDR", "Picked FDR", false, true);
     setValidStrings_("picked_fdr", {"true", "false"});
-    registerStringOption_("picked_decoy_string", "<decoy_string>", "", "If using picked protein FDRs, which decoy string was used? Leave blank for auto-detection.", false, true);
-    registerStringOption_("picked_decoy_prefix", "<option>", "prefix", "If using picked protein FDRs, was the decoy string a prefix or suffix? Ignored during auto-detection.", false, true);
+    registerStringOption_("picked_decoy_string", "<decoy_string>", "", "If using picked protein FDRs, which decoy string was used? Leave blank for auto-detection.", "Picked decoy string", false, true);
+    registerStringOption_("picked_decoy_prefix", "<option>", "prefix", "If using picked protein FDRs, was the decoy string a prefix or suffix? Ignored during auto-detection.", "Picked decoy prefix", false, true);
     setValidStrings_("picked_decoy_prefix", {"prefix", "suffix"});
-    registerStringOption_("FDR_type", "<option>", "PSM", "Sub-protein FDR level. PSM, PSM+peptide (best PSM q-value).", false, true);
+    registerStringOption_("FDR_type", "<option>", "PSM", "Sub-protein FDR level. PSM, PSM+peptide (best PSM q-value).", "FDR type", false, true);
     setValidStrings_("FDR_type", {"PSM", "PSM+peptide"});
-    registerDoubleOption_("proteinFDR", "<threshold>", 1.0, "Protein FDR threshold (0.05=5%).", false);
+    registerDoubleOption_("proteinFDR", "<threshold>", 1.0, "Protein FDR threshold (0.05=5%).", "Protein FDR", false);
     setMinFloat_("proteinFDR", 0.0);
     setMaxFloat_("proteinFDR", 1.0);
-    registerDoubleOption_("psmFDR", "<threshold>", 1.0, "FDR threshold for sub-protein level (e.g. 0.05=5%)." , false);
+    registerDoubleOption_("psmFDR", "<threshold>", 1.0, "FDR threshold for sub-protein level (e.g. 0.05=5%).", "PSM FDR" , false);
     setMinFloat_("psmFDR", 0.0);
     setMaxFloat_("psmFDR", 1.0);
     registerStringOption_("protein_quantification", "<option>", "unique_peptides",
@@ -328,7 +328,7 @@ protected:
         "unique_peptides = use peptides mapping to single proteins or a group of indistinguishable proteins"
         "(according to the set of experimentally identified peptides).\n"
         "strictly_unique_peptides = use peptides mapping to a unique single protein only.\n"
-        "shared_peptides = use shared peptides only for its best group (by inference score)",
+        "shared_peptides = use shared peptides only for its best group (by inference score)", "Protein quantification",
         false, true);
     setValidStrings_("protein_quantification", ListUtils::create<std::string>("unique_peptides,strictly_unique_peptides,shared_peptides"));
 

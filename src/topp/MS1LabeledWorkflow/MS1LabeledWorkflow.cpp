@@ -304,7 +304,7 @@ protected:
   {
     registerInputFileList_("in", "<file list>", StringList(),
       "Input: spectra files (mzML, or Thermo RAW with WITH_THERMO_RAW and .NET 8+), one per LC-MS run. "
-      "Only MS1 peaks are used; profile and centroided data are accepted.");
+      "Only MS1 peaks are used; profile and centroided data are accepted.", "Input file");
     setValidFormats_("in", ListUtils::create<std::string>("mzML"
 #ifdef WITH_THERMO_RAW
       ",raw"
@@ -315,18 +315,18 @@ protected:
       "Identifications filtered at PSM level (e.g., q-value < 0.01), one per spectra file in the same order.\n"
       "The identifications must carry Posterior Error Probability scores (e.g. PercolatorAdapter with -score_type pep,\n"
       "or IDPosteriorErrorProbability) and the labels must have been searched as (variable) modifications.\n"
-      "Pass the results of one search engine rather than concatenating those of several.");
+      "Pass the results of one search engine rather than concatenating those of several.", "IDs");
     setValidFormats_("ids", {"idXML", "mzId", "idparquet"});
 
     registerInputFile_("design", "<file>", "",
       "Experimental design (Fraction_Group, Fraction, Spectra_Filepath, Label, Sample), one row per (file, channel).\n"
       "'Label' is the 1-based position of the channel in '-labels'. If not given, every file is an unfractionated\n"
-      "fraction group and every (file, channel) is a separate sample.", false);
+      "fraction group and every (file, channel) is a separate sample.", "Design", false);
     setValidFormats_("design", {"tsv"});
 
     registerInputFile_("fasta", "<file>", "",
       "Protein database. If given, the identifications are re-indexed (PeptideIndexer): protein sequences (for coverage),\n"
-      "decoy annotation and theoretical peptide uniqueness (needed by 'strictly_unique_peptides') are taken from it.", false);
+      "decoy annotation and theoretical peptide uniqueness (needed by 'strictly_unique_peptides') are taken from it.", "FASTA", false);
     setValidFormats_("fasta", {"fasta"});
 
     registerStringOption_("labels", "<text>", "[][Lys8,Arg10]",
@@ -336,49 +336,49 @@ protected:
       "[Dimethyl0][Dimethyl6]        ... Dimethyl\n"
       "[Dimethyl0][Dimethyl4][Dimethyl8]        ... triple Dimethyl\n"
       "[ICPL0][ICPL4][ICPL6][ICPL10]        ... ICPL\n"
-      "The channels are numbered from 1 in this order ('Label' column of the experimental design).", false);
+      "The channels are numbered from 1 in this order ('Label' column of the experimental design).", "Sample labels", false);
     registerIntOption_("max_nr_labelled_aas", "<int>", 0,
       "Maximum number of labelled amino acids per peptide, minus one. Peptides with up to (this value + 1) labelled amino acids\n"
-      "are considered by feature detection and resolver. For SILAC with trypsin digestion, this is the maximum number of missed cleavages.", false);
+      "are considered by feature detection and resolver. For SILAC with trypsin digestion, this is the maximum number of missed cleavages.", "Max labeled amino acids", false);
     setMinInt_("max_nr_labelled_aas", 0);
 
-    registerOutputFile_("out", "<file>", "", "Optional output mzTab file. At least one output must be specified.", false, false);
+    registerOutputFile_("out", "<file>", "", "Optional output mzTab file. At least one output must be specified.", "Output file", false, false);
     setValidFormats_("out", {"mzTab"});
-    registerOutputFile_("out_cxml", "<file>", "", "Optional output consensusXML file. At least one output must be specified.", false, false);
+    registerOutputFile_("out_cxml", "<file>", "", "Optional output consensusXML file. At least one output must be specified.", "ConsensusXML output", false, false);
     setValidFormats_("out_cxml", {"consensusXML"});
     registerOutputDir_("out_qpx", "<directory>", "",
-      "Optional output directory for QPX Parquet files (quantms.feature.parquet, quantms.psm.parquet, quantms.pg.parquet). At least one output must be specified.", false, false);
+      "Optional output directory for QPX Parquet files (quantms.feature.parquet, quantms.psm.parquet, quantms.pg.parquet). At least one output must be specified.", "QPX output", false, false);
 
-    registerDoubleOption_("proteinFDR", "<threshold>", 0.05, "Protein FDR threshold (0.05=5%).", false);
+    registerDoubleOption_("proteinFDR", "<threshold>", 0.05, "Protein FDR threshold (0.05=5%).", "Protein FDR", false);
     setMinFloat_("proteinFDR", 0.0);
     setMaxFloat_("proteinFDR", 1.0);
-    registerStringOption_("picked_proteinFDR", "<choice>", "false", "Use a picked protein FDR?", false);
+    registerStringOption_("picked_proteinFDR", "<choice>", "false", "Use a picked protein FDR?", "Picked protein FDR", false);
     setValidStrings_("picked_proteinFDR", {"true", "false"});
     registerDoubleOption_("psmFDR", "<threshold>", 1.0,
-      "FDR threshold for sub-protein level (e.g. 0.05=5%). Use -FDR_type to choose the level. Cutoff is applied at the highest level.", false);
+      "FDR threshold for sub-protein level (e.g. 0.05=5%). Use -FDR_type to choose the level. Cutoff is applied at the highest level.", "PSM FDR", false);
     setMinFloat_("psmFDR", 0.0);
     setMaxFloat_("psmFDR", 1.0);
-    registerStringOption_("FDR_type", "<option>", "PSM", "Sub-protein FDR level. PSM, PSM+peptide (best PSM q-value).", false);
+    registerStringOption_("FDR_type", "<option>", "PSM", "Sub-protein FDR level. PSM, PSM+peptide (best PSM q-value).", "FDR type", false);
     setValidStrings_("FDR_type", {"PSM", "PSM+peptide"});
 
     registerStringOption_("protein_inference", "<option>", "aggregation",
       "Infer proteins:\n"
       "aggregation  = aggregates all peptide scores across a protein (using the best score) \n"
-      "bayesian     = computes a posterior probability for every protein based on a Bayesian network.", false);
+      "bayesian     = computes a posterior probability for every protein based on a Bayesian network.", "Protein inference", false);
     setValidStrings_("protein_inference", {"aggregation", "bayesian"});
     registerStringOption_("protein_quantification", "<option>", "unique_peptides",
       "Quantify proteins based on:\n"
       "unique_peptides = use peptides mapping to single proteins or a group of indistinguishable proteins"
       "(according to the set of experimentally identified peptides).\n"
       "strictly_unique_peptides = use peptides mapping to a unique single protein only.\n"
-      "shared_peptides = use shared peptides only for its best group (by inference score)", false, true);
+      "shared_peptides = use shared peptides only for its best group (by inference score)", "Protein quantification", false, true);
     setValidStrings_("protein_quantification", {"unique_peptides", "strictly_unique_peptides", "shared_peptides"});
 
     registerStringOption_("match_between_runs", "<option>", "false",
       "true: keep multiplets without an identification, so that linking can hand them the identification of a multiplet at the\n"
       "same position in another run (the counterpart of ProteomicsLFQ's '-targeted_only false').\n"
       "false: only identified multiplets are quantified.\n"
-      "Only complete unidentified multiplets are kept: the channels of a partial one (see 'algorithm:knock_out') are only known from its identification.", false);
+      "Only complete unidentified multiplets are kept: the channels of a partial one (see 'algorithm:knock_out') are only known from its identification.", "Match between runs", false);
     setValidStrings_("match_between_runs", {"true", "false"});
 
     registerStringOption_("requantify", "<option>", "true",
@@ -392,19 +392,19 @@ protected:
       "30 % plus the part its own molecules one 2H short are expected to make there, see 'algorithm:deuterium_enrichment_silac').\n"
       "The number of ratios that rest on re-quantified channels is reported ('MS1Label:peptide_ratio_requantified_count',\n"
       "'fraction_group_level_ratio_requantified_count', QPX 'ratio_requantified_count'); see also 'requantify_min_correlation' and 'requantify_vetoed'.\n"
-      "false: such channels are reported as absent.", false);
+      "false: such channels are reported as absent.", "Requantify", false);
     setValidStrings_("requantify", {"true", "false"});
     registerDoubleOption_("requantify_min_correlation", "<value>", 0.5,
       "Minimum Pearson correlation between the elution profile of a weak re-quantified channel (see 'requantify_correlation_ratio') and\n"
       "that of the reference channel over the multiplet's elution region (summed isotopic peaks per spectrum). Below it, the channel is\n"
       "not quantifiable: the channels of one peptide co-elute, so a signal that does not follow the reference is another species.\n"
-      "-1: no such check.", false, true);
+      "-1: no such check.", "Requantify min correlation", false, true);
     setMinFloat_("requantify_min_correlation", -1.0);
     setMaxFloat_("requantify_min_correlation", 1.0);
     registerDoubleOption_("requantify_correlation_ratio", "<value>", 0.3,
       "'requantify_min_correlation' applies to the re-quantified channels whose intensity is below this fraction of the reference\n"
       "channel's: at moderate ratios the re-quantified channels are reliable, and real ones there correlate less well (the\n"
-      "detection already missed them). A large value checks every re-quantified channel.", false, true);
+      "detection already missed them). A large value checks every re-quantified channel.", "Requantify correlation ratio", false, true);
     setMinFloat_("requantify_correlation_ratio", 0.0);
 
     registerStringOption_("join_channels", "<option>", "true",
@@ -418,7 +418,7 @@ protected:
       "the heavy channel can be two) are then re-measured in the same way; the identified multiplet keeps its own values unless one of them is\n"
       "joined and holds the most intense channel.\n"
       "false: such partial multiplets are quantified separately (a missing channel that lies on another multiplet of the same peptide is\n"
-      "then not quantifiable; for one on an unidentified multiplet see 'requantify_vetoed').", false);
+      "then not quantifiable; for one on an unidentified multiplet see 'requantify_vetoed').", "Join channels", false);
     setValidStrings_("join_channels", {"true", "false"});
 
     registerStringOption_("requantify_vetoed", "<option>", "true",
@@ -431,7 +431,7 @@ protected:
       "same one (it is quantified itself). The channel counts as re-quantified, and stays not quantifiable if the measurement gives no\n"
       "value, or if another such channel's value read the same peaks (one signal is counted once). With 'match_between_runs', an\n"
       "unidentified multiplet kept for linking whose peaks gave such a value is removed.\n"
-      "false: such channels stay not quantifiable.", false, true);
+      "false: such channels stay not quantifiable.", "Requantify vetoed", false, true);
     setValidStrings_("requantify_vetoed", {"true", "false"});
 
     registerStringOption_("targeted_quantification", "<option>", "true",
@@ -453,7 +453,7 @@ protected:
       "group ratio is reported ('MS1Label:peptide_ratio_targeted_count', 'fraction_group_level_ratio_targeted_count', QPX 'ratio_targeted_count').\n"
       "Exception with 'match_between_runs': a targeted feature that gives a ratio or abundances replaces the unidentified multiplet kept for\n"
       "match between runs whose peaks entered one of its values, so that run gets the targeted value instead of the one linking would have given that multiplet.\n"
-      "false: such identifications are kept for protein inference only.", false);
+      "false: such identifications are kept for protein inference only.", "Targeted quantification", false);
     setValidStrings_("targeted_quantification", {"true", "false"});
 
     // feature detection: the FeatureFinderMultiplex parameters, minus the two that are set at tool level

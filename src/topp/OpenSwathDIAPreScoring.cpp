@@ -62,19 +62,19 @@ protected:
 
   void registerOptionsAndFlags_() override
   {
-    registerInputFile_("tr", "<file>", "", "transition file");
+    registerInputFile_("tr", "<file>", "", "transition file", "Transition");
     setValidFormats_("tr", ListUtils::create<std::string>("traML"));
     registerInputFileList_("swath_files", "<files>", StringList(),
-                           "Swath files that were used to extract the transitions. If present, SWATH specific scoring will be applied.",
+                           "Swath files that were used to extract the transitions. If present, SWATH specific scoring will be applied.", "SWATH files",
                            true);
     setValidFormats_("swath_files", ListUtils::create<std::string>("mzML"));
     registerOutputFileList_("output_files", "<files>", StringList(),
-                           "Output files. One per Swath input file.",
+                           "Output files. One per Swath input file.", "Output files",
                            true);
     setValidFormats_("output_files", ListUtils::create<std::string>("tsv"));
 
     registerDoubleOption_("min_upper_edge_dist", "<double>", 0.0,
-                          "Minimal distance to the edge to still consider a precursor, in Thomson (only in SWATH)",
+                          "Minimal distance to the edge to still consider a precursor, in Thomson (only in SWATH)", "Min upper edge distance",
                           false);
   }
 

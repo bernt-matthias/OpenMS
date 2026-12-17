@@ -125,6 +125,7 @@ namespace OpenMS
   Param::ParamEntry::ParamEntry(const std::string& n, const ParamValue& v, const std::string& d, const std::vector<std::string>& t) :
     name(n),
     description(d),
+    short_description(),
     value(v),
     tags(t.begin(), t.end()),
     min_float(-std::numeric_limits<double>::max()),
@@ -383,6 +384,10 @@ namespace OpenMS
       {
         it->description = entry.description;
       }
+      if (it->short_description.empty() || !entry.short_description.empty())
+      {
+        it->short_description = entry.short_description;
+      }
     }
     else //insert it
     {
@@ -565,6 +570,10 @@ namespace OpenMS
       }
       else if (isStringType(existing->value.valueType()) && isStringType(it->value.valueType()))
       {
+        if (existing->short_description.empty() && !it->short_description.empty())
+        {
+          existing->short_description = it->short_description;
+        }
         // An existing string entry takes the defaults' string restrictions: the defaults
         // describe what the parameter is, checkDefaults() validates against them anyway,
         // and a Param built by hand (e.g. in pyOpenMS) otherwise keeps restrictions that
@@ -1420,6 +1429,16 @@ OPENMS_THREAD_CRITICAL(LOGSTREAM)
   const std::string& Param::getDescription(const std::string& key) const
   {
     return getEntry_(key).description;
+  }
+
+  const std::string& Param::getShortDescription(const std::string& key) const
+  {
+    return getEntry_(key).short_description;
+  }
+
+  void Param::setShortDescription(const std::string& key, const std::string& short_description)
+  {
+    getEntry_(key).short_description = short_description;
   }
 
   void Param::addTag(const std::string& key, const std::string& tag)

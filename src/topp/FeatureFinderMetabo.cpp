@@ -220,23 +220,23 @@ protected:
 
   void registerOptionsAndFlags_() override
   {
-    registerInputFile_("in", "<file>", "", "Centroided mzML file");
+    registerInputFile_("in", "<file>", "", "Centroided mzML file", "Input file");
     setValidFormats_("in", {"mzML",
 #ifdef WITH_THERMO_RAW
       "raw",
 #endif
     });
-    registerOutputFile_("out", "<file>", "", "FeatureXML file with metabolite features");
+    registerOutputFile_("out", "<file>", "", "FeatureXML file with metabolite features", "Output file");
     setValidFormats_("out", ListUtils::create<std::string>("featureXML"));
 
-    registerOutputFile_("out_chrom", "<file>", "", "Optional mzML file with chromatograms", false);
+    registerOutputFile_("out_chrom", "<file>", "", "Optional mzML file with chromatograms", "Chromatogram output", false);
     setValidFormats_("out_chrom", ListUtils::create<std::string>("mzML"));
 
     addEmptyLine_();
     registerStringOption_("faims_merge_features", "<true/false>", "true",
       "For FAIMS data with multiple compensation voltages: Merge features representing the same analyte "
       "detected at different CV values into a single feature. Only features with DIFFERENT FAIMS CV values "
-      "are merged (same CV = different analytes). Has no effect on non-FAIMS data.", false);
+      "are merged (same CV = different analytes). Has no effect on non-FAIMS data.", "FAIMS merge features", false);
     setValidStrings_("faims_merge_features", {"true", "false"});
 
     addEmptyLine_();

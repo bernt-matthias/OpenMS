@@ -34,7 +34,7 @@ protected:
   /// Declares the expected category, '-category'.
   void registerOptionsAndFlags_() override
   {
-    registerStringOption_("category", "<name>", "", "The category the tool is declared with", true);
+    registerStringOption_("category", "<name>", "", "The category the tool is declared with", "Category", true);
   }
 
   /// Compares the registration with the declaration.

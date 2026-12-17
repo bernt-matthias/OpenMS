@@ -105,67 +105,67 @@ protected:
 
   void registerOptionsAndFlags_() override
   {
-    registerInputFile_("in", "<file>", "", "Input spectrum file");
+    registerInputFile_("in", "<file>", "", "Input spectrum file", "Input file");
     setValidFormats_("in", ListUtils::create<std::string>("mzML"));
     
-    registerInputFile_("id", "<file>", "", "Protein/peptide identifications file");
+    registerInputFile_("id", "<file>", "", "Protein/peptide identifications file", "ID");
     setValidFormats_("id", ListUtils::create<std::string>("idXML"));
 
-    registerOutputFile_("out", "<file>", "", "Output file");
+    registerOutputFile_("out", "<file>", "", "Output file", "Output file");
     setValidFormats_("out", ListUtils::create<std::string>("idXML"));
 
-    registerInputFile_("executable", "<file>", "luciphor2.jar", "LuciPHOr2 .jar file. Provide a full or relative path, or make sure it can be found in your PATH environment.", true, false, {"is_executable"});
+    registerInputFile_("executable", "<file>", "luciphor2.jar", "LuciPHOr2 .jar file. Provide a full or relative path, or make sure it can be found in your PATH environment.", "Executable", true, false, {"is_executable"});
 
-    registerStringOption_("fragment_method", "<choice>", fragment_methods_[0], "Fragmentation method", false);
+    registerStringOption_("fragment_method", "<choice>", fragment_methods_[0], "Fragmentation method", "Fragment method", false);
     setValidStrings_("fragment_method", fragment_methods_);
     
-    registerDoubleOption_("fragment_mass_tolerance", "<value>", 0.5, "Tolerance of the peaks in the fragment spectrum", false);
-    registerStringOption_("fragment_error_units", "<choice>", fragment_error_units_[0], "Unit of fragment mass tolerance", false);
+    registerDoubleOption_("fragment_mass_tolerance", "<value>", 0.5, "Tolerance of the peaks in the fragment spectrum", "Fragment mass tolerance", false);
+    registerStringOption_("fragment_error_units", "<choice>", fragment_error_units_[0], "Unit of fragment mass tolerance", "Fragment error units", false);
     setValidStrings_("fragment_error_units", fragment_error_units_);
 
-    registerDoubleOption_("min_mz", "<value>", 150.0, "Do not consider peaks below this value for matching fragment ions", false);
+    registerDoubleOption_("min_mz", "<value>", 150.0, "Do not consider peaks below this value for matching fragment ions", "Min m/z", false);
     
     vector<std::string> all_mods;
     ModificationsDB::getInstance()->getAllSearchModifications(all_mods);
-    registerStringList_("target_modifications", "<mods>", ListUtils::create<std::string>("Phospho (S),Phospho (T),Phospho (Y)"), "List the amino acids to be searched for and their mass modifications, specified using UniMod (www.unimod.org) terms, e.g. 'Carbamidomethyl (C)'", false);
+    registerStringList_("target_modifications", "<mods>", ListUtils::create<std::string>("Phospho (S),Phospho (T),Phospho (Y)"), "List the amino acids to be searched for and their mass modifications, specified using UniMod (www.unimod.org) terms, e.g. 'Carbamidomethyl (C)'", "Target modifications", false);
     setValidStrings_("target_modifications", all_mods);
     
-    registerStringList_("neutral_losses", "<value>", ListUtils::create<std::string>("sty -H3PO4 -97.97690"), "List the types of neutral losses that you want to consider. The residue field is case sensitive. For example: lower case 'sty' implies that the neutral loss can only occur if the specified modification is present. Syntax: NL = <RESDIUES> -<NEUTRAL_LOSS_MOLECULAR_FORMULA> <MASS_LOST>", false);
+    registerStringList_("neutral_losses", "<value>", ListUtils::create<std::string>("sty -H3PO4 -97.97690"), "List the types of neutral losses that you want to consider. The residue field is case sensitive. For example: lower case 'sty' implies that the neutral loss can only occur if the specified modification is present. Syntax: NL = <RESDIUES> -<NEUTRAL_LOSS_MOLECULAR_FORMULA> <MASS_LOST>", "Neutral losses", false);
     
-    registerDoubleOption_("decoy_mass", "<value>", 79.966331, "How much to add to an amino acid to make it a decoy", false);
+    registerDoubleOption_("decoy_mass", "<value>", 79.966331, "How much to add to an amino acid to make it a decoy", "Decoy mass", false);
     setMinFloat_("decoy_mass", 1.0);
-    registerStringList_("decoy_neutral_losses", "<value>", ListUtils::create<std::string>("X -H3PO4 -97.97690"), "For handling the neutral loss from a decoy sequence. The syntax for this is identical to that of the normal neutral losses given above except that the residue is always 'X'. Syntax: DECOY_NL = X -<NEUTRAL_LOSS_MOLECULAR_FORMULA> <MASS_LOST>", false);
+    registerStringList_("decoy_neutral_losses", "<value>", ListUtils::create<std::string>("X -H3PO4 -97.97690"), "For handling the neutral loss from a decoy sequence. The syntax for this is identical to that of the normal neutral losses given above except that the residue is always 'X'. Syntax: DECOY_NL = X -<NEUTRAL_LOSS_MOLECULAR_FORMULA> <MASS_LOST>", "Decoy neutral losses", false);
     
-    registerIntOption_("max_charge_state", "<num>", 5, "Do not consider PSMs with a charge state above this value", false);
+    registerIntOption_("max_charge_state", "<num>", 5, "Do not consider PSMs with a charge state above this value", "Max charge state", false);
     setMinInt_("max_charge_state", 1);
 
-    registerIntOption_("max_peptide_length", "<num>", 40, "Restrict scoring to peptides with a length shorter than this value", false);
+    registerIntOption_("max_peptide_length", "<num>", 40, "Restrict scoring to peptides with a length shorter than this value", "Max peptide length", false);
     setMinInt_("max_peptide_length", 1);
 
-    registerIntOption_("max_num_perm", "<num>", 16384, "Maximum number of permutations a sequence can have", false);
+    registerIntOption_("max_num_perm", "<num>", 16384, "Maximum number of permutations a sequence can have", "Max number of permutations", false);
     setMinInt_("max_num_perm", 1);
 
-    registerDoubleOption_("modeling_score_threshold", "<value>", 0.95, "Minimum score a PSM needs to be considered for modeling", false);
+    registerDoubleOption_("modeling_score_threshold", "<value>", 0.95, "Minimum score a PSM needs to be considered for modeling", "Modeling score threshold", false);
     setMinFloat_("modeling_score_threshold", 0.0);
     
-    registerDoubleOption_("scoring_threshold", "<value>", 0.0, "PSMs below this value will be discarded", false);
+    registerDoubleOption_("scoring_threshold", "<value>", 0.0, "PSMs below this value will be discarded", "Scoring threshold", false);
     setMinFloat_("scoring_threshold", 0.0);
     
-    registerIntOption_("min_num_psms_model", "<num>", 50, "The minimum number of PSMs you need for any charge state in order to build a model for it", false);
+    registerIntOption_("min_num_psms_model", "<num>", 50, "The minimum number of PSMs you need for any charge state in order to build a model for it", "Min PSMs per model", false);
     setMinInt_("min_num_psms_model", 1);
 
-    registerIntOption_("num_threads", "<num>", 6, "For multi-threading, 0 = use all CPU found by JAVA", false);
+    registerIntOption_("num_threads", "<num>", 6, "For multi-threading, 0 = use all CPU found by JAVA", "Threads", false);
     setMinInt_("num_threads", 0);
 
-    registerStringOption_("run_mode", "<choice>", "0", "Determines how Luciphor will run: 0 = calculate FLR then rerun scoring without decoys (two iterations), 1 = Report Decoys: calculate FLR but don't rescore PSMs, all decoy hits will be reported", false);
+    registerStringOption_("run_mode", "<choice>", "0", "Determines how Luciphor will run: 0 = calculate FLR then rerun scoring without decoys (two iterations), 1 = Report Decoys: calculate FLR but don't rescore PSMs, all decoy hits will be reported", "Run mode", false);
     setValidStrings_("run_mode", ListUtils::create<std::string>("0,1"));
 
-    registerDoubleOption_("rt_tolerance", "<num>", 0.01, "Set the retention time tolerance (for the mapping of identifications to spectra in case multiple search engines were used)", false);
+    registerDoubleOption_("rt_tolerance", "<num>", 0.01, "Set the retention time tolerance (for the mapping of identifications to spectra in case multiple search engines were used)", "RT tolerance", false);
     setMinFloat_("rt_tolerance", 0.0);
     
-    registerInputFile_("java_executable", "<file>", "java", "The Java executable. Usually Java is on the system PATH. If Java is not found, use this parameter to specify the full path to Java", false, false, {"is_executable"});
-    registerIntOption_("java_memory", "<num>", 3500, "Maximum Java heap size (in MB)", false);
-    registerIntOption_("java_permgen", "<num>", 0, "Maximum Java permanent generation space (in MB); only for Java 7 and below", false, true);
+    registerInputFile_("java_executable", "<file>", "java", "The Java executable. Usually Java is on the system PATH. If Java is not found, use this parameter to specify the full path to Java", "Java executable", false, false, {"is_executable"});
+    registerIntOption_("java_memory", "<num>", 3500, "Maximum Java heap size (in MB)", "Java memory", false);
+    registerIntOption_("java_permgen", "<num>", 0, "Maximum Java permanent generation space (in MB); only for Java 7 and below", "Java permgen", false, true);
   }
   
   std::string makeModString_(const std::string& mod_name)

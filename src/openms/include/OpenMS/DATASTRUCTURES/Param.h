@@ -88,6 +88,8 @@ public:
       std::string name;
       /// Description of the entry
       std::string description;
+      /// Short label/description of the entry (e.g. for compact user interfaces)
+      std::string short_description;
       /// Value associated with the entry
       ParamValue value;
       /// Tags list, used e.g. for advanced parameter tag
@@ -395,6 +397,20 @@ protected:
       @exception Exception::ElementNotFound is thrown if the parameter does not exists.
     */
     const std::string& getDescription(const std::string& key) const;
+
+    /**
+      @brief Returns the short description of a parameter.
+
+      @exception Exception::ElementNotFound is thrown if the parameter does not exists.
+    */
+    const std::string& getShortDescription(const std::string& key) const;
+
+    /**
+      @brief Sets a short description for an existing parameter.
+
+      @exception Exception::ElementNotFound is thrown if the parameter does not exists.
+    */
+    void setShortDescription(const std::string& key, const std::string& short_description);
 
     /**
       @brief Sets a description for an existing section

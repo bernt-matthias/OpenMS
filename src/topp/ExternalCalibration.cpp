@@ -84,20 +84,20 @@ protected:
   void registerOptionsAndFlags_() override
   {
     // data
-    registerInputFile_("in", "<file>", "", "Input peak file");
+    registerInputFile_("in", "<file>", "", "Input peak file", "Input file");
     setValidFormats_("in", ListUtils::create<std::string>("mzML"));
-    registerOutputFile_("out", "<file>", "", "Output file ");
+    registerOutputFile_("out", "<file>", "", "Output file ", "Output file");
     setValidFormats_("out", ListUtils::create<std::string>("mzML"));
         
     addEmptyLine_();
 
-    registerDoubleOption_("offset", "", 0.0, "Mass offset in ppm", false);
-    registerDoubleOption_("slope", "", 0.0, "Slope (dependent on m/z)", false);
-    registerDoubleOption_("power", "", 0.0, "Power (dependent on m/z)", false);
+    registerDoubleOption_("offset", "", 0.0, "Mass offset in ppm", "Offset", false);
+    registerDoubleOption_("slope", "", 0.0, "Slope (dependent on m/z)", "Slope", false);
+    registerDoubleOption_("power", "", 0.0, "Power (dependent on m/z)", "Power", false);
     
     addEmptyLine_();
     
-    registerIntList_("ms_level", "i j ...", ListUtils::create<int>("1,2,3"), "Target MS levels to apply the transformation onto. Scans with other levels remain unchanged.", false);
+    registerIntList_("ms_level", "i j ...", ListUtils::create<int>("1,2,3"), "Target MS levels to apply the transformation onto. Scans with other levels remain unchanged.", "MS level", false);
   }
 
   ExitCodes main_(int, const char**) override

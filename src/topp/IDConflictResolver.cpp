@@ -88,9 +88,9 @@ protected:
 
   void registerOptionsAndFlags_() override
   {
-    registerInputFile_("in", "<file>", "", "Input file (data annotated with identifications)");
+    registerInputFile_("in", "<file>", "", "Input file (data annotated with identifications)", "Input file");
     setValidFormats_("in", ListUtils::create<std::string>("featureXML,consensusXML,featureparquet,consensusparquet"));
-    registerOutputFile_("out", "<file>", "", "Output file (data with one peptide identification per feature)");
+    registerOutputFile_("out", "<file>", "", "Output file (data with one peptide identification per feature)", "Output file");
     setValidFormats_("out", ListUtils::create<std::string>("featureXML,consensusXML,featureparquet,consensusparquet"));
     registerStringOption_("resolve_method", "<resolve_method>", "best_score",
       "Method used to select the final peptide identification from (potentially multiple) identifications of a feature.\n"
@@ -98,9 +98,9 @@ protected:
       "'rank_aggregation': Aggregate all identifications of a feature by rank across replicates. "
       "Each unique sequence receives a rank in every identification in which it appears (rank 0 = best hit). "
       "Sequences absent from an identification receive a penalty rank equal to the maximum number of considered hits. "
-      "The sequence with the best average rank score is selected.", false);
+      "The sequence with the best average rank score is selected.", "Resolve method", false);
     setValidStrings_("resolve_method", ListUtils::create<std::string>("best_score,rank_aggregation"));
-    registerStringOption_("resolve_between_features", "<resolve_between_features>", "off", "A map may contain multiple features with both identical (possibly modified i.e. not stripped) sequence and charge state. The feature with the 'highest intensity' is very likely the most reliable one. When switched on, the filter removes the sequence annotation from the lower intensity features, thereby resolving the multiplicity. Only the most reliable features for each (possibly modified i.e. not stripped) sequence maintain annotated with this peptide sequence.", false);
+    registerStringOption_("resolve_between_features", "<resolve_between_features>", "off", "A map may contain multiple features with both identical (possibly modified i.e. not stripped) sequence and charge state. The feature with the 'highest intensity' is very likely the most reliable one. When switched on, the filter removes the sequence annotation from the lower intensity features, thereby resolving the multiplicity. Only the most reliable features for each (possibly modified i.e. not stripped) sequence maintain annotated with this peptide sequence.", "Resolve between features", false);
     setValidStrings_("resolve_between_features", ListUtils::create<std::string>("off,highest_intensity"));
   }
 

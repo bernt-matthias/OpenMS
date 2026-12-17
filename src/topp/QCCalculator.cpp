@@ -88,17 +88,17 @@ public:
 protected:
   void registerOptionsAndFlags_() override
   {
-    registerInputFile_("in", "<file>", "", "raw data input file (this is relevant if you want to look at MS1, MS2 and precursor peak information)");
+    registerInputFile_("in", "<file>", "", "raw data input file (this is relevant if you want to look at MS1, MS2 and precursor peak information)", "Input file");
     setValidFormats_("in", ListUtils::create<std::string>("mzML"));
-    registerOutputFile_("out", "<file>", "", "Your QC file.");
+    registerOutputFile_("out", "<file>", "", "Your QC file.", "Output file");
     setValidFormats_("out", {"mzQC"});
-    registerStringOption_("label", "<label>", "label", "unique name for the run that can be used in a figure label", false);
-    registerStringOption_("name", "<contact_name>", "", "name of the person creating this mzQC file", false);
-    registerStringOption_("address", "<contact_address>", "", "contact address (mail/e-mail or phone)", false);
-    registerStringOption_("description", "<description>", "", "description and comments about the mzQC file contents", false);
-    registerInputFile_("id", "<file>", "", "Input idXML file containing the identifications. Your identifications will be exported in an easy-to-read format", false);
+    registerStringOption_("label", "<label>", "label", "unique name for the run that can be used in a figure label", "Label", false);
+    registerStringOption_("name", "<contact_name>", "", "name of the person creating this mzQC file", "Creator name", false);
+    registerStringOption_("address", "<contact_address>", "", "contact address (mail/e-mail or phone)", "Address", false);
+    registerStringOption_("description", "<description>", "", "description and comments about the mzQC file contents", "Description", false);
+    registerInputFile_("id", "<file>", "", "Input idXML file containing the identifications. Your identifications will be exported in an easy-to-read format", "ID", false);
     setValidFormats_("id", ListUtils::create<std::string>("idXML"));
-    registerInputFile_("feature", "<file>", "", "feature input file (this is relevant for most QC issues)", false);
+    registerInputFile_("feature", "<file>", "", "feature input file (this is relevant for most QC issues)", "Feature file", false);
     setValidFormats_("feature", ListUtils::create<std::string>("featureXML"));
   }
 

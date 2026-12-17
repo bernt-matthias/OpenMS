@@ -71,16 +71,16 @@ protected:
 
   void registerOptionsAndFlags_() override
   {
-    registerInputFileList_("in", "<file(s)>", StringList(), "MzML Input file(s)");
+    registerInputFileList_("in", "<file(s)>", StringList(), "MzML Input file(s)", "Input file");
     setValidFormats_("in", ListUtils::create<std::string>("mzML"));
 
-    registerInputFileList_("in_featureinfo", "<file(s)>", StringList(), "FeatureXML input with feature and adduct information", false);
+    registerInputFileList_("in_featureinfo", "<file(s)>", StringList(), "FeatureXML input with feature and adduct information", "Input feature", false);
     setValidFormats_("in_featureinfo", ListUtils::create<std::string>("featureXML"));
 
-    registerOutputFile_("out","<file>", "", "Internal SIRIUS .ms format after OpenMS preprocessing");
+    registerOutputFile_("out","<file>", "", "Internal SIRIUS .ms format after OpenMS preprocessing", "Output file");
     setValidFormats_("out", ListUtils::create<std::string>("ms"));
 
-    registerOutputFile_("out_compoundinfo","<file>", "", "File (.tsv) with information on processed compounds which are associated with a feature. Required for AssayGeneratorMetaboSirius tool.", false);
+    registerOutputFile_("out_compoundinfo","<file>", "", "File (.tsv) with information on processed compounds which are associated with a feature. Required for AssayGeneratorMetaboSirius tool.", "Compound info file", false);
     setValidFormats_("out_compoundinfo", ListUtils::create<std::string>("tsv"));
 
     addEmptyLine_();

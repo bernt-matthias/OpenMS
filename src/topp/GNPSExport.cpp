@@ -102,22 +102,22 @@ protected:
   // it gets automatically called on tool execution
   void registerOptionsAndFlags_() override
   {
-    registerInputFile_("in_cm", "<file>", "", "Input consensusXML file containing only consensusElements with \"peptide\" annotations.");
+    registerInputFile_("in_cm", "<file>", "", "Input consensusXML file containing only consensusElements with \"peptide\" annotations.", "Input consensus");
     setValidFormats_("in_cm", {"consensusXML"});
 
-    registerInputFileList_("in_mzml", "<files>", ListUtils::create<std::string>(""), "Original mzml files containing the ms2 spectra (aka peptide annotation). \nMust be in order that the consensusXML file maps the original mzML files.");
+    registerInputFileList_("in_mzml", "<files>", ListUtils::create<std::string>(""), "Original mzml files containing the ms2 spectra (aka peptide annotation). \nMust be in order that the consensusXML file maps the original mzML files.", "mzML input");
     setValidFormats_("in_mzml", {"mzML"});
 
-    registerOutputFile_("out", "<file>", "", "Output MGF file.");
+    registerOutputFile_("out", "<file>", "", "Output MGF file.", "Output file");
     setValidFormats_("out", {"mgf"});
 
-    registerOutputFile_("out_quantification", "<file>", "", "Output feature quantification table.");
+    registerOutputFile_("out_quantification", "<file>", "", "Output feature quantification table.", "Quantification output");
     setValidFormats_("out_quantification", {"txt"});
 
-    registerOutputFile_("out_pairs", "<file>", "", "Output supplementary pairs table for IIMN.", false);
+    registerOutputFile_("out_pairs", "<file>", "", "Output supplementary pairs table for IIMN.", "Pairs output", false);
     setValidFormats_("out_pairs", {"csv"});
 
-    registerOutputFile_("out_meta_values", "<file>", "", "Output meta value file.", false);
+    registerOutputFile_("out_meta_values", "<file>", "", "Output meta value file.", "Output metadata values", false);
     setValidFormats_("out_meta_values", {"tsv"});
 
     addEmptyLine_();

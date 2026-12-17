@@ -88,13 +88,13 @@ public:
 protected:
   void registerOptionsAndFlags_() override
   {
-    registerInputFile_("in", "<file>", "", "Input file (idXML or idparquet) containing the identifications.");
+    registerInputFile_("in", "<file>", "", "Input file (idXML or idparquet) containing the identifications.", "Input file");
     setValidFormats_("in", ListUtils::create<std::string>("idXML,idparquet"));
     registerInputFile_("fasta", "<file>", "", "Input sequence database in FASTA format. "
                                               "Leave empty for using the same DB as used for the input idXML (this might fail). "
-                                              "Non-existing relative filenames are looked up via 'OpenMS.ini:id_db_dir'", false, false, { "skipexists" });
+                                              "Non-existing relative filenames are looked up via 'OpenMS.ini:id_db_dir'", "FASTA", false, false, { "skipexists" });
     setValidFormats_("fasta", { "fasta" }, false);
-    registerOutputFile_("out", "<file>", "", "Output file (idXML or idparquet).");
+    registerOutputFile_("out", "<file>", "", "Output file (idXML or idparquet).", "Output file");
     setValidFormats_("out", {"idXML","idparquet"});
 
     registerFullParam_(PeptideIndexing().getParameters());

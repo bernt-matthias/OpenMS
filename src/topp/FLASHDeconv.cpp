@@ -57,81 +57,81 @@ protected:
   // it gets automatically called on tool execution
   void registerOptionsAndFlags_() override
   {
-    registerInputFile_("in", "<file>", "", "Input file in mzML format. ");
+    registerInputFile_("in", "<file>", "", "Input file in mzML format. ", "Input file");
     setValidFormats_("in", {"mzML",
 #ifdef WITH_THERMO_RAW
       "raw",
 #endif
     });
 
-    registerOutputFile_("out", "<file>", "", "Default output tsv file containing deconvolved features");
+    registerOutputFile_("out", "<file>", "", "Default output tsv file containing deconvolved features", "Output file");
     setValidFormats_("out", ListUtils::create<std::string>("tsv"));
 
     registerOutputFile_(
       "out_spec1", "<file>", "",
-      "Output tsv file for deconvolved MS1 spectra. Use -out_spec2, ..., -out_spec4 for MS2, ..., MS4 spectra.", false);
+      "Output tsv file for deconvolved MS1 spectra. Use -out_spec2, ..., -out_spec4 for MS2, ..., MS4 spectra.", "Output MS1", false);
     setValidFormats_("out_spec1", ListUtils::create<std::string>("tsv"));
 
-    registerOutputFile_("out_spec2", "<file>", "", "Output TSV files for deconvolved MS2 spectra.", false, true);
+    registerOutputFile_("out_spec2", "<file>", "", "Output TSV files for deconvolved MS2 spectra.", "Output MS2", false, true);
     setValidFormats_("out_spec2", ListUtils::create<std::string>("tsv"));
 
-    registerOutputFile_("out_spec3", "<file>", "", "Output TSV files for deconvolved MS3 spectra.", false, true);
+    registerOutputFile_("out_spec3", "<file>", "", "Output TSV files for deconvolved MS3 spectra.", "Output MS3", false, true);
     setValidFormats_("out_spec3", ListUtils::create<std::string>("tsv"));
 
-    registerOutputFile_("out_spec4", "<file>", "", "Output TSV files for deconvolved MS4 spectra.", false, true);
+    registerOutputFile_("out_spec4", "<file>", "", "Output TSV files for deconvolved MS4 spectra.", "Output MS4", false, true);
     setValidFormats_("out_spec4", ListUtils::create<std::string>("tsv"));
 
-    registerOutputFile_("out_mzml", "<file>", "", "Output mzML file containing deconvolved spectra (for all MS levels).", false);
+    registerOutputFile_("out_mzml", "<file>", "", "Output mzML file containing deconvolved spectra (for all MS levels).", "mzML output", false);
     setValidFormats_("out_mzml", ListUtils::create<std::string>("mzML"));
 
-    registerOutputFile_("out_quant", "<file>", "", "Output tsv file with isobaric quantification results for MS2 spectra.", false);
+    registerOutputFile_("out_quant", "<file>", "", "Output tsv file with isobaric quantification results for MS2 spectra.", "Quantification output", false);
     setValidFormats_("out_quant", ListUtils::create<std::string>("tsv"));
 
     registerOutputFile_("out_annotated_mzml", "<file>", "",
-                        "Output annotated mzML file with monoisotopic mass, charge, and isotope index metadata for peaks. Unannotated peaks are also retained without metadata.",
+                        "Output annotated mzML file with monoisotopic mass, charge, and isotope index metadata for peaks. Unannotated peaks are also retained without metadata.", "Output annotated mzML",
                         false);
     setValidFormats_("out_annotated_mzml", ListUtils::create<std::string>("mzML"));
 
     registerOutputFile_(
       "out_msalign1", "<file>", "",
-      "Output msalign (TopFD and ProMex compatible) file for MS1 deconvolved spectra. Ensure filename ends with ms1.msalign for TopPIC GUI compatibility (e.g., result_ms1.msalign; refer to TopPIC input formats).",
+      "Output msalign (TopFD and ProMex compatible) file for MS1 deconvolved spectra. Ensure filename ends with ms1.msalign for TopPIC GUI compatibility (e.g., result_ms1.msalign; refer to TopPIC input formats).", "Output MSAlign 1",
       false);
     setValidFormats_("out_msalign1", ListUtils::create<std::string>("msalign"), false);
 
     registerOutputFile_("out_msalign2", "<file>", "",
-                        "Output msalign (TopFD and ProMex compatible) file for MS2 deconvolved spectra. Ensure filename ends with ms2.msalign for TopPIC GUI compatibility (e.g., result_ms2.msalign; refer to TopPIC input formats).",
+                        "Output msalign (TopFD and ProMex compatible) file for MS2 deconvolved spectra. Ensure filename ends with ms2.msalign for TopPIC GUI compatibility (e.g., result_ms2.msalign; refer to TopPIC input formats).", "Output MSAlign 2",
                         false, true);
     setValidFormats_("out_msalign2", ListUtils::create<std::string>("msalign"), false);
 
     registerOutputFile_("out_feature1", "<file>", "",
-                        "Output feature file (TopFD compatible) for MS1 spectra. It is needed for TopPIC feature intensity output (refer to TopPIC input formats).",
+                        "Output feature file (TopFD compatible) for MS1 spectra. It is needed for TopPIC feature intensity output (refer to TopPIC input formats).", "Output feature 1",
                         false);
 
     setValidFormats_("out_feature1", ListUtils::create<std::string>("feature"), false);
 
     registerOutputFile_("out_feature2", "<file>", "",
-                        "Output feature file (TopFD compatible) for MS2 spectra. It is needed for TopPIC feature intensity output (refer to TopPIC input formats).",
+                        "Output feature file (TopFD compatible) for MS2 spectra. It is needed for TopPIC feature intensity output (refer to TopPIC input formats).", "Output feature 2",
                         false, true);
 
     setValidFormats_("out_feature2", ListUtils::create<std::string>("feature"), false);
 
-    registerFlag_("keep_empty_out", "Retain empty output files (e.g., *.tsv files with no features).");
+    registerFlag_("keep_empty_out", "Retain empty output files (e.g., *.tsv files with no features).", "Keep empty output");
 
     registerIntOption_("mzml_mass_charge", "<0:uncharged 1: +1 charged -1: -1 charged>", 0,
-                       "Charge state of deconvolved masses in mzML output specified by -out_mzml.", false, true);
+                       "Charge state of deconvolved masses in mzML output specified by -out_mzml.", "mzML mass charge", false, true);
     setMinInt_("mzml_mass_charge", -1);
     setMaxInt_("mzml_mass_charge", 1);
 
     registerFlag_("write_detail",
-                  "Include detailed peak information (m/z, intensity, charge, isotope index) for each deconvolved mass in the output spectrum tsv files specified by out_spec* options.",
+                  "Include detailed peak information (m/z, intensity, charge, isotope index) for each deconvolved mass in the output spectrum tsv files specified by out_spec* options.", "Write detail",
                   false);
 
-    registerDoubleOption_("min_mz", "<m/z value>", -1.0, "Specify the minimum m/z values for peaks considered during deconvolution. Negative values disable the threshold.", false, true);
-    registerDoubleOption_("max_mz", "<m/z value>", -1.0, "Specify the maximum m/z values for peaks considered during deconvolution. Negative values disable the threshold.", false, true);
-    registerDoubleOption_("min_rt", "<RT value>", -1.0, "Specify the minimum retention time (in minutes) for spectra considered during deconvolution. Negative values disable the threshold.", false, true);
-    registerDoubleOption_("max_rt", "<RT value>", -1.0, "Specify the maximum retention time (in minutes) for spectra considered during deconvolution. Negative values disable the threshold.", false, true);
+    registerDoubleOption_("min_mz", "<m/z value>", -1.0, "Specify the minimum m/z values for peaks considered during deconvolution. Negative values disable the threshold.", "Min m/z", false, true);
+    registerDoubleOption_("max_mz", "<m/z value>", -1.0, "Specify the maximum m/z values for peaks considered during deconvolution. Negative values disable the threshold.", "Max m/z", false, true);
+    registerDoubleOption_("min_rt", "<RT value>", -1.0, "Specify the minimum retention time (in minutes) for spectra considered during deconvolution. Negative values disable the threshold.", "Min RT", false, true);
+    registerDoubleOption_("max_rt", "<RT value>", -1.0, "Specify the maximum retention time (in minutes) for spectra considered during deconvolution. Negative values disable the threshold.", "Max RT", false, true);
 
-    registerIntOption_("max_ms_level", "<MS level>", -1, "Set the maximum MS level (inclusive) for deconvolution. Negative values disable the threshold.", false, true);
+    registerIntOption_("max_ms_level", "<MS level>", -1, "Set the maximum MS level (inclusive) for deconvolution. Negative values disable the threshold.", "Max MS level", false, true);
 
     registerSubsection_("FD", "FLASHDeconv algorithm parameters");
     registerSubsection_("SD", "Spectral deconvolution parameters");

@@ -79,25 +79,25 @@ class TOPPCorrelateMasstraces
 
   void registerOptionsAndFlags_() override
   {
-    registerInputFile_("in_ms1","<file>","","MS1 mass traces");
+    registerInputFile_("in_ms1","<file>","","MS1 mass traces", "MS1 input");
     setValidFormats_("in_ms1",ListUtils::create<std::string>("consensusXML"));
 
-    registerInputFile_("in_swath","<file>","","MS2 / SWATH mass traces");
+    registerInputFile_("in_swath","<file>","","MS2 / SWATH mass traces", "SWATH input");
     setValidFormats_("in_swath",ListUtils::create<std::string>("consensusXML"));
 
-    registerOutputFile_("out","<file>","","output file");
+    registerOutputFile_("out","<file>","","output file", "Output file");
     setValidFormats_("out",ListUtils::create<std::string>("mzML"));
 
-    // registerFlag_("ms1_centric","MS1 centric - find MS1 features first and then add MS2s (MSE like)");
-    registerFlag_("assign_unassigned_to_all","Assign unassigned MS2 fragments to all precursors (only for ms1_centrif)");
+    // registerFlag_("ms1_centric","MS1 centric - find MS1 features first and then add MS2s (MSE like)", "MS1-centric");
+    registerFlag_("assign_unassigned_to_all","Assign unassigned MS2 fragments to all precursors (only for ms1_centrif)", "Assign unassigned to all");
 
-    registerDoubleOption_("min_pearson_correlation", "<double>", 0.7, "Minimal pearson correlation score to match elution profiles to each other.", false); // try 0.3, 0.5 and 0.7
-    registerIntOption_("max_lag", "<number>", 1, "Maximal lag (e.g. by how many spectra the peak may be shifted at most). This parameter will depend on your chromatographic setup but a number between 1 and 3 is usually sensible.", false);
-    registerIntOption_("min_nr_ions", "<number>", 3, "Minimal number of ions to report a spectrum.", false);
-    registerDoubleOption_("max_rt_apex_difference", "<double>", 5.0, "Maximal difference of the apex in retention time (in seconds). This is a hard parameter, all profiles further away will not be considered at all.", false);
+    registerDoubleOption_("min_pearson_correlation", "<double>", 0.7, "Minimal pearson correlation score to match elution profiles to each other.", "Min Pearson correlation", false); // try 0.3, 0.5 and 0.7
+    registerIntOption_("max_lag", "<number>", 1, "Maximal lag (e.g. by how many spectra the peak may be shifted at most). This parameter will depend on your chromatographic setup but a number between 1 and 3 is usually sensible.", "Max lag", false);
+    registerIntOption_("min_nr_ions", "<number>", 3, "Minimal number of ions to report a spectrum.", "Min number of ions", false);
+    registerDoubleOption_("max_rt_apex_difference", "<double>", 5.0, "Maximal difference of the apex in retention time (in seconds). This is a hard parameter, all profiles further away will not be considered at all.", "Max RT apex difference", false);
 
-    registerDoubleOption_("swath_lower", "<double>", 0.0, "Swath lower isolation window", false);
-    registerDoubleOption_("swath_upper", "<double>", 0.0, "Swath upper isolation window", false);
+    registerDoubleOption_("swath_lower", "<double>", 0.0, "Swath lower isolation window", "SWATH lower", false);
+    registerDoubleOption_("swath_upper", "<double>", 0.0, "Swath upper isolation window", "SWATH upper", false);
   }
 
  public:

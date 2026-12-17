@@ -156,12 +156,12 @@ protected:
     registerTOPPSubsection_("report", "Reporting and optional evidence-export options");
     registerTOPPSubsection_("ipf", "Inference of peptidoforms (site localization of modifications)");
 
-    registerInputFileList_("in", "<files>", {}, "DIA runs (Thermo raw, mzML, ...)");
+    registerInputFileList_("in", "<files>", {}, "DIA runs (Thermo raw, mzML, ...)", "Input file");
     registerInputFile_("lib", "<file>", "", "Library (PQP, OpenSWATH TSV or OpenDIA .parquet) with decoys named DECOY_<target TRAML_ID> (search fragments, "
                        "up to 6 per precursor). A PQP is converted once to <stem>.opendia.parquet next to it, a TSV to <file>.opendia.parquet "
                        "(in out_dir if the directory of the TSV is not writable). Later runs read the Parquet copy while the source keeps its "
                        "size and modification time. Gene annotations are read from a PQP only. "
-                       "Either -lib or -fasta", false);
+                       "Either -lib or -fasta", "Library file", false);
     setValidFormats_("lib", {"pqp", "tsv", "parquet"});
     registerInputFile_("fasta", "<file>", "", "Instead of -lib: build one fixed library from this FASTA for all runs. "
                        "In silico digestion with one pseudo-reversed decoy per target peptidoform, PeptDeep RT (and CCS), a "
@@ -170,175 +170,175 @@ protected:
                        "-fasta_library:prefilter_pairs best target-decoy pairs (by the larger learned survey score of target and decoy, "
                        "so both are treated alike, pooled over charge siblings plus "
                        "0.5 x the protein's top-3 mean), then the -fasta_library:fragments best PeptDeep fragments for the kept pairs. Cached in -fasta_library:library_cache. Needs a "
-                       "WITH_ONNX build", false);
+                       "WITH_ONNX build", "FASTA", false);
     setValidFormats_("fasta", {"fasta"});
-    registerStringOption_("fasta_library:enzyme", "<name>", "Trypsin/P", "Digestion enzyme (OpenMS enzyme name)", false);
-    registerIntOption_("fasta_library:missed_cleavages", "<n>", 1, "Maximum missed cleavages", false);
+    registerStringOption_("fasta_library:enzyme", "<name>", "Trypsin/P", "Digestion enzyme (OpenMS enzyme name)", "Library enzyme", false);
+    registerIntOption_("fasta_library:missed_cleavages", "<n>", 1, "Maximum missed cleavages", "Missed cleavages", false);
     setMinInt_("fasta_library:missed_cleavages", 0);
-    registerIntOption_("fasta_library:min_length", "<n>", 7, "Minimum peptide length", false);
+    registerIntOption_("fasta_library:min_length", "<n>", 7, "Minimum peptide length", "Min length", false);
     setMinInt_("fasta_library:min_length", 4);
-    registerIntOption_("fasta_library:max_length", "<n>", 30, "Maximum peptide length", false);
+    registerIntOption_("fasta_library:max_length", "<n>", 30, "Maximum peptide length", "Max length", false);
     setMinInt_("fasta_library:max_length", 4);
-    registerIntOption_("fasta_library:min_charge", "<z>", 2, "Minimum precursor charge", false);
+    registerIntOption_("fasta_library:min_charge", "<z>", 2, "Minimum precursor charge", "Min charge", false);
     setMinInt_("fasta_library:min_charge", 1);
-    registerIntOption_("fasta_library:max_charge", "<z>", 4, "Maximum precursor charge", false);
+    registerIntOption_("fasta_library:max_charge", "<z>", 4, "Maximum precursor charge", "Max charge", false);
     setMinInt_("fasta_library:max_charge", 1);
-    registerDoubleOption_("fasta_library:min_mz", "<m/z>", 400.0, "Minimum precursor m/z", false);
-    registerDoubleOption_("fasta_library:max_mz", "<m/z>", 1200.0, "Maximum precursor m/z", false);
-    registerStringList_("fasta_library:fixed_mods", "<mods>", {"Carbamidomethyl (C)"}, "Fixed modifications (UniMod names, residue modifications only)", false);
+    registerDoubleOption_("fasta_library:min_mz", "<m/z>", 400.0, "Minimum precursor m/z", "Min m/z", false);
+    registerDoubleOption_("fasta_library:max_mz", "<m/z>", 1200.0, "Maximum precursor m/z", "Max m/z", false);
+    registerStringList_("fasta_library:fixed_mods", "<mods>", {"Carbamidomethyl (C)"}, "Fixed modifications (UniMod names, residue modifications only)", "Fixed mods", false);
     registerStringList_("fasta_library:variable_mods", "<mods>", {"Oxidation (M)"}, "Variable modifications (UniMod names, residue "
-                        "modifications only: a terminal modification leaves no pseudo-reversed decoy)", false);
-    registerIntOption_("fasta_library:max_variable_mods", "<n>", 1, "Maximum variable modifications per peptide", false);
+                        "modifications only: a terminal modification leaves no pseudo-reversed decoy)", "Variable mods", false);
+    registerIntOption_("fasta_library:max_variable_mods", "<n>", 1, "Maximum variable modifications per peptide", "Max variable mods", false);
     setMinInt_("fasta_library:max_variable_mods", 0);
     registerIntOption_("fasta_library:fragments", "<n>", 12, "Predicted fragments per precursor in the library (b/y, ordinal >= 3); "
-                       "the search uses the top 6, scoring the top 12; at least 5 are required for calibration", false);
+                       "the search uses the top 6, scoring the top 12; at least 5 are required for calibration", "Library fragments", false);
     setMinInt_("fasta_library:fragments", 5);
     setMaxInt_("fasta_library:fragments", 99);
-    registerDoubleOption_("fasta_library:fragment_min_mz", "<m/z>", 200.0, "Minimum fragment m/z", false);
-    registerDoubleOption_("fasta_library:fragment_max_mz", "<m/z>", 1800.0, "Maximum fragment m/z", false);
+    registerDoubleOption_("fasta_library:fragment_min_mz", "<m/z>", 200.0, "Minimum fragment m/z", "Fragment min m/z", false);
+    registerDoubleOption_("fasta_library:fragment_max_mz", "<m/z>", 1800.0, "Maximum fragment m/z", "Fragment max m/z", false);
     registerIntOption_("fasta_library:prefilter_pairs", "<n>", 1600000, "Target-decoy pairs kept by the survey prefilter and predicted "
-                       "(0 = no prefilter, every candidate pair is predicted; default K = 1.6M fixed validated compromise)", false);
+                       "(0 = no prefilter, every candidate pair is predicted; default K = 1.6M fixed validated compromise)", "Prefilter pairs", false);
     setMinInt_("fasta_library:prefilter_pairs", 0);
     registerIntOption_("fasta_library:survey_runs", "<n>", static_cast<int>(OpenDIA::SURVEY_RUNS_DEFAULT),
                        "Runs searched by the survey prefilter (0 = every run). The runs come in a fixed pseudo-random order "
-                       "of their file names; a run that cannot be surveyed is replaced by the next.", false);
+                       "of their file names; a run that cannot be surveyed is replaced by the next.", "Survey runs", false);
     setMinInt_("fasta_library:survey_runs", 0);
     registerStringOption_("fasta_library:instrument", "<name>", "auto", "PeptDeep instrument (auto: timsTOF for Bruker .d and .d.zip runs, SciexTOF for "
-                          ".wiff, QE otherwise)", false);
+                          ".wiff, QE otherwise)", "Library instrument", false);
     setValidStrings_("fasta_library:instrument", {"auto", "QE", "Lumos", "timsTOF", "SciexTOF", "ThermoTOF"});
-    registerDoubleOption_("fasta_library:nce", "<nce>", 30.0, "PeptDeep normalized collision energy", false);
-    registerStringOption_("fasta_library:library_im", "<mode>", "auto", "Predict precursor 1/K0 from PeptDeep CCS (auto: for .d runs)", false);
+    registerDoubleOption_("fasta_library:nce", "<nce>", 30.0, "PeptDeep normalized collision energy", "Library NCE", false);
+    registerStringOption_("fasta_library:library_im", "<mode>", "auto", "Predict precursor 1/K0 from PeptDeep CCS (auto: for .d runs)", "Library IM", false);
     setValidStrings_("fasta_library:library_im", {"auto", "on", "off"});
     registerStringOption_("fasta_library:library_cache", "<dir>", "", "Directory of the cached libraries (default: out_dir). A library "
-                          "built earlier with the same FASTA, settings, runs, models and OpenMS revision is reused", false);
+                          "built earlier with the same FASTA, settings, runs, models and OpenMS revision is reused", "Library cache", false);
     registerStringOption_("fasta_library:model_dir", "<dir>", "", "Directory with peptdeep_{rt,ms2,ccs}_dynamic.onnx; empty uses the "
-                          "installed models", false, true);
+                          "installed models", "Model dir", false, true);
     registerStringOption_("fasta_library:prediction_store", "<dir>", "", "Store of PeptDeep predictions shared by runs and "
                           "experiments: only missing predictions are made. Empty: $OPENDIA_PREDICTION_STORE, else the user cache "
-                          "directory; 'none': no store", false, true);
+                          "directory; 'none': no store", "Prediction store", false, true);
     registerFlag_("fasta_library:survey_only", "Advanced: stop after the survey and write <fasta stem>.survey.<key hash>.tsv "
-                  "(the log gives the full path)", true);
-    registerFlag_("fasta_library:survey_normalized", "Advanced: survey co-elution on fragments scaled to their own maximum", true);
+                  "(the log gives the full path)", "Survey only", true);
+    registerFlag_("fasta_library:survey_normalized", "Advanced: survey co-elution on fragments scaled to their own maximum", "Survey normalized", true);
     registerFlag_("fasta_library:survey_features", "Advanced: also write <fasta stem>.survey.features.<key hash>.tsv (best survey candidate per "
-                  "precursor and run)", true);
+                  "precursor and run)", "Survey features", true);
     registerInputFile_("library:scoring_lib", "<file>", "", "Optional library (PQP or OpenDIA .parquet) with up to 12 scoring fragments per precursor "
-                       "(same precursor IDs); default: the search fragments", false);
+                       "(same precursor IDs); default: the search fragments", "Scoring library", false);
     setValidFormats_("library:scoring_lib", {"pqp", "parquet"});
-    registerOutputDir_("out_dir", "<dir>", "", "Output directory");
+    registerOutputDir_("out_dir", "<dir>", "", "Output directory", "Output directory");
     registerIntOption_("parallel_runs", "<n>", 0,
                        "Runs analysed at the same time, each with an equal share of -threads. 0: automatic. The automatic "
                        "number uses the cores of the job (at most -threads, about " + std::to_string(OpenDIA::RunPool::THREADS_PER_RUN) +
                        " threads per run) and its memory: the largest run runs first and alone, and its measured peak sets how "
                        "many runs fit in the available memory (see -memory_limit). The spectrum cache needs room for one cache per concurrent run. "
-                       "The results do not depend on this number.", false);
+                       "The results do not depend on this number.", "Parallel runs", false);
     setMinInt_("parallel_runs", 0);
     registerDoubleOption_("memory_limit", "<GB>", 0.0,
                           "Memory for the whole process (GB), for the automatic -parallel_runs. 0: automatic (the smallest of "
                           "the cgroup memory limit of the job, SLURM's memory request and the free system memory). Set it if a "
-                          "container hides the limit of the job (the log names the source of the limit).", false);
+                          "container hides the limit of the job (the log names the source of the limit).", "Memory limit", false);
     setMinFloat_("memory_limit", 0.0);
-    registerDoubleOption_("report:q", "<q>", 0.01, "Run and global peak-group q-value cut for quantification matrices", false);
+    registerDoubleOption_("report:q", "<q>", 0.01, "Run and global peak-group q-value cut for quantification matrices", "Peak-group q-value", false);
     setMinFloat_("report:q", 0.0);
     setMaxFloat_("report:q", 1.0);
-    registerDoubleOption_("report:peptide_q", "<q>", 0.01, "Selected-context and global peptide q-value cut for the peptide matrix", false);
+    registerDoubleOption_("report:peptide_q", "<q>", 0.01, "Selected-context and global peptide q-value cut for the peptide matrix", "Peptide q-value", false);
     setMinFloat_("report:peptide_q", 0.0);
     setMaxFloat_("report:peptide_q", 1.0);
-    registerDoubleOption_("report:protein_q", "<q>", 0.01, "Selected-context and global protein q-value cut for the protein matrix", false);
+    registerDoubleOption_("report:protein_q", "<q>", 0.01, "Selected-context and global protein q-value cut for the protein matrix", "Protein q-value", false);
     setMinFloat_("report:protein_q", 0.0);
     setMaxFloat_("report:protein_q", 1.0);
-    registerStringOption_("report:inference_context", "<context>", "run-specific", "Peptide/protein reporting context, combined with their global q-value cuts; all contexts are exported", false);
+    registerStringOption_("report:inference_context", "<context>", "run-specific", "Peptide/protein reporting context, combined with their global q-value cuts; all contexts are exported", "Inference context", false);
     setValidStrings_("report:inference_context", {"run-specific", "experiment-wide"});
-    registerStringOption_("report:output_format", "<format>", "tsv", "High-level tables and matrix format (canonical QPX is always Parquet)", false);
+    registerStringOption_("report:output_format", "<format>", "tsv", "High-level tables and matrix format (canonical QPX is always Parquet)", "Output format", false);
     setValidStrings_("report:output_format", {"tsv", "parquet", "both"});
-    registerFlag_("report:peakmaps_out", "Also export measured MS1/MS2 peak maps as <run>.xipm (additional spectrum replay)");
-    registerDoubleOption_("report:peakmaps_q", "<q>", 0.01, "Run q-value cut for optional XIPM peak maps", false);
+    registerFlag_("report:peakmaps_out", "Also export measured MS1/MS2 peak maps as <run>.xipm (additional spectrum replay)", "Peak maps output");
+    registerDoubleOption_("report:peakmaps_q", "<q>", 0.01, "Run q-value cut for optional XIPM peak maps", "Peak-map q-value", false);
     setMinFloat_("report:peakmaps_q", 0.0);
     setMaxFloat_("report:peakmaps_q", 1.0);
-    registerDoubleOption_("report:peakmaps_rt_padding", "<seconds>", 15.0, "RT padding on each side of the winning peak for optional XIPM export", false);
+    registerDoubleOption_("report:peakmaps_rt_padding", "<seconds>", 15.0, "RT padding on each side of the winning peak for optional XIPM export", "Peak-map RT padding", false);
     setMinFloat_("report:peakmaps_rt_padding", 0.0);
-    registerFlag_("report:peakmaps_decoys", "Include decoys passing report:peakmaps_q in optional XIPM export");
-    registerFlag_("report:features_out", "Also write <run>.features.tsv with every scored window and its features");
+    registerFlag_("report:peakmaps_decoys", "Include decoys passing report:peakmaps_q in optional XIPM export", "Peak-map decoys");
+    registerFlag_("report:features_out", "Also write <run>.features.tsv with every scored window and its features", "Features output");
     registerFlag_("ipf:enable", "Infer the site of the inferable modifications (IPF, Rosenberger et al. 2017) after scoring; writes "
                   "the peptidoforms and peptidoform_matrix tables (format of report:output_format). Hypotheses and site-determining ions are computed at analysis time, "
-                  "not stored in the library");
-    registerStringList_("ipf:modifications", "<mods>", {"Phospho (STY)"}, "Advanced: inferable modifications as 'Name (RESIDUES)'", false, true);
-    registerIntOption_("ipf:max_alternatives", "<n>", 64, "Advanced: isomer classes with more placements are not inferred", false, true);
+                  "not stored in the library", "Enable IPF");
+    registerStringList_("ipf:modifications", "<mods>", {"Phospho (STY)"}, "Advanced: inferable modifications as 'Name (RESIDUES)'", "Modifications", false, true);
+    registerIntOption_("ipf:max_alternatives", "<n>", 64, "Advanced: isomer classes with more placements are not inferred", "Max alternatives", false, true);
     setMinInt_("ipf:max_alternatives", 1);
     setMaxInt_("ipf:max_alternatives", 64);
-    registerFlag_("ipf:no_neutral_losses", "Advanced: no neutral-loss site-determining ions", true);
-    registerDoubleOption_("ipf:max_peakgroup_pep", "<pep>", 0.7, "Advanced: only precursors with a peak-group PEP at or below this are inferred", false, true);
+    registerFlag_("ipf:no_neutral_losses", "Advanced: no neutral-loss site-determining ions", "No neutral losses", true);
+    registerDoubleOption_("ipf:max_peakgroup_pep", "<pep>", 0.7, "Advanced: only precursors with a peak-group PEP at or below this are inferred", "Max peak-group PEP", false, true);
     setMinFloat_("ipf:max_peakgroup_pep", 0.0);
     setMaxFloat_("ipf:max_peakgroup_pep", 1.0);
-    registerDoubleOption_("ipf:max_ion_pep", "<pep>", 0.6, "Advanced: site-determining ions with a larger PEP are not evidence", false, true);
+    registerDoubleOption_("ipf:max_ion_pep", "<pep>", 0.6, "Advanced: site-determining ions with a larger PEP are not evidence", "Max ion PEP", false, true);
     setMinFloat_("ipf:max_ion_pep", 0.0);
     setMaxFloat_("ipf:max_ion_pep", 1.0);
-    registerFlag_("ipf:no_propagate", "Advanced: no cross-run transfer of ion evidence between aligned windows", true);
-    registerDoubleOption_("ipf:transfer_pep", "<pep>", 0.5, "Advanced: aligned windows of other runs with a peak-group PEP at or below this add their ion evidence", false, true);
+    registerFlag_("ipf:no_propagate", "Advanced: no cross-run transfer of ion evidence between aligned windows", "No propagate", true);
+    registerDoubleOption_("ipf:transfer_pep", "<pep>", 0.5, "Advanced: aligned windows of other runs with a peak-group PEP at or below this add their ion evidence", "Transfer PEP", false, true);
     setMinFloat_("ipf:transfer_pep", 0.0);
     setMaxFloat_("ipf:transfer_pep", 1.0);
-    registerFlag_("ipf:keep_native", "Advanced: after the cross-run step, keep the within-run ion PEP when it is smaller than the combined PEP (more identifications, higher false localization rate)", true);
-    registerDoubleOption_("ipf:max_report_pep", "<pep>", 0.4, "Advanced: peptidoforms table rows with a peptidoform PEP at or below this", false, true);
+    registerFlag_("ipf:keep_native", "Advanced: after the cross-run step, keep the within-run ion PEP when it is smaller than the combined PEP (more identifications, higher false localization rate)", "Keep native", true);
+    registerDoubleOption_("ipf:max_report_pep", "<pep>", 0.4, "Advanced: peptidoforms table rows with a peptidoform PEP at or below this", "Max report PEP", false, true);
     setMinFloat_("ipf:max_report_pep", 0.0);
     setMaxFloat_("ipf:max_report_pep", 1.0);
-    registerDoubleOption_("ipf:align_tolerance", "<library RT>", 0.0, "Advanced: cross-run alignment tolerance in library RT units (0 = estimated)", false, true);
+    registerDoubleOption_("ipf:align_tolerance", "<library RT>", 0.0, "Advanced: cross-run alignment tolerance in library RT units (0 = estimated)", "Align tolerance", false, true);
     setMinFloat_("ipf:align_tolerance", 0.0);
     registerStringOption_("ipf:decoy_residues", "<residues>", "", "Advanced: residues that also get placements of each inferable "
-                          "modification, as decoy hypotheses for a false localization rate check (e.g. A)", false, true);
-    registerIntOption_("scoring:seed", "<n>", 0, "Scorer seed", false);
+                          "modification, as decoy hypotheses for a false localization rate check (e.g. A)", "Decoy residues", false, true);
+    registerIntOption_("scoring:seed", "<n>", 0, "Scorer seed", "Scoring seed", false);
     setMinInt_("scoring:seed", 0);
-    registerFlag_("calibration:im_array_as_vssc", "Interpret a spectrum ion-mobility array whose unit is not CCS as 1/K0");
-    registerIntOption_("extraction:max_peaks", "<n>", 5, "Advanced: candidate peaks kept per precursor by the search, best fragment co-elution first", false, true);
+    registerFlag_("calibration:im_array_as_vssc", "Interpret a spectrum ion-mobility array whose unit is not CCS as 1/K0", "IM array VSSC");
+    registerIntOption_("extraction:max_peaks", "<n>", 5, "Advanced: candidate peaks kept per precursor by the search, best fragment co-elution first", "Max peaks", false, true);
     setMinInt_("extraction:max_peaks", 1);
     registerDoubleOption_("extraction:valley_fraction", "<fraction>", 0.5, "Advanced: in the search, two maxima stay separate candidate peaks only if the valley "
-                          "between them is at most this fraction of the lower one (1 keeps every smoothed maximum)", false, true);
+                          "between them is at most this fraction of the lower one (1 keeps every smoothed maximum)", "Valley fraction", false, true);
     setMinFloat_("extraction:valley_fraction", 0.0);
     setMaxFloat_("extraction:valley_fraction", 1.0);
     registerDoubleOption_("extraction:im_tolerance_scale", "<factor>", 0.6, "Advanced: multiply the calibrated 1/K0 half width used for search and extraction "
-                          "(default 0.6; 1 = as calibrated)", false, true);
+                          "(default 0.6; 1 = as calibrated)", "IM tolerance scale", false, true);
     setMinFloat_("extraction:im_tolerance_scale", 0.05);
     setMaxFloat_("extraction:im_tolerance_scale", 4.0);
     registerDoubleOption_("scoring:trace_tolerance_ppm", "<ppm>", 10.0, "Advanced: fragment m/z half width of the 6-fragment trace tensor in ppm "
-                          "(default 10; +18 % IDs at 1 % true FDP on the r ~ 7 HeLa entrapment)", false, true);
+                          "(default 10; +18 % IDs at 1 % true FDP on the r ~ 7 HeLa entrapment)", "Trace tolerance ppm", false, true);
     setMinFloat_("scoring:trace_tolerance_ppm", 0.0);
     registerIntOption_("scoring:gbm_rounds", "<n>", 5, "Advanced, experimental: hard-negative GBM rescore rounds (fixed, not "
-                       "chosen by the target count; a degenerate round stops early)", false, true);
+                       "chosen by the target count; a degenerate round stops early)", "GBM rounds", false, true);
     setMinInt_("scoring:gbm_rounds", 1);
-    registerDoubleOption_("scoring:gbm_positive_q", "<q>", 0.01, "Advanced, experimental: GBM positives are target winners at this q (paired competition inside each fold; the q of a fold is at least 1 / its targets, so q 0.01 needs about 100 confident targets per fold)", false, true);
+    registerDoubleOption_("scoring:gbm_positive_q", "<q>", 0.01, "Advanced, experimental: GBM positives are target winners at this q (paired competition inside each fold; the q of a fold is at least 1 / its targets, so q 0.01 needs about 100 confident targets per fold)", "GBM positive q-value", false, true);
     setMinFloat_("scoring:gbm_positive_q", 0.0001);
     setMaxFloat_("scoring:gbm_positive_q", 1.0);
     registerIntOption_("scoring:trace_tensor_gb", "<GiB>", 64, "Advanced: hard cap on the 6-fragment trace tensor in GiB (about 6.1 KiB per candidate window with ion mobility); "
-                       "raise it for very large libraries, memory permitting", false, true);
+                       "raise it for very large libraries, memory permitting", "Trace tensor size (GB)", false, true);
     setMinInt_("scoring:trace_tensor_gb", 1);
-    registerFlag_("calibration:no_rt_refine", "Advanced: skip the per-run RT refinement: by default a ridge RT correction on sequence composition is fitted from the run's own target IDs at a fixed q <= 0.01 (independent of -report:q) after a first pass, then search, extraction and scoring run again with corrected RTs and a narrower RT window (about 1.8-1.9x wall time)", true);
+    registerFlag_("calibration:no_rt_refine", "Advanced: skip the per-run RT refinement: by default a ridge RT correction on sequence composition is fitted from the run's own target IDs at a fixed q <= 0.01 (independent of -report:q) after a first pass, then search, extraction and scoring run again with corrected RTs and a narrower RT window (about 1.8-1.9x wall time)", "No RT refinement", true);
     registerFlag_("calibration:no_cross_run_rt", "Advanced: skip the cross-run RT pass: by default, with two or more runs, each run can be "
                   "searched, extracted and scored once more after all runs. A precursor (target or decoy) confident (run q <= 0.01) in "
                   "another run is searched around its apex RT there, mapped to this run by run-to-run RT maps, in a narrow window "
                   "fitted from the runs. A run is searched again only if a map to it could be fitted (enough precursors confident in "
                   "both runs) and it has precursors to transfer (not confident in this run); otherwise it keeps its earlier result. "
-                  "A transferred target is accepted at a fixed q <= 0.01 (independent of -report:q) (about 1.3-1.6x run time)", true);
-    registerIntOption_("calibration:rt_refine_min_ids", "<n>", 500, "Advanced: skip the RT refinement with fewer training IDs", false, true);
+                  "A transferred target is accepted at a fixed q <= 0.01 (independent of -report:q) (about 1.3-1.6x run time)", "Skip cross-run RT", true);
+    registerIntOption_("calibration:rt_refine_min_ids", "<n>", 500, "Advanced: skip the RT refinement with fewer training IDs", "Min RT refinement IDs", false, true);
     setMinInt_("calibration:rt_refine_min_ids", 1);
     registerFlag_("extraction:no_spectrum_cache", "Advanced: read the run file on every pass instead of caching its MS1/MS2 spectra once in a temporary "
-                  "directory (outputs are identical either way; the cache needs about 12 bytes per peak of free disk space)", true);
+                  "directory (outputs are identical either way; the cache needs about 12 bytes per peak of free disk space)", "No spectrum cache", true);
     registerStringOption_("extraction:spectrum_cache_dir", "<dir>", "", "Advanced: parent directory of the temporary spectrum cache (default: out_dir); "
-                          "a fast local disk is best. The cache is removed after each run", false, true);
+                          "a fast local disk is best. The cache is removed after each run", "Spectrum cache directory", false, true);
     registerIntOption_("extraction:groups", "<n>", 0, "Advanced: with the spectrum cache, extract features in this many precursor m/z groups, "
                        "each replaying only the spectra that can isolate its precursors (outputs are identical; fewer windows are held at "
-                       "once). 0 = auto (16)", false, true);
+                       "once). 0 = auto (16)", "Groups", false, true);
     setMinInt_("extraction:groups", 0);
-    registerIntOption_("extraction:parallel", "<n>", 0, "Advanced: extraction groups run concurrently, sharing -threads (0 = auto, threads / 4)", false, true);
+    registerIntOption_("extraction:parallel", "<n>", 0, "Advanced: extraction groups run concurrently, sharing -threads (0 = auto, threads / 4)", "Parallel", false, true);
     setMinInt_("extraction:parallel", 0);
     registerStringOption_("library:decoys", "<mode>", "library",
                           "library: use the library's decoys. predict: replace them by pseudo-reversed decoys predicted like the "
                           "targets (own RT, ion mobility and fragment intensities, PeptDeep), written to "
-                          "<decoy_cache>/<lib stem>.predicted_decoys.<key hash>.pqp. Needs a WITH_ONNX build; for predicted libraries", false);
+                          "<decoy_cache>/<lib stem>.predicted_decoys.<key hash>.pqp. Needs a WITH_ONNX build; for predicted libraries", "Library decoys", false);
     setValidStrings_("library:decoys", {"library", "predict"});
     registerStringOption_("library:decoy_model_dir", "<dir>", "",
-                          "decoys predict: directory with peptdeep_{rt,ms2,ccs}_dynamic.onnx; empty uses the installed models", false, true);
+                          "decoys predict: directory with peptdeep_{rt,ms2,ccs}_dynamic.onnx; empty uses the installed models", "Decoy model path", false, true);
     registerStringOption_("library:decoy_cache", "<dir>", "",
                           "decoys predict: directory of the predicted library (default: out_dir). A library predicted earlier from the "
                           "same input library, models and OpenMS revision is reused instead of predicted again, so a study pays the "
-                          "prediction once even when every run is a separate call", false, true);
+                          "prediction once even when every run is a separate call", "Decoy cache", false, true);
   }
 
   static std::string stem_(const std::string& path)

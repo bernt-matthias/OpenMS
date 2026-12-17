@@ -106,8 +106,8 @@ protected:
 
   void registerOptionsAndFlags_() override
   {
-    registerInputFile_("in", "<file>", "", "Input file");
-    registerStringOption_("in_type", "<type>", "", "Input file type -- default: determined from file extension or content\n", false);
+    registerInputFile_("in", "<file>", "", "Input file", "Input file");
+    registerStringOption_("in_type", "<type>", "", "Input file type -- default: determined from file extension or content\n", "Input type", false);
     StringList formats = {"tsv", "mrm", "pqp", "TraML"};
     formats.push_back("oswpq");
     setValidFormats_("in", formats);
@@ -115,52 +115,52 @@ protected:
 
     formats = {"tsv", "pqp", "TraML"};
     formats.push_back("oswpq");
-    registerOutputFile_("out", "<file>", "", "Output file");
+    registerOutputFile_("out", "<file>", "", "Output file", "Output file");
     setValidFormats_("out", formats);
-    registerStringOption_("out_type", "<type>", "", "Output file type -- default: determined from file extension or content\n", false);
+    registerStringOption_("out_type", "<type>", "", "Output file type -- default: determined from file extension or content\n", "Output type", false);
     setValidStrings_("out_type", formats);
 
-    registerStringOption_("method", "<type>", "shuffle", "Decoy generation method", false);
+    registerStringOption_("method", "<type>", "shuffle", "Decoy generation method", "Decoy method", false);
     setValidStrings_("method", ListUtils::create<std::string>(std::string("shuffle,pseudo-reverse,reverse,shift")));
 
-    registerStringOption_("decoy_tag", "<type>", "DECOY_", "decoy tag", false);
+    registerStringOption_("decoy_tag", "<type>", "DECOY_", "decoy tag", "Decoy tag", false);
 
-    registerDoubleOption_("min_decoy_fraction", "<double>", 0.8, "Minimum fraction of decoy / target peptides and proteins", false, true);
-    registerDoubleOption_("aim_decoy_fraction", "<double>", 1.0, "Number of decoys the algorithm should generate (if unequal to 1, the algorithm will randomly select N peptides for decoy generation)", false, true);
+    registerDoubleOption_("min_decoy_fraction", "<double>", 0.8, "Minimum fraction of decoy / target peptides and proteins", "Min decoy fraction", false, true);
+    registerDoubleOption_("aim_decoy_fraction", "<double>", 1.0, "Number of decoys the algorithm should generate (if unequal to 1, the algorithm will randomly select N peptides for decoy generation)", "Aim decoy fraction", false, true);
 
-    registerIntOption_("shuffle_max_attempts", "<int>", 30, "shuffle: maximum attempts to lower the amino acid sequence identity between target and decoy for the shuffle algorithm", false, true);
-    registerIntOption_("shuffle_seed", "<int>", 1, "Shuffle random seed (default 1 for reproducible decoys, -1 for time-based seeding).", false);
+    registerIntOption_("shuffle_max_attempts", "<int>", 30, "shuffle: maximum attempts to lower the amino acid sequence identity between target and decoy for the shuffle algorithm", "Max shuffle attempts", false, true);
+    registerIntOption_("shuffle_seed", "<int>", 1, "Shuffle random seed (default 1 for reproducible decoys, -1 for time-based seeding).", "Shuffle seed", false);
     setMinInt_("shuffle_seed", -1);
-    registerDoubleOption_("shuffle_sequence_identity_threshold", "<double>", 0.5, "shuffle: target-decoy amino acid sequence identity threshold for the shuffle algorithm", false, true);
+    registerDoubleOption_("shuffle_sequence_identity_threshold", "<double>", 0.5, "shuffle: target-decoy amino acid sequence identity threshold for the shuffle algorithm", "Shuffle sequence identity threshold", false, true);
 
-    registerDoubleOption_("shift_precursor_mz_shift", "<double>", 0.0, "shift: precursor ion MZ shift in Thomson for shift decoy method", false, true);
-    registerDoubleOption_("shift_product_mz_shift", "<double>", 20, "shift: fragment ion MZ shift in Thomson for shift decoy method", false, true);
+    registerDoubleOption_("shift_precursor_mz_shift", "<double>", 0.0, "shift: precursor ion MZ shift in Thomson for shift decoy method", "Precursor m/z shift", false, true);
+    registerDoubleOption_("shift_product_mz_shift", "<double>", 20, "shift: fragment ion MZ shift in Thomson for shift decoy method", "Product m/z shift", false, true);
 
-    registerDoubleOption_("product_mz_threshold", "<double>", 0.025, "MZ threshold in Thomson for fragment ion annotation", false, true);
-    registerStringOption_("allowed_fragment_types", "<type>", "b,y", "allowed fragment types", false, true);
-    registerStringOption_("allowed_fragment_charges", "<type>", "1,2,3,4", "allowed fragment charge states", false, true);
-    registerFlag_("enable_detection_specific_losses", "set this flag if specific neutral losses for detection fragment ions should be allowed", true);
-    registerFlag_("enable_detection_unspecific_losses", "set this flag if unspecific neutral losses (H2O1, H3N1, C1H2N2, C1H2N1O1) for detection fragment ions should be allowed", true);
-    registerStringOption_("switchKR", "<true/false>", "true", "Whether to switch terminal K and R (to achieve different precursor mass)", false);
+    registerDoubleOption_("product_mz_threshold", "<double>", 0.025, "MZ threshold in Thomson for fragment ion annotation", "Product m/z threshold", false, true);
+    registerStringOption_("allowed_fragment_types", "<type>", "b,y", "allowed fragment types", "Allowed fragment types", false, true);
+    registerStringOption_("allowed_fragment_charges", "<type>", "1,2,3,4", "allowed fragment charge states", "Allowed fragment charges", false, true);
+    registerFlag_("enable_detection_specific_losses", "set this flag if specific neutral losses for detection fragment ions should be allowed", "Enable detection specific losses", true);
+    registerFlag_("enable_detection_unspecific_losses", "set this flag if unspecific neutral losses (H2O1, H3N1, C1H2N2, C1H2N1O1) for detection fragment ions should be allowed", "Enable detection unspecific losses", true);
+    registerStringOption_("switchKR", "<true/false>", "true", "Whether to switch terminal K and R (to achieve different precursor mass)", "Switch KR", false);
     setValidStrings_("switchKR", ListUtils::create<std::string>(std::string("true,false")));
 
-    registerFlag_("separate", "set this flag if decoys should not be appended to targets.", true);
+    registerFlag_("separate", "set this flag if decoys should not be appended to targets.", "Separate decoys", true);
 
     registerStringOption_("predict_decoys", "<true/false>", "false",
                           "Predict each decoy's own RT, ion mobility and fragment intensities with the PeptDeep models (decoys then keep "
                           "their own most intense b/y fragments, as many as their target has), instead of copying the target's "
-                          "assay. Needs a WITH_ONNX build and a TSV/PQP/OSWPQ library; not used by the 'shift' method.", false);
+                          "assay. Needs a WITH_ONNX build and a TSV/PQP/OSWPQ library; not used by the 'shift' method.", "Predict decoys", false);
     setValidStrings_("predict_decoys", {"true", "false"});
     registerDoubleOption_("predict_nce", "<double>", -1.0,
-                          "predict_decoys: collision energy; -1 estimates it from the target library's intensities", false, true);
+                          "predict_decoys: collision energy; -1 estimates it from the target library's intensities", "Predict NCE", false, true);
     registerStringOption_("predict_instrument", "<name>", "",
                           "predict_decoys: PeptDeep instrument (QE, Lumos, timsTOF, SciexTOF, ThermoTOF); empty estimates it from the "
-                          "target library's intensities", false, true);
+                          "target library's intensities", "Predict instrument", false, true);
     registerStringOption_("predict_model_directory", "<dir>", "",
-                          "predict_decoys: directory with peptdeep_{rt,ms2,ccs}_dynamic.onnx; empty uses the installed models", false, true);
+                          "predict_decoys: directory with peptdeep_{rt,ms2,ccs}_dynamic.onnx; empty uses the installed models", "Predict model directory", false, true);
     registerStringOption_("predict_keep_short", "<true/false>", "false",
                           "predict_decoys: keep a decoy with fewer usable fragments than its target (all it has, at least one) "
-                          "instead of dropping it, so its target still competes against a decoy", false, true);
+                          "instead of dropping it, so its target still competes against a decoy", "Predict keep short", false, true);
     setValidStrings_("predict_keep_short", {"true", "false"});
   }
 

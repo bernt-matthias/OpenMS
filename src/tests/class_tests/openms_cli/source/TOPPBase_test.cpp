@@ -104,26 +104,26 @@ class TOPPBaseTest
 
     void registerOptionsAndFlags_() override
     {
-      registerStringOption_("stringoption","<string>","string default","string description",false);
-      registerIntOption_("intoption","<int>",4711,"int description",false);
-      registerDoubleOption_("doubleoption","<double>",0.4711,"double description",false);
-      registerIntList_("intlist","<intlist>",ListUtils::create<Int>("1,2,3,4"),"intlist description",false);
-      registerDoubleList_("doublelist","<doublelist>", ListUtils::create<double>("0.4711,1.022,4.0"),"doubelist description",false);
-      registerStringList_("stringlist","<stringlist>", ListUtils::create<std::string>("abc,def,ghi,jkl"),"stringlist description",false);
-      registerFlag_("flag","flag description");
+      registerStringOption_("stringoption","<string>","string default","string description", "String option",false);
+      registerIntOption_("intoption","<int>",4711,"int description", "Int option",false);
+      registerDoubleOption_("doubleoption","<double>",0.4711,"double description", "Double option",false);
+      registerIntList_("intlist","<intlist>",ListUtils::create<Int>("1,2,3,4"),"intlist description", "Int list",false);
+      registerDoubleList_("doublelist","<doublelist>", ListUtils::create<double>("0.4711,1.022,4.0"),"doubelist description", "Double list",false);
+      registerStringList_("stringlist","<stringlist>", ListUtils::create<std::string>("abc,def,ghi,jkl"),"stringlist description", "String list",false);
+      registerFlag_("flag","flag description", "Flag");
 
       //for testing write_ini parameter (and with it setDefaults)
-      registerStringList_("stringlist2","<stringlist>", ListUtils::create<std::string>("hopla,dude"),"stringlist with restrictions",false);
+      registerStringList_("stringlist2","<stringlist>", ListUtils::create<std::string>("hopla,dude"),"stringlist with restrictions", "String list",false);
       vector<std::string> rest;
       rest.push_back("hopla");
       rest.push_back("dude");
       setValidStrings_("stringlist2",rest);
 
-      registerIntList_("intlist2","<int>",ListUtils::create<Int>("3,4,5"),"intlist with restrictions",false);
+      registerIntList_("intlist2","<int>",ListUtils::create<Int>("3,4,5"),"intlist with restrictions", "Int list",false);
       setMinInt_("intlist2",2);
       setMaxInt_("intlist2",6);
 
-      registerDoubleList_("doublelist2","<double>", ListUtils::create<double>("1.2,2.33"),"doublelist with restrictions",false);
+      registerDoubleList_("doublelist2","<double>", ListUtils::create<double>("1.2,2.33"),"doublelist with restrictions", "Double list",false);
       setMinFloat_("doublelist2",0.2);
       setMaxFloat_("doublelist2",5.4);
     }
@@ -260,13 +260,13 @@ class TOPPBaseTestNOP
 
     void registerOptionsAndFlags_() override
     {
-      registerStringOption_("stringoption","<string>","","string description");
-      registerIntOption_("intoption","<int>",0,"int description",false);
-      registerDoubleOption_("doubleoption","<double>", -1.0,"double description", false);
-      registerFlag_("flag","flag description");
-      registerStringList_("stringlist","<stringlist>", ListUtils::create<std::string>(""),"stringlist description");
-      registerIntList_("intlist","<intlist>",ListUtils::create<Int>(""),"intlist description");
-      registerDoubleList_("doublelist","<doublelist>", ListUtils::create<double>(""),"doubelist description");
+      registerStringOption_("stringoption","<string>","","string description", "String option");
+      registerIntOption_("intoption","<int>",0,"int description", "Int option",false);
+      registerDoubleOption_("doubleoption","<double>", -1.0,"double description", "Double option", false);
+      registerFlag_("flag","flag description", "Flag");
+      registerStringList_("stringlist","<stringlist>", ListUtils::create<std::string>(""),"stringlist description", "String list");
+      registerIntList_("intlist","<intlist>",ListUtils::create<Int>(""),"intlist description", "Int list");
+      registerDoubleList_("doublelist","<doublelist>", ListUtils::create<double>(""),"doubelist description", "Double list");
     }
 
     std::string getStringOption(const std::string& name) const
@@ -323,10 +323,10 @@ class TOPPBaseTestOutputs
 
     void registerOptionsAndFlags_() override
     {
-      registerOutputFile_("out", "<file>", "", "output file with a format restriction", false);
+      registerOutputFile_("out", "<file>", "", "output file with a format restriction", "Output file", false);
       setValidFormats_("out", {"mzML", "idXML", "oswpq"});
-      registerOutputFile_("out_any", "<file>", "", "output file without a format restriction", false);
-      registerOutputFileList_("out_list", "<files>", StringList(), "output file list", false);
+      registerOutputFile_("out_any", "<file>", "", "output file without a format restriction", "Any output", false);
+      registerOutputFileList_("out_list", "<files>", StringList(), "output file list", "List output", false);
       setValidFormats_("out_list", {"featureXML", "consensusXML", "trafoXML"});
     }
 
@@ -365,11 +365,11 @@ class TOPPBaseTestRemoteInputs
 
     void registerOptionsAndFlags_() override
     {
-      registerInputFileList_("in", "<files>", StringList(), "input files or remote locations", false, false, {"remote"});
+      registerInputFileList_("in", "<files>", StringList(), "input files or remote locations", "Input file", false, false, {"remote"});
       setValidFormats_("in", {"mzML"});
-      registerInputFile_("in_single", "<file>", "", "input file or remote location", false, false, {"remote"});
+      registerInputFile_("in_single", "<file>", "", "input file or remote location", "Single input", false, false, {"remote"});
       setValidFormats_("in_single", {"mzML"});
-      registerInputFile_("in_local", "<file>", "", "input file", false);
+      registerInputFile_("in_local", "<file>", "", "input file", "Local file", false);
       setValidFormats_("in_local", {"mzML"});
     }
 
@@ -471,13 +471,13 @@ public:
   {}
   void registerOptionsAndFlags_() override
   {
-    registerStringOption_("boolopt", "<bool>", "false", "boolean string option", false);
+    registerStringOption_("boolopt", "<bool>", "false", "boolean string option", "Bool option", false);
     setValidStrings_("boolopt", {"true", "false"});
-    registerStringOption_("boolopt_reversed", "<bool>", "true", "boolean string option with reversed restrictions", false);
+    registerStringOption_("boolopt_reversed", "<bool>", "true", "boolean string option with reversed restrictions", "Bool option", false);
     setValidStrings_("boolopt_reversed", {"false", "true"});
-    registerStringOption_("tristate", "<mode>", "auto", "string option with a third allowed value", false);
+    registerStringOption_("tristate", "<mode>", "auto", "string option with a third allowed value", "Tristate", false);
     setValidStrings_("tristate", {"auto", "true", "false"});
-    registerFlag_("flag", "flag description");
+    registerFlag_("flag", "flag description", "Flag");
   }
   ExitCodes run(int argc, const char** argv)
   {
@@ -515,7 +515,7 @@ public:
 
   void registerOptionsAndFlags_() override
   {
-    registerStringOption_("stringoption","<string>","","string description");
+    registerStringOption_("stringoption","<string>","","string description", "String option");
     registerSubsection_("algorithm", "Algorithm parameters section");
     registerSubsection_("other", "Other parameters section");
   }

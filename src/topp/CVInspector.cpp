@@ -56,17 +56,17 @@ protected:
 
   void registerOptionsAndFlags_() override
   {
-    registerInputFileList_("cv_files", "<files>", StringList(), "List of ontology files in OBO format.");
+    registerInputFileList_("cv_files", "<files>", StringList(), "List of ontology files in OBO format.", "CV files");
     setValidFormats_("cv_files", ListUtils::create<std::string>("obo"));
 
-    registerStringList_("cv_names", "<names>", StringList(), "List of identifiers (one for each ontology file).");
+    registerStringList_("cv_names", "<names>", StringList(), "List of identifiers (one for each ontology file).", "CV names");
 
-    registerInputFile_("mapping_file", "<file>", "", "Mapping file in CVMapping (XML) format.");
+    registerInputFile_("mapping_file", "<file>", "", "Mapping file in CVMapping (XML) format.", "Mapping file");
     setValidFormats_("mapping_file", ListUtils::create<std::string>("XML"));
 
-    registerStringList_("ignore_cv", "<list>", ListUtils::create<std::string>("UO,PATO,BTO"), "A list of CV identifiers which should be ignored.", false);
+    registerStringList_("ignore_cv", "<list>", ListUtils::create<std::string>("UO,PATO,BTO"), "A list of CV identifiers which should be ignored.", "Ignore CV", false);
 
-    registerOutputFile_("html", "<file>", "", "Writes an HTML version of the mapping file with annotated CV terms", false);
+    registerOutputFile_("html", "<file>", "", "Writes an HTML version of the mapping file with annotated CV terms", "HTML", false);
     setValidFormats_("html", ListUtils::create<std::string>("HTML"));
   }
 

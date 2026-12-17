@@ -63,45 +63,45 @@ protected:
     void registerOptionsAndFlags_() override
     {
       // Input consensusXML
-      registerInputFile_(param_in, "<in>", "", "Input consensusXML with peptide intensities",
+      registerInputFile_(param_in, "<in>", "", "Input consensusXML with peptide intensities", "Input file",
                          true, false);
       setValidFormats_(param_in, ListUtils::create<std::string>("consensusXML"), true);
 
-      registerInputFile_(param_in_design, "<in_design>", "", "Experimental Design file", true,
+      registerInputFile_(param_in_design, "<in_design>", "", "Experimental Design file", "Input design", true,
                          false);
       setValidFormats_(param_in_design, ListUtils::create<std::string>("tsv"), true);
 
       registerStringOption_(param_method, "<method>",
                             "LFQ",
-                            "Method used in the experiment(label free [LFQ], isobaric labeling [ISO]))", false,
+                            "Method used in the experiment(label free [LFQ], isobaric labeling [ISO]))", "Method", false,
                             false);
       setValidStrings_(param_method,
                        ListUtils::create<std::string>("LFQ,ISO"));
 
       registerStringOption_(param_msstats_bioreplicate, "<msstats_bioreplicate>",
                             "MSstats_BioReplicate",
-                            "Which column in the condition table should be used for MSstats 'BioReplicate'", false,
+                            "Which column in the condition table should be used for MSstats 'BioReplicate'", "MSstats bioreplicate", false,
                             false);
       registerStringOption_(param_msstats_condition, "<msstats_condition>", "MSstats_Condition",
-                            "Which column in the condition table should be used for MSstats 'Condition'", false, false);
+                            "Which column in the condition table should be used for MSstats 'Condition'", "MSstats condition", false, false);
 
       registerStringOption_(param_msstats_mixture, "msstats_mixture", "MSstats_Mixture",
-                            "Which column in the condition table should be used for MSstats 'Mixture'", false, false);
+                            "Which column in the condition table should be used for MSstats 'Mixture'", "MSstats mixture", false, false);
 
       // advanced option to overwrite MS file annotations in consensusXML
       registerInputFileList_(param_reannotate_filenames, "<file(s)>", StringList(),
-                             "Overwrite MS file names in consensusXML", false, true);
+                             "Overwrite MS file names in consensusXML", "Reannotate filenames", false, true);
       setValidFormats_(param_reannotate_filenames, ListUtils::create<std::string>("mzML"), true);
                              
 
       // Isotope label type
       registerFlag_(param_labeled_reference_peptides,
-                    "If set, IsotopeLabelType is 'H', else 'L'");
+                    "If set, IsotopeLabelType is 'H', else 'L'", "Labeled reference peptides");
 
       // Whether to remove shared peptides
       registerStringOption_(param_remove_shared_peptides, "<true/false>", "true",
                     "If true, shared peptides (mapping to multiple indistinguishable protein groups) "
-                    "will be removed. Set to false to keep shared peptides in the output.", false, true);
+                    "will be removed. Set to false to keep shared peptides in the output.", "Remove shared peptides", false, true);
       setValidStrings_(param_remove_shared_peptides, ListUtils::create<std::string>("true,false"));
 
       // Specifies how peptide ions eluding at different retention times should be resolved
@@ -110,13 +110,13 @@ protected:
                             "How indistinguishable peptidoforms at different retention times should be treated."
                             " This is usually necessary for LFQ experiments and therefore defaults to 'max'."
                             " In case of TMT/iTRAQ, MSstatsTMT"
-                            " does the aggregation itself later and the parameter always resets to manual (i.e. is unused).", false,
+                            " does the aggregation itself later and the parameter always resets to manual (i.e. is unused).", "Retention time summarization method", false,
                             true);
       setValidStrings_(param_retention_time_summarization_method,
                        ListUtils::create<std::string>("manual,max,min,mean,sum"));
 
       // Output CSV file
-      registerOutputFile_(param_out, "<out>", "", "Input CSV file for MSstats.", true, false);
+      registerOutputFile_(param_out, "<out>", "", "Input CSV file for MSstats.", "Output file", true, false);
       setValidFormats_(param_out, ListUtils::create<std::string>("csv"));
     }
 

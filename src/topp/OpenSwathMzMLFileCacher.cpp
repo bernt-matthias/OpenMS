@@ -75,32 +75,32 @@ class TOPPOpenSwathMzMLFileCacher
 
   void registerOptionsAndFlags_() override
   {
-    registerInputFile_("in","<file>","","Input mzML file");
-    registerStringOption_("in_type", "<type>", "", "input file type -- default: determined from file extension or content\n", false);
+    registerInputFile_("in","<file>","","Input mzML file", "Input file");
+    registerStringOption_("in_type", "<type>", "", "input file type -- default: determined from file extension or content\n", "Input type", false);
     std::string formats("mzML,sqMass");
     setValidFormats_("in", ListUtils::create<std::string>(formats));
     setValidStrings_("in_type", ListUtils::create<std::string>(formats));
 
     formats = "mzML,sqMass";
-    registerOutputFile_("out", "<file>", "", "Output file");
+    registerOutputFile_("out", "<file>", "", "Output file", "Output file");
     setValidFormats_("out", ListUtils::create<std::string>(formats));
-    registerStringOption_("out_type", "<type>", "", "Output file type -- default: determined from file extension or content\nNote: that not all conversion paths work or make sense.", false);
+    registerStringOption_("out_type", "<type>", "", "Output file type -- default: determined from file extension or content\nNote: that not all conversion paths work or make sense.", "Output type", false);
     setValidStrings_("out_type", ListUtils::create<std::string>(formats));
 
-    //registerStringOption_("out_meta","<file>","","output file", false);
+    //registerStringOption_("out_meta","<file>","","output file", "Metadata output", false);
     //setValidFormats_("out_meta",ListUtils::create<std::string>("mzML"));
 
-    registerFlag_("convert_back", "Convert back to mzML");
+    registerFlag_("convert_back", "Convert back to mzML", "Convert back");
 
-    registerStringOption_("lossy_compression", "<type>", "true", "Use numpress compression to achieve optimally small file size (attention: may cause small loss of precision; only for mzML data).", false);
+    registerStringOption_("lossy_compression", "<type>", "true", "Use numpress compression to achieve optimally small file size (attention: may cause small loss of precision; only for mzML data).", "Lossy compression", false);
     setValidStrings_("lossy_compression", ListUtils::create<std::string>("true,false"));
-    registerStringOption_("full_meta", "<type>", "true", "Write full meta information into sqMass file (may require large amounts of memory)", false);
+    registerStringOption_("full_meta", "<type>", "true", "Write full meta information into sqMass file (may require large amounts of memory)", "Full metadata", false);
     setValidStrings_("full_meta", ListUtils::create<std::string>("true,false"));
 
-    registerDoubleOption_("lossy_mass_accuracy", "<error>", -1.0, "Desired (absolute) m/z accuracy for lossy compression (e.g. use 0.0001 for a mass accuracy of 0.2 ppm at 500 m/z, default uses -1.0 for maximal accuracy).", false, true);
+    registerDoubleOption_("lossy_mass_accuracy", "<error>", -1.0, "Desired (absolute) m/z accuracy for lossy compression (e.g. use 0.0001 for a mass accuracy of 0.2 ppm at 500 m/z, default uses -1.0 for maximal accuracy).", "Lossy mass accuracy", false, true);
 
-    registerFlag_("process_lowmemory", "Whether to process the file on the fly without loading the whole file into memory first (only for conversions of mzXML/mzML to mzML).\nNote: this flag will prevent conversion from spectra to chromatograms.", true);
-    registerIntOption_("lowmem_batchsize", "<number>", 500, "The batch size of the low memory conversion", false, true);
+    registerFlag_("process_lowmemory", "Whether to process the file on the fly without loading the whole file into memory first (only for conversions of mzXML/mzML to mzML).\nNote: this flag will prevent conversion from spectra to chromatograms.", "Process lowmemory", true);
+    registerIntOption_("lowmem_batchsize", "<number>", 500, "The batch size of the low memory conversion", "Low-memory batch", false, true);
     setMinInt_("lowmem_batchsize", 0);
   }
 

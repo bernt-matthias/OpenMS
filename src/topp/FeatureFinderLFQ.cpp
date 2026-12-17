@@ -84,7 +84,7 @@ protected:
   {
     const Param& defaults = algorithm_.getDefaults();
 
-    registerInputFile_("in", "<file>", "", "Input mzML file (centroided data)");
+    registerInputFile_("in", "<file>", "", "Input mzML file (centroided data)", "Input file");
     setValidFormats_("in", {"mzML",
 #ifdef WITH_OPENTIMS
       "d",
@@ -94,16 +94,16 @@ protected:
 #endif
     });
 
-    registerOutputFile_("out", "<file>", "", "Output featureXML file");
+    registerOutputFile_("out", "<file>", "", "Output featureXML file", "Output file");
     setValidFormats_("out", ListUtils::create<std::string>("featureXML"));
 
-    registerOutputFile_("out_tsv", "<file>", "", "Optional: output TSV file (Biosaur2 format)", false);
+    registerOutputFile_("out_tsv", "<file>", "", "Optional: output TSV file (Biosaur2 format)", "TSV output", false);
     setValidFormats_("out_tsv", ListUtils::create<std::string>("tsv"));
 
-    registerOutputFile_("out_hills", "<file>", "", "Optional: write detected hills to TSV", false);
+    registerOutputFile_("out_hills", "<file>", "", "Optional: write detected hills to TSV", "Hills output", false);
     setValidFormats_("out_hills", ListUtils::create<std::string>("tsv"));
 
-    registerFlag_("write_hills", "Force writing of hills file even if no output path was provided", false);
+    registerFlag_("write_hills", "Force writing of hills file even if no output path was provided", "Write hills", false);
 
     registerFullParam_(defaults);
   }

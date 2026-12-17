@@ -55,6 +55,7 @@ protected:
         DoubleList doublelist;
         std::vector<std::string> tags;
         std::string description;
+        std::string short_description;
         std::string restrictions;
         Int restrictions_index;
       } list_;

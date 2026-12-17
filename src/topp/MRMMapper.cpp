@@ -95,13 +95,13 @@ protected:
 
   void registerOptionsAndFlags_() override
   {
-    registerInputFile_("in", "<file>", "", "Input file containing chromatograms (converted mzXML file)");
+    registerInputFile_("in", "<file>", "", "Input file containing chromatograms (converted mzXML file)", "Input file");
     setValidFormats_("in", ListUtils::create<std::string>("mzML"));
 
-    registerInputFile_("tr", "<file>", "", "transition file");
+    registerInputFile_("tr", "<file>", "", "transition file", "Transition");
     setValidFormats_("tr", ListUtils::create<std::string>("traML"));
 
-    registerOutputFile_("out", "<file>", "", "Output file containing mapped chromatograms");
+    registerOutputFile_("out", "<file>", "", "Output file containing mapped chromatograms", "Output file");
     setValidFormats_("out", ListUtils::create<std::string>("mzML"));
 
     registerSubsection_("algorithm", "Algorithm parameters section");

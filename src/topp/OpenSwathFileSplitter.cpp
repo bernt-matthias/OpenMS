@@ -56,11 +56,11 @@ public:
 protected:
   void registerOptionsAndFlags_() override
   {
-    registerInputFile_("in", "<files>", "", "Input file (SWATH/DIA file)");
+    registerInputFile_("in", "<files>", "", "Input file (SWATH/DIA file)", "Input file");
     setValidFormats_("in", ListUtils::create<std::string>("mzML,mzXML"));
-    registerOutputPrefix_("outputDirectory", "<output>", "./", "Output file prefix", false, true);
+    registerOutputPrefix_("outputDirectory", "<output>", "./", "Output file prefix", "Output directory", false, true);
     // additional QC data
-    registerOutputFile_("out_qc", "<file>", "", "Optional QC meta data (charge distribution in MS1). Only works with mzML input files.", false, true);
+    registerOutputFile_("out_qc", "<file>", "", "Optional QC meta data (charge distribution in MS1). Only works with mzML input files.", "Output QC", false, true);
     setValidFormats_("out_qc", ListUtils::create<std::string>("json"));
   }
 

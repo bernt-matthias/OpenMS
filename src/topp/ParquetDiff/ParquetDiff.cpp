@@ -73,31 +73,31 @@ protected:
   void registerOptionsAndFlags_() override
   {
     addEmptyLine_();
-    registerInputFile_("in1", "<file>", "", "first input file", true, false);
+    registerInputFile_("in1", "<file>", "", "first input file", "Input 1", true, false);
     setValidFormats_("in1", ListUtils::create<std::string>("parquet"));
-    registerInputFile_("in2", "<file>", "", "second input file (omit when 'schema' is given)", false, false);
+    registerInputFile_("in2", "<file>", "", "second input file (omit when 'schema' is given)", "Input 2", false, false);
     setValidFormats_("in2", ListUtils::create<std::string>("parquet"));
     addEmptyLine_();
 
     registerStringList_("pk", "<string list>", ListUtils::create<std::string>(""),
                         "primary-key columns used to match rows. If empty, derived from the QPX "
-                        "'file_type' metadata of the first file.", false, false);
+                        "'file_type' metadata of the first file.", "Primary keys", false, false);
     registerStringOption_("schema", "<view>", "",
                           "instead of comparing two files, check 'in1' against the built-in QPX "
-                          "schema of this view", false, false);
+                          "schema of this view", "Schema", false, false);
     setValidStrings_("schema", ListUtils::create<std::string>("psm,feature,pg"));
     registerOutputFile_("out_tsv", "<file>", "",
                         "instead of comparing, write 'in1' out as TSV sorted by primary key. A "
                         "Parquet reference can only be regenerated wholesale, which hides "
                         "unrelated drift; a text dump can be reviewed in a diff and patched line "
-                        "by line, and compared with FuzzyDiff like every other reference.",
+                        "by line, and compared with FuzzyDiff like every other reference.", "TSV output",
                         false, false);
     setValidFormats_("out_tsv", ListUtils::create<std::string>("tsv"));
     addEmptyLine_();
 
-    registerDoubleOption_("ratio", "<double>", 1, R"(acceptable relative error. Only one of 'ratio' or 'absdiff' has to be satisfied.  Use "absdiff" to deal with cases like "zero vs. epsilon".)", false, false);
+    registerDoubleOption_("ratio", "<double>", 1, R"(acceptable relative error. Only one of 'ratio' or 'absdiff' has to be satisfied.  Use "absdiff" to deal with cases like "zero vs. epsilon".)", "Ratio", false, false);
     setMinFloat_("ratio", 1);
-    registerDoubleOption_("absdiff", "<double>", 0, "acceptable absolute difference. Only one of 'ratio' or 'absdiff' has to be satisfied. ", false, false);
+    registerDoubleOption_("absdiff", "<double>", 0, "acceptable absolute difference. Only one of 'ratio' or 'absdiff' has to be satisfied. ", "Abs diff", false, false);
     setMinFloat_("absdiff", 0);
     addEmptyLine_();
 
@@ -106,28 +106,28 @@ protected:
                        "A schema check alone is satisfied by an empty table, so this is what "
                        "distinguishes 'the tool wrote a correct table' from 'the tool wrote a "
                        "correctly shaped nothing'. '0' is accepted and always passes: use it to "
-                       "record that a table is expected to be empty.", false, false);
+                       "record that a table is expected to be empty.", "Min rows", false, false);
     setMinInt_("min_rows", -1);
     addEmptyLine_();
 
     registerStringList_("ignore", "<string list>", ListUtils::create<std::string>(""),
-                        "columns excluded from value comparison. They are still schema-checked.", false, true);
-    registerFlag_("schema_only", "compare schemas only; do not compare values", true);
+                        "columns excluded from value comparison. They are still schema-checked.", "Ignore", false, true);
+    registerFlag_("schema_only", "compare schemas only; do not compare values", "Schema only", true);
     registerFlag_("with_ids",
                   "also compare the QPX identity columns (feature_id/psm_id/pg_id and the "
                   "cross-references between them). Off by default: those values are derived, and "
                   "the spec states that identity is meaningful within a file only, so comparing "
                   "them across two files is a join it tells you not to make. 'schema' mode checks "
-                  "instead that they are present, non-null and unique.", true);
-    registerFlag_("unordered_lists", "compare list-valued cells as multisets rather than sequences", true);
+                  "instead that they are present, non-null and unique.", "With IDs", true);
+    registerFlag_("unordered_lists", "compare list-valued cells as multisets rather than sequences", "Unordered lists", true);
     registerIntOption_("max_reported", "<int>", 25,
-                       "stop listing differences of one kind after this many (0 = unlimited)", false, true);
+                       "stop listing differences of one kind after this many (0 = unlimited)", "Max reported", false, true);
     setMinInt_("max_reported", 0);
 
     registerIntOption_("verbose", "<int>", 2, "set verbose level:\n"
                                               "0 = very quiet mode (absolutely no output)\n"
                                               "1 = quiet mode (no output unless differences detected)\n"
-                                              "2 = default (include summary at end)\n",
+                                              "2 = default (include summary at end)\n", "Verbose",
                        false, false);
     setMinInt_("verbose", 0);
     setMaxInt_("verbose", 2);

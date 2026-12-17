@@ -68,9 +68,9 @@ public:
 protected:
   void registerOptionsAndFlags_() override
   {
-    registerInputFile_("in", "<file>", "", "Input file", true);
+    registerInputFile_("in", "<file>", "", "Input file", "Input file", true);
     setValidFormats_("in", ListUtils::create<std::string>("featureXML,featureparquet"));
-    registerOutputFile_("out", "<file>", "", "Output file", true);
+    registerOutputFile_("out", "<file>", "", "Output file", "Output file", true);
     setValidFormats_("out", ListUtils::create<std::string>("consensusXML,consensusparquet"));
     registerSubsection_("algorithm", "Algorithm parameters section");
   }

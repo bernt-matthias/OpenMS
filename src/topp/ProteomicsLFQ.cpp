@@ -256,7 +256,7 @@ protected:
   void registerOptionsAndFlags_() override
   {
     registerInputFileList_("in", "<file list>", StringList(),
-      "Input files. Optional only when '-feat_dir' supplies a checkpoint for every run of the design.",
+      "Input files. Optional only when '-feat_dir' supplies a checkpoint for every run of the design.", "Input file",
       false);
     setValidFormats_("in", ListUtils::create<std::string>("mzML"
 #ifdef WITH_OPENTIMS
@@ -278,56 +278,56 @@ protected:
       "One identification per spectrum is expected: where several identifications of one\n"
       "spectrum agree on peptidoform and charge, only the best-scoring one is kept, since\n"
       "the others would count the same measurement more than once. Pass the results of one\n"
-      "search engine rather than concatenating those of several.", false);
+      "search engine rather than concatenating those of several.", "IDs", false);
     setValidFormats_("ids", ListUtils::create<std::string>("idXML,mzId,idparquet"));
 
-    registerInputFile_("design", "<file>", "", "design file", false);
+    registerInputFile_("design", "<file>", "", "design file", "Design", false);
     setValidFormats_("design", ListUtils::create<std::string>("tsv"));
 
-    registerInputFile_("fasta", "<file>", "", "fasta file", false);
+    registerInputFile_("fasta", "<file>", "", "fasta file", "FASTA", false);
     setValidFormats_("fasta", ListUtils::create<std::string>("fasta"));
 
-    registerOutputFile_("out", "<file>", "", "Optional output mzTab file. At least one output must be specified.", false, false);
+    registerOutputFile_("out", "<file>", "", "Optional output mzTab file. At least one output must be specified.", "Output file", false, false);
     setValidFormats_("out", ListUtils::create<std::string>("mzTab"));
 
-    registerOutputFile_("out_msstats", "<file>", "", "Optional output MSstats input file. At least one output must be specified.", false, false);
+    registerOutputFile_("out_msstats", "<file>", "", "Optional output MSstats input file. At least one output must be specified.", "Output MSstats", false, false);
     setValidFormats_("out_msstats", ListUtils::create<std::string>("csv"));
 
 
-    registerOutputFile_("out_cxml", "<file>", "", "Optional output consensusXML file. At least one output must be specified.", false, false);
+    registerOutputFile_("out_cxml", "<file>", "", "Optional output consensusXML file. At least one output must be specified.", "ConsensusXML output", false, false);
     setValidFormats_("out_cxml", ListUtils::create<std::string>("consensusXML"));
 
-    registerOutputDir_("out_qpx", "<directory>", "", "Optional output directory for QPX Parquet files (quantms.feature.parquet, quantms.psm.parquet, quantms.pg.parquet). At least one output must be specified.", false, false);
+    registerOutputDir_("out_qpx", "<directory>", "", "Optional output directory for QPX Parquet files (quantms.feature.parquet, quantms.psm.parquet, quantms.pg.parquet). At least one output must be specified.", "QPX output", false, false);
 
     registerOutputDir_("feat_dir", "<directory>", "",
       "Directory of per-run feature checkpoints. For every run of the experimental design, a valid "
       "checkpoint here is reused instead of detecting features again; a run without one is detected "
       "from '-in'/'-ids' and its checkpoint written. This makes a run resumable, and lets the per-run "
       "work be distributed: run with '-detect_only' on each machine, then once over the design with "
-      "neither '-in' nor '-ids'. Requires '-design' and '-fasta'.", false, false);
+      "neither '-in' nor '-ids'. Requires '-design' and '-fasta'.", "Feature directory", false, false);
     registerFlag_("detect_only",
       "Stop after the per-run feature checkpoints have been written. No alignment, linking, inference "
-      "or quantification is performed, and no result file is required. Requires '-feat_dir'.", false);
+      "or quantification is performed, and no result file is required. Requires '-feat_dir'.", "Detect only", false);
     registerFlag_("force_recompute",
-      "Ignore existing checkpoints in '-feat_dir' and detect every run again, overwriting them.", true);
+      "Ignore existing checkpoints in '-feat_dir' and detect every run again, overwriting them.", "Force recompute", true);
 
-    registerDoubleOption_("proteinFDR", "<threshold>", 0.05, "Protein FDR threshold (0.05=5%).", false);
+    registerDoubleOption_("proteinFDR", "<threshold>", 0.05, "Protein FDR threshold (0.05=5%).", "Protein FDR", false);
     setMinFloat_("proteinFDR", 0.0);
     setMaxFloat_("proteinFDR", 1.0);
 
     // TODO test rigorously
-    registerStringOption_("picked_proteinFDR", "<choice>", "false", "Use a picked protein FDR?", false);
+    registerStringOption_("picked_proteinFDR", "<choice>", "false", "Use a picked protein FDR?", "Picked protein FDR", false);
     setValidStrings_("picked_proteinFDR", {"true", "false"});
 
     registerDoubleOption_(
       "psmFDR", "<threshold>", 1.0,
       "FDR threshold for sub-protein level (e.g. 0.05=5%). Use -FDR_type to choose the level. Cutoff is applied at the highest level."
-      " If Bayesian inference was chosen, it is equivalent with a peptide FDR",
+      " If Bayesian inference was chosen, it is equivalent with a peptide FDR", "PSM FDR",
       false);
     setMinFloat_("psmFDR", 0.0);
     setMaxFloat_("psmFDR", 1.0);
 
-    registerStringOption_("FDR_type", "<threshold>", "PSM", "Sub-protein FDR level. PSM, PSM+peptide (best PSM q-value).", false);
+    registerStringOption_("FDR_type", "<threshold>", "PSM", "Sub-protein FDR level. PSM, PSM+peptide (best PSM q-value).", "FDR type", false);
     setValidStrings_("FDR_type", {"PSM", "PSM+peptide"});
 
     // TODO expose all parameters of the inference algorithms (e.g. aggregation methods etc.)?
@@ -335,7 +335,7 @@ protected:
       "Infer proteins:\n"
       "aggregation  = aggregates all peptide scores across a protein (using the best score) \n"
       "bayesian     = computes a posterior probability for every protein based on a Bayesian network.\n"
-      "               Note: 'bayesian' only uses and reports the best PSM per peptide.",
+      "               Note: 'bayesian' only uses and reports the best PSM per peptide.", "Protein inference",
       false, true);
     setValidStrings_("protein_inference", ListUtils::create<std::string>("aggregation,bayesian"));
 
@@ -344,59 +344,59 @@ protected:
       "unique_peptides = use peptides mapping to single proteins or a group of indistinguishable proteins"
       "(according to the set of experimentally identified peptides).\n"
       "strictly_unique_peptides = use peptides mapping to a unique single protein only.\n"
-      "shared_peptides = use shared peptides only for its best group (by inference score)", false, true);
+      "shared_peptides = use shared peptides only for its best group (by inference score)", "Protein quantification", false, true);
     setValidStrings_("protein_quantification", ListUtils::create<std::string>("unique_peptides,strictly_unique_peptides,shared_peptides"));
     registerStringOption_("quantification_method", "<option>",
       "feature_intensity",
       "feature_intensity: MS1 signal.\n"
-      "spectral_counting: PSM counts.", false, false);
+      "spectral_counting: PSM counts.", "Quantification method", false, false);
     setValidStrings_("quantification_method", ListUtils::create<std::string>("feature_intensity,spectral_counting"));
 
     registerStringOption_("targeted_only", "<option>", "false",
       "true: Only ID based quantification.\n"
-      "false: include unidentified features so they can be linked to identified ones (=match between runs).", false, false);
+      "false: include unidentified features so they can be linked to identified ones (=match between runs).", "Targeted only", false, false);
     setValidStrings_("targeted_only", ListUtils::create<std::string>("true,false"));
 
-    registerStringOption_("pip_echo", "<option>", "false", "Perform match between runs (MBR) via PIP-ECHO", false, false);
+    registerStringOption_("pip_echo", "<option>", "false", "Perform match between runs (MBR) via PIP-ECHO", "PIP-ECHO matching", false, false);
     setValidStrings_("pip_echo", ListUtils::create<std::string>("true,false"));
     registerStringOption_("consensus_elution_width", "<option>", "false",
       "Report every run's feature at one elution width per linked precursor: the median of the fitted Gaussian widths "
       "of its identified features (carried between runs by the RT alignment), times the run's fitted peak height. "
       "Removes the run-to-run error of the width fit from the quantities. Needs the symmetric elution model "
-      "(PeptideQuantification:model:type); features without a valid fit keep their intensity.", false, true);
+      "(PeptideQuantification:model:type); features without a valid fit keep their intensity.", "Consensus elution width", false, true);
     setValidStrings_("consensus_elution_width", ListUtils::create<std::string>("true,false"));
 
     registerDoubleOption_(
       "feature_with_id_min_score", "<p-value>", 0.0,
-      "The minimum probability (e.g.: 0.25) an identified (=id targeted) feature must have to be kept for alignment and linking (0=no filter).",
+      "The minimum probability (e.g.: 0.25) an identified (=id targeted) feature must have to be kept for alignment and linking (0=no filter).", "Min score with ID",
       false, true);
     setMinFloat_("feature_with_id_min_score", 0.0);
     setMaxFloat_("feature_with_id_min_score", 1.0);
 
     registerDoubleOption_(
       "feature_without_id_min_score", "<p-value>", 0.0,
-      "The minimum probability (e.g.: 0.75) an unidentified feature must have to be kept for alignment and linking (0=no filter).", false, true);
+      "The minimum probability (e.g.: 0.75) an unidentified feature must have to be kept for alignment and linking (0=no filter).", "Min score without ID", false, true);
     setMinFloat_("feature_without_id_min_score", 0.0);
     setMaxFloat_("feature_without_id_min_score", 1.0);
 
-    registerStringOption_("mass_recalibration", "<option>", "false", "Mass recalibration.", false, true);
+    registerStringOption_("mass_recalibration", "<option>", "false", "Mass recalibration.", "Mass recalibration", false, true);
     setValidStrings_("mass_recalibration", ListUtils::create<std::string>("true,false"));
 
-    registerStringOption_("alignment_order", "<option>", "star", "If star, aligns all maps to the map that shares the most IDs with every other map. If tree_guided, aligns maps in tree order (most similar pairs first).", false, true);
+    registerStringOption_("alignment_order", "<option>", "star", "If star, aligns all maps to the map that shares the most IDs with every other map. If tree_guided, aligns maps in tree order (most similar pairs first).", "Alignment order", false, true);
     setValidStrings_("alignment_order", ListUtils::create<std::string>("star,tree_guided"));
 
     registerStringOption_("keep_feature_top_psm_only", "<option>", "true", "If false, also keeps lower ranked PSMs that have the top-scoring"
-                                                                     " sequence as a candidate per feature in the same file.", false, true);
+                                                                     " sequence as a candidate per feature in the same file.", "Keep top PSM only", false, true);
     setValidStrings_("keep_feature_top_psm_only", ListUtils::create<std::string>("true,false"));
 
     registerTOPPSubsection_("Seeding", "Parameters for seeding of untargeted features");
-    registerDoubleOption_("Seeding:intThreshold", "<threshold>", 1e4, "Peak intensity threshold applied in seed detection.", false, true);
-    registerStringOption_("Seeding:charge", "<minChg:maxChg>", "2:5", "Charge range considered for untargeted feature seeds.", false, true); //TODO infer from IDs?
-    registerDoubleOption_("Seeding:traceRTTolerance", "<tolerance(sec)>", 3.0, "Combines all spectra in the tolerance window to stabilize identification of isotope patterns. Controls sensitivity (low value) vs. specificity (high value) of feature seeds.", false, true); //TODO infer from average MS1 cycle time?
+    registerDoubleOption_("Seeding:intThreshold", "<threshold>", 1e4, "Peak intensity threshold applied in seed detection.", "Intensity threshold", false, true);
+    registerStringOption_("Seeding:charge", "<minChg:maxChg>", "2:5", "Charge range considered for untargeted feature seeds.", "Seeding charge", false, true); //TODO infer from IDs?
+    registerDoubleOption_("Seeding:traceRTTolerance", "<tolerance(sec)>", 3.0, "Combines all spectra in the tolerance window to stabilize identification of isotope patterns. Controls sensitivity (low value) vs. specificity (high value) of feature seeds.", "Trace RT tolerance", false, true); //TODO infer from average MS1 cycle time?
     registerStringOption_("Seeding:algorithm", "<choice>", "multiplex",
       "Algorithm for untargeted seed feature detection.\n"
       "multiplex: FeatureFinderMultiplexAlgorithm (default, current behavior).\n"
-      "biosaur2: Biosaur2Algorithm (handles IM_PEAK/PASEF data natively).",
+      "biosaur2: Biosaur2Algorithm (handles IM_PEAK/PASEF data natively).", "Seeding algorithm",
       false, false);
     setValidStrings_("Seeding:algorithm", {"multiplex", "biosaur2"});
 

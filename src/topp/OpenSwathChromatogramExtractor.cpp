@@ -129,31 +129,31 @@ protected:
 
   void registerOptionsAndFlags_() override
   {
-    registerInputFileList_("in", "<files>", StringList(), "Input files separated by blank");
+    registerInputFileList_("in", "<files>", StringList(), "Input files separated by blank", "Input file");
     setValidFormats_("in", ListUtils::create<std::string>("mzML"));
 
-    registerInputFile_("tr", "<file>", "", "transition file ('TraML' or 'csv')");
+    registerInputFile_("tr", "<file>", "", "transition file ('TraML' or 'csv')", "Transition");
     setValidFormats_("tr", ListUtils::create<std::string>("csv,traML"));
     
-    registerInputFile_("rt_norm", "<file>", "", "RT normalization file (how to map the RTs of this run to the ones stored in the library)", false);
+    registerInputFile_("rt_norm", "<file>", "", "RT normalization file (how to map the RTs of this run to the ones stored in the library)", "RT normalization", false);
     setValidFormats_("rt_norm", ListUtils::create<std::string>("trafoXML"));
 
-    registerOutputFile_("out", "<file>", "", "output file");
+    registerOutputFile_("out", "<file>", "", "output file", "Output file");
     setValidFormats_("out", ListUtils::create<std::string>("mzML"));
 
-    registerDoubleOption_("min_upper_edge_dist", "<double>", 0.0, "Minimal distance to the edge to still consider a precursor, in Thomson", false);
+    registerDoubleOption_("min_upper_edge_dist", "<double>", 0.0, "Minimal distance to the edge to still consider a precursor, in Thomson", "Min upper edge distance", false);
 
-    registerDoubleOption_("rt_window", "<double>", -1, "Extraction window in RT dimension (-1 means extract over the whole range). This is the full window size, e.g. a value of 1000 seconds would extract 500 seconds on either side.", false);
-    registerDoubleOption_("ion_mobility_window", "<double>", -1, "Extraction window in ion mobility dimension (in milliseconds). This is the full window size, e.g. a value of 10 milliseconds would extract 5 milliseconds on either side.", false);
-    registerDoubleOption_("mz_window", "<double>", 0.05, "Extraction window in m/z dimension (in Thomson, to use ppm see -ppm flag). This is the full window size, e.g. 100 ppm would extract 50 ppm on either side.", false);
+    registerDoubleOption_("rt_window", "<double>", -1, "Extraction window in RT dimension (-1 means extract over the whole range). This is the full window size, e.g. a value of 1000 seconds would extract 500 seconds on either side.", "RT window", false);
+    registerDoubleOption_("ion_mobility_window", "<double>", -1, "Extraction window in ion mobility dimension (in milliseconds). This is the full window size, e.g. a value of 10 milliseconds would extract 5 milliseconds on either side.", "Ion mobility window", false);
+    registerDoubleOption_("mz_window", "<double>", 0.05, "Extraction window in m/z dimension (in Thomson, to use ppm see -ppm flag). This is the full window size, e.g. 100 ppm would extract 50 ppm on either side.", "m/z window", false);
     setMinFloat_("mz_window", 0.0);
-    registerFlag_("ppm", "m/z extraction_window is in ppm");
+    registerFlag_("ppm", "m/z extraction_window is in ppm", "ppm");
 
-    registerFlag_("is_swath", "Set this flag if the data is SWATH data");
+    registerFlag_("is_swath", "Set this flag if the data is SWATH data", "SWATH data");
 
-    registerFlag_("extract_MS1", "Extract the MS1 transitions based on the precursor values in the TraML file (useful for extracting MS1 XIC)");
+    registerFlag_("extract_MS1", "Extract the MS1 transitions based on the precursor values in the TraML file (useful for extracting MS1 XIC)", "Extract MS1");
 
-    registerStringOption_("extraction_function", "<name>", "tophat", "Function used to extract the signal", false, true); // required, advanced
+    registerStringOption_("extraction_function", "<name>", "tophat", "Function used to extract the signal", "Extraction function", false, true); // required, advanced
     StringList model_types;
     model_types.push_back("tophat");
     model_types.push_back("bartlett"); // bartlett if we use zeros at the end
@@ -165,7 +165,7 @@ protected:
   void registerModelOptions_(const std::string & default_model)
   {
     registerTOPPSubsection_("model", "Options to control the modeling of retention time transformations from data");
-    registerStringOption_("model:type", "<name>", default_model, "Type of model", false, true);
+    registerStringOption_("model:type", "<name>", default_model, "Type of model", "Model type", false, true);
     StringList model_types;
     TransformationDescription::getModelTypes(model_types);
     if (!ListUtils::contains(model_types, default_model))
@@ -173,7 +173,7 @@ protected:
       model_types.insert(model_types.begin(), default_model);
     }
     setValidStrings_("model:type", model_types);
-    registerFlag_("model:symmetric_regression", "Only for 'linear' model: Perform linear regression on 'y - x' vs. 'y + x', instead of on 'y' vs. 'x'.", true);
+    registerFlag_("model:symmetric_regression", "Only for 'linear' model: Perform linear regression on 'y - x' vs. 'y + x', instead of on 'y' vs. 'x'.", "Symmetric regression", true);
   }
 
   ExitCodes main_(int, const char **) override

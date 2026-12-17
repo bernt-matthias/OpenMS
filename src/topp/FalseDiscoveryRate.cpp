@@ -100,50 +100,50 @@ protected:
 
   void registerOptionsAndFlags_() override
   {
-    registerInputFile_("in", "<file>", "", "Identifications from searching a target-decoy database.");
+    registerInputFile_("in", "<file>", "", "Identifications from searching a target-decoy database.", "Input file");
     setValidFormats_("in", ListUtils::create<std::string>("idXML"));
-    registerOutputFile_("out", "<file>", "", "Identifications with annotated FDR");
+    registerOutputFile_("out", "<file>", "", "Identifications with annotated FDR", "Output file");
     setValidFormats_("out", ListUtils::create<std::string>("idXML"));
-    registerStringOption_("PSM", "<FDR level>", "true", "Perform FDR calculation on PSM level", false);
+    registerStringOption_("PSM", "<FDR level>", "true", "Perform FDR calculation on PSM level", "PSM", false);
     setValidStrings_("PSM", ListUtils::create<std::string>("true,false"));
-    registerStringOption_("peptide", "<FDR level>", "false", "Perform FDR calculation on peptide level and annotates it as meta value\n(Note: if set, also calculates FDR/q-value on PSM level.)", false);
+    registerStringOption_("peptide", "<FDR level>", "false", "Perform FDR calculation on peptide level and annotates it as meta value\n(Note: if set, also calculates FDR/q-value on PSM level.)", "Peptide", false);
     setValidStrings_("peptide", ListUtils::create<std::string>("true,false"));
-    registerStringOption_("PSM_peptide_base_score", "<score name or type>", "", "Set if you want to choose a different score than the last calculated main score for PSM or peptide level.", false);
-    registerStringOption_("PSM_peptide_base_score_orientation", "<higher/lower>", "", "In case the score orientation cannot be inferred.", false, true);
+    registerStringOption_("PSM_peptide_base_score", "<score name or type>", "", "Set if you want to choose a different score than the last calculated main score for PSM or peptide level.", "PSM peptide base score", false);
+    registerStringOption_("PSM_peptide_base_score_orientation", "<higher/lower>", "", "In case the score orientation cannot be inferred.", "PSM peptide score orientation", false, true);
     setValidStrings_("PSM_peptide_base_score_orientation", ListUtils::create<std::string>("higher_better, lower_better"));
-    registerStringOption_("PSM_class", "<class>", "", "(Experimental:) Also control the PSM FDR within classes of PSMs: 'modification' (by the variable modifications of a PSM), or the name of a peptide hit meta value whose values are the classes. A PSM's q-value becomes the larger of its overall and its class q-value, so this only removes PSMs: conservative in small or mostly false classes, and it cannot correct a large class that is itself miscalibrated. Empty: off.", false);
-    registerStringOption_("protein", "<FDR level>", "true", "Perform FDR calculation on protein level", false);
+    registerStringOption_("PSM_class", "<class>", "", "(Experimental:) Also control the PSM FDR within classes of PSMs: 'modification' (by the variable modifications of a PSM), or the name of a peptide hit meta value whose values are the classes. A PSM's q-value becomes the larger of its overall and its class q-value, so this only removes PSMs: conservative in small or mostly false classes, and it cannot correct a large class that is itself miscalibrated. Empty: off.", "PSM class", false);
+    registerStringOption_("protein", "<FDR level>", "true", "Perform FDR calculation on protein level", "Protein", false);
     setValidStrings_("protein", ListUtils::create<std::string>("true,false"));
-    registerStringOption_("proteingroup", "<FDR level>", "false", "Perform FDR calculation on (indist.) protein group level, too. Currently, this will enable protein FDR automatically (since internals need to be in-sync) but will affect the level at which it filters (if enabled).", false);
+    registerStringOption_("proteingroup", "<FDR level>", "false", "Perform FDR calculation on (indist.) protein group level, too. Currently, this will enable protein FDR automatically (since internals need to be in-sync) but will affect the level at which it filters (if enabled).", "Protein group", false);
     setValidStrings_("proteingroup", ListUtils::create<std::string>("true,false"));
 
-    registerStringOption_("protein_score", "<type>", "", "The protein score used to calculate the protein FDR. If empty, the main score is used.", false, true);
+    registerStringOption_("protein_score", "<type>", "", "The protein score used to calculate the protein FDR. If empty, the main score is used.", "Protein score", false, true);
     auto ids = IDScoreSwitcherAlgorithm();
     setValidStrings_("protein_score", ids.getScoreNames()); // lists all scores (including PSM only scores)
 
-    registerStringOption_("protein_base_score", "<score name or type>", "", "Set if you want to choose a different score than the last calculated main score for protein (group) level.", false);
-    registerStringOption_("protein_base_score_orientation", "<higher/lower>", "", "Set if you want to choose a different score than the last calculated main score for protein (group) level.", false, true);
+    registerStringOption_("protein_base_score", "<score name or type>", "", "Set if you want to choose a different score than the last calculated main score for protein (group) level.", "Protein base score", false);
+    registerStringOption_("protein_base_score_orientation", "<higher/lower>", "", "Set if you want to choose a different score than the last calculated main score for protein (group) level.", "Protein base score orientation", false, true);
     setValidStrings_("protein_base_score_orientation", ListUtils::create<std::string>("higher_better, lower_better"));
 
     registerTOPPSubsection_("FDR", "FDR control");
-    registerDoubleOption_("FDR:PSM", "<fraction>", 1, "Filter PSMs based on q-value (e.g., 0.05 = 5% FDR, disabled for 1)", false);
+    registerDoubleOption_("FDR:PSM", "<fraction>", 1, "Filter PSMs based on q-value (e.g., 0.05 = 5% FDR, disabled for 1)", "PSM FDR", false);
     setMinFloat_("FDR:PSM", 0);
     setMaxFloat_("FDR:PSM", 1);
 
-    registerDoubleOption_("FDR:protein", "<fraction>", 1, "Filter proteins based on q-value (e.g., 0.05 = 5% FDR, disabled for 1)", false);
+    registerDoubleOption_("FDR:protein", "<fraction>", 1, "Filter proteins based on q-value (e.g., 0.05 = 5% FDR, disabled for 1)", "Protein FDR", false);
     setMinFloat_("FDR:protein", 0);
     setMaxFloat_("FDR:protein", 1);
 
     registerTOPPSubsection_("FDR:cleanup", "Cleanup references after FDR control");
     registerStringOption_("FDR:cleanup:remove_proteins_without_psms","<choice>", "true",
-        "Remove proteins without PSMs (due to being decoy or below PSM FDR threshold).", false, true);
+        "Remove proteins without PSMs (due to being decoy or below PSM FDR threshold).", "Remove proteins without PSMs", false, true);
     setValidStrings_("FDR:cleanup:remove_proteins_without_psms", {"true","false"});
     registerStringOption_("FDR:cleanup:remove_psms_without_proteins","<choice>", "true",
-        "Remove PSMs without proteins (due to being decoy or below protein FDR threshold).", false, true);
+        "Remove PSMs without proteins (due to being decoy or below protein FDR threshold).", "Remove PSMs without proteins", false, true);
     setValidStrings_("FDR:cleanup:remove_psms_without_proteins", {"true","false"});
     registerStringOption_("FDR:cleanup:remove_spectra_without_psms","<choice>", "true",
         "Remove spectra without PSMs (due to being decoy or below protein FDR threshold)."
-        " Caution: if remove_psms_without_proteins is false, protein level filtering does not propagate.", false, true);
+        " Caution: if remove_psms_without_proteins is false, protein level filtering does not propagate.", "Remove spectra without PSMs", false, true);
     setValidStrings_("FDR:cleanup:remove_spectra_without_psms", {"true","false"});
 
     registerSubsection_("algorithm", "Parameter section for the FDR calculation algorithm");

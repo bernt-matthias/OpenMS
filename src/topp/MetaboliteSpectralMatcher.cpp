@@ -76,7 +76,7 @@ protected:
 
   void registerOptionsAndFlags_() override
   {
-    registerInputFile_("in", "<file>", "", "Input spectra.");
+    registerInputFile_("in", "<file>", "", "Input spectra.", "Input file");
     setValidFormats_("in", {"mzML",
 #ifdef WITH_OPENTIMS
       "d",
@@ -85,11 +85,11 @@ protected:
       "raw",
 #endif
     });
-    registerInputFile_("database", "<file>", "", "Default spectral database.", true);
+    registerInputFile_("database", "<file>", "", "Default spectral database.", "Database", true);
     setValidFormats_("database", {"mzML", "msp", "mgf"});
-    registerOutputFile_("out", "<file>", "", "mzTab file");
+    registerOutputFile_("out", "<file>", "", "mzTab file", "Output file");
     setValidFormats_("out", ListUtils::create<std::string>("mzTab"));
-    registerOutputFile_("out_spectra", "<file>", "", "Output spectra as mzML file. Can be useful to inspect the peak map after spectra merging.", false);
+    registerOutputFile_("out_spectra", "<file>", "", "Output spectra as mzML file. Can be useful to inspect the peak map after spectra merging.", "Spectra output", false);
     setValidFormats_("out_spectra", ListUtils::create<std::string>("mzML"));
 
     registerSubsection_("algorithm", "Algorithm parameters section");

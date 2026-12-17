@@ -75,11 +75,11 @@ protected:
 
   void registerOptionsAndFlags_() override
   {
-    registerInputFile_("in", "<file>", "", "Input file");
+    registerInputFile_("in", "<file>", "", "Input file", "Input file");
     setValidFormats_("in", {"mzML"});
-    registerOutputFile_("out", "<file>", "", "Output file");
+    registerOutputFile_("out", "<file>", "", "Output file", "Output file");
     setValidFormats_("out", {"mzML"});
-    registerStringOption_("filter", "<name>", "", "The filter to apply to each spectrum; its parameters are in the section of the same name.");
+    registerStringOption_("filter", "<name>", "", "The filter to apply to each spectrum; its parameters are in the section of the same name.", "Filter");
     setValidStrings_("filter", filterNames_());
 
     registerSubsection_("WindowMower", "Parameters for filter 'WindowMower': retains the highest peaks in a sliding or jumping window.");

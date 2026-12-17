@@ -65,8 +65,8 @@ protected:
   void registerOptionsAndFlags_() override
   {
     registerInputFile_("in", "<file>", "", "Input file to convert.\n "
-                                           "See http://www.openms.de/current_doxygen/html/TOPP_TargetedFileConverter.html for format of OpenSWATH transition TSV file or SpectraST MRM file.");
-    registerStringOption_("in_type", "<type>", "", "input file type -- default: determined from file extension or content\n", false);
+                                           "See http://www.openms.de/current_doxygen/html/TOPP_TargetedFileConverter.html for format of OpenSWATH transition TSV file or SpectraST MRM file.", "Input file");
+    registerStringOption_("in_type", "<type>", "", "input file type -- default: determined from file extension or content\n", "Input type", false);
     StringList formats{"tsv", "mrm" ,"pqp", "TraML"};
     formats.push_back("oswpq");
     setValidFormats_("in", formats);
@@ -74,13 +74,13 @@ protected:
 
     formats = { "tsv", "pqp", "TraML" };
     formats.push_back("oswpq");
-    registerOutputFile_("out", "<file>", "", "Output file");
+    registerOutputFile_("out", "<file>", "", "Output file", "Output file");
     setValidFormats_("out", formats);
-    registerStringOption_("out_type", "<type>", "", "Output file type -- default: determined from file extension or content\nNote: not all conversion paths work or make sense.", false);
+    registerStringOption_("out_type", "<type>", "", "Output file type -- default: determined from file extension or content\nNote: not all conversion paths work or make sense.", "Output type", false);
     setValidStrings_("out_type", formats);
 
     registerSubsection_("algorithm", "Algorithm parameters section");
-    registerFlag_("legacy_traml_id", "PQP to TraML: Should legacy TraML IDs be used?", true);
+    registerFlag_("legacy_traml_id", "PQP to TraML: Should legacy TraML IDs be used?", "Legacy TraML ID", true);
 
   }
 

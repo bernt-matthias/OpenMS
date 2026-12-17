@@ -89,8 +89,8 @@ protected:
 
   void registerOptionsAndFlags_() override
   {
-    registerInputFile_("in", "<file>", "", "Input file");
-    registerStringOption_("in_type", "<type>", "", "Input file type -- default: determined from file extension or content\n", false);
+    registerInputFile_("in", "<file>", "", "Input file", "Input file");
+    registerStringOption_("in_type", "<type>", "", "Input file type -- default: determined from file extension or content\n", "Input type", false);
     StringList formats = {"tsv", "mrm", "pqp", "TraML"};
     formats.push_back("oswpq");
     setValidFormats_("in", formats);
@@ -98,39 +98,39 @@ protected:
 
     formats = {"tsv", "pqp", "TraML"};
     formats.push_back("oswpq");
-    registerOutputFile_("out", "<file>", "", "Output file");
+    registerOutputFile_("out", "<file>", "", "Output file", "Output file");
     setValidFormats_("out", formats);
-    registerStringOption_("out_type", "<type>", "", "Output file type -- default: determined from file extension or content\n", false);
+    registerStringOption_("out_type", "<type>", "", "Output file type -- default: determined from file extension or content\n", "Output type", false);
     setValidStrings_("out_type", formats);
 
-    registerIntOption_("min_transitions", "<int>", 6, "minimal number of transitions", false);
-    registerIntOption_("max_transitions", "<int>", 6, "maximal number of transitions", false);
-    registerStringOption_("allowed_fragment_types", "<type>", "b,y", "allowed fragment types", false);
-    registerStringOption_("allowed_fragment_charges", "<type>", "1,2,3,4", "allowed fragment charge states", false);
-    registerFlag_("enable_detection_specific_losses", "set this flag if specific neutral losses for detection fragment ions should be allowed");
-    registerFlag_("enable_detection_unspecific_losses", "set this flag if unspecific neutral losses (H2O1, H3N1, C1H2N2, C1H2N1O1) for detection fragment ions should be allowed");
+    registerIntOption_("min_transitions", "<int>", 6, "minimal number of transitions", "Min transitions", false);
+    registerIntOption_("max_transitions", "<int>", 6, "maximal number of transitions", "Max transitions", false);
+    registerStringOption_("allowed_fragment_types", "<type>", "b,y", "allowed fragment types", "Allowed fragment types", false);
+    registerStringOption_("allowed_fragment_charges", "<type>", "1,2,3,4", "allowed fragment charge states", "Allowed fragment charges", false);
+    registerFlag_("enable_detection_specific_losses", "set this flag if specific neutral losses for detection fragment ions should be allowed", "Enable detection specific losses");
+    registerFlag_("enable_detection_unspecific_losses", "set this flag if unspecific neutral losses (H2O1, H3N1, C1H2N2, C1H2N1O1) for detection fragment ions should be allowed", "Enable detection unspecific losses");
 
-    registerDoubleOption_("precursor_mz_threshold", "<double>", 0.025, "MZ threshold in Thomson for precursor ion selection", false);
-    registerDoubleOption_("precursor_lower_mz_limit", "<double>", 400, "lower MZ limit for precursor ions", false);
-    registerDoubleOption_("precursor_upper_mz_limit", "<double>", 1200, "upper MZ limit for precursor ions", false);
-    registerDoubleOption_("product_mz_threshold", "<double>", 0.025, "MZ threshold in Thomson for fragment ion annotation", false);
-    registerDoubleOption_("product_lower_mz_limit", "<double>", 350, "lower MZ limit for fragment ions", false);
-    registerDoubleOption_("product_upper_mz_limit", "<double>", 2000, "upper MZ limit for fragment ions", false);
+    registerDoubleOption_("precursor_mz_threshold", "<double>", 0.025, "MZ threshold in Thomson for precursor ion selection", "Precursor m/z threshold", false);
+    registerDoubleOption_("precursor_lower_mz_limit", "<double>", 400, "lower MZ limit for precursor ions", "Precursor lower m/z limit", false);
+    registerDoubleOption_("precursor_upper_mz_limit", "<double>", 1200, "upper MZ limit for precursor ions", "Precursor upper m/z limit", false);
+    registerDoubleOption_("product_mz_threshold", "<double>", 0.025, "MZ threshold in Thomson for fragment ion annotation", "Product m/z threshold", false);
+    registerDoubleOption_("product_lower_mz_limit", "<double>", 350, "lower MZ limit for fragment ions", "Product lower m/z limit", false);
+    registerDoubleOption_("product_upper_mz_limit", "<double>", 2000, "upper MZ limit for fragment ions", "Product upper m/z limit", false);
 
-    registerInputFile_("swath_windows_file", "<file>", "", "Tab separated file containing the SWATH windows for exclusion of fragment ions falling into the precursor isolation window: lower_offset upper_offset \\newline 400 425 \\newline ... Note that the first line is a header and will be skipped.", false, false);
+    registerInputFile_("swath_windows_file", "<file>", "", "Tab separated file containing the SWATH windows for exclusion of fragment ions falling into the precursor isolation window: lower_offset upper_offset \\newline 400 425 \\newline ... Note that the first line is a header and will be skipped.", "SWATH window file", false, false);
     setValidFormats_("swath_windows_file", ListUtils::create<std::string>("txt"));
 
-    registerInputFile_("unimod_file", "<file>", "", "(Modified) Unimod XML file (http://www.unimod.org/xml/unimod.xml) describing residue modifiability", false, false);
+    registerInputFile_("unimod_file", "<file>", "", "(Modified) Unimod XML file (http://www.unimod.org/xml/unimod.xml) describing residue modifiability", "UniMod file", false, false);
     setValidFormats_("unimod_file", ListUtils::create<std::string>("xml"));
 
-    registerFlag_("enable_ipf", "IPF: set this flag if identification transitions should be generated for IPF. Note: Requires setting 'unimod_file'.");
-    registerIntOption_("max_num_alternative_localizations", "<int>", 10000, "IPF: maximum number of site-localization permutations", false, true);
-    registerFlag_("disable_identification_ms2_precursors", "IPF: set this flag if MS2-level precursor ions for identification should not be allowed for extraction of the precursor signal from the fragment ion data (MS2-level).", true);
-    registerFlag_("disable_identification_specific_losses", "IPF: set this flag if specific neutral losses for identification fragment ions should not be allowed", true);
-    registerFlag_("enable_identification_unspecific_losses", "IPF: set this flag if unspecific neutral losses (H2O1, H3N1, C1H2N2, C1H2N1O1) for identification fragment ions should be allowed", true);
-    registerFlag_("enable_swath_specifity", "IPF: set this flag if identification transitions without precursor specificity (i.e. across whole precursor isolation window instead of precursor MZ) should be generated.", true);
-    registerFlag_("disable_decoy_transitions", "IPF: set this flag to disable generation of decoy UIS transitions (use for faster testing or when decoys are not needed)", true);
-    registerIntOption_("ipf_decoy_seed", "<int>", 1, "IPF: random seed for decoy shuffle (default 1 for reproducibility, -1 = time-based)", false, true);
+    registerFlag_("enable_ipf", "IPF: set this flag if identification transitions should be generated for IPF. Note: Requires setting 'unimod_file'.", "Enable IPF");
+    registerIntOption_("max_num_alternative_localizations", "<int>", 10000, "IPF: maximum number of site-localization permutations", "Max alternative localizations", false, true);
+    registerFlag_("disable_identification_ms2_precursors", "IPF: set this flag if MS2-level precursor ions for identification should not be allowed for extraction of the precursor signal from the fragment ion data (MS2-level).", "Disable identification MS2 precursors", true);
+    registerFlag_("disable_identification_specific_losses", "IPF: set this flag if specific neutral losses for identification fragment ions should not be allowed", "Disable identification specific losses", true);
+    registerFlag_("enable_identification_unspecific_losses", "IPF: set this flag if unspecific neutral losses (H2O1, H3N1, C1H2N2, C1H2N1O1) for identification fragment ions should be allowed", "Enable identification unspecific losses", true);
+    registerFlag_("enable_swath_specifity", "IPF: set this flag if identification transitions without precursor specificity (i.e. across whole precursor isolation window instead of precursor MZ) should be generated.", "Enable SWATH specificity", true);
+    registerFlag_("disable_decoy_transitions", "IPF: set this flag to disable generation of decoy UIS transitions (use for faster testing or when decoys are not needed)", "Disable decoy transitions", true);
+    registerIntOption_("ipf_decoy_seed", "<int>", 1, "IPF: random seed for decoy shuffle (default 1 for reproducibility, -1 = time-based)", "IPF decoy seed", false, true);
     setMinInt_("ipf_decoy_seed", -1);
 
   }

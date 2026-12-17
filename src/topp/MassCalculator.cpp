@@ -79,21 +79,21 @@ protected:
 
   void registerOptionsAndFlags_() override
   {
-    registerInputFile_("in", "<file>", "", "Input file with peptide sequences and optionally charge numbers (mutually exclusive to 'in_seq')", false);
+    registerInputFile_("in", "<file>", "", "Input file with peptide sequences and optionally charge numbers (mutually exclusive to 'in_seq')", "Input file", false);
     setValidFormats_("in",ListUtils::create<std::string>("tsv"));
 
-    registerStringList_("in_seq", "<peptide_sequences>", StringList(), "List of peptide sequences (mutually exclusive to 'in')", false, false);
+    registerStringList_("in_seq", "<peptide_sequences>", StringList(), "List of peptide sequences (mutually exclusive to 'in')", "RNA sequences", false, false);
 
-    registerOutputFile_("out", "<file>", "", "Output file; if empty, output is written to the screen", false);
+    registerOutputFile_("out", "<file>", "", "Output file; if empty, output is written to the screen", "Output file", false);
     setValidFormats_("out",ListUtils::create<std::string>("csv"));
 
-    registerIntList_("charge", "<numbers>", ListUtils::create<Int>("0"), "List of charge states; required if 'in_seq' is given", false);
-    registerStringOption_("format", "<choice>", "list", "Output format ('list': human-readable list, 'table': CSV-like table, 'mass_only': mass values only, 'mz_only': m/z values only)\n", false);
+    registerIntList_("charge", "<numbers>", ListUtils::create<Int>("0"), "List of charge states; required if 'in_seq' is given", "Charge", false);
+    registerStringOption_("format", "<choice>", "list", "Output format ('list': human-readable list, 'table': CSV-like table, 'mass_only': mass values only, 'mz_only': m/z values only)\n", "Output format", false);
     setValidStrings_("format", ListUtils::create<std::string>("list,table,mass_only,mz_only"));
-    registerFlag_("average_mass", "Compute average (instead of monoisotopic) peptide masses");
-    registerStringOption_("fragment_type", "<choice>", "full", "For what type of sequence/fragment the mass should be computed\n", false);
+    registerFlag_("average_mass", "Compute average (instead of monoisotopic) peptide masses", "Average mass");
+    registerStringOption_("fragment_type", "<choice>", "full", "For what type of sequence/fragment the mass should be computed\n", "Fragment type", false);
     setValidStrings_("fragment_type", ListUtils::create<std::string>("full,internal,N-terminal,C-terminal,a-ion,b-ion,c-ion,x-ion,y-ion,z-ion"));
-    registerStringOption_("separator", "<sep>", "", "Field separator for 'table' output format; by default, the 'tab' character is used", false);
+    registerStringOption_("separator", "<sep>", "", "Field separator for 'table' output format; by default, the 'tab' character is used", "Separator", false);
   }
 
   double computeMass_(const AASequence& seq, Int charge) const

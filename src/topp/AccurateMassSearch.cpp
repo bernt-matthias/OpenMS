@@ -71,24 +71,24 @@ public:
 protected:
   void registerOptionsAndFlags_() override
   {
-    registerInputFile_("in", "<file>", "", "featureXML or consensusXML file");
+    registerInputFile_("in", "<file>", "", "featureXML or consensusXML file", "Input file");
     setValidFormats_("in", {"featureXML", "consensusXML"});
-    registerOutputFile_("out", "<file>", "", "mzTab file");
+    registerOutputFile_("out", "<file>", "", "mzTab file", "Output file");
     setValidFormats_("out", ListUtils::create<std::string>("mzTab"));
 
-    registerOutputFile_("out_annotation", "<file>", "", "A copy of the input file, annotated with matching hits from the database.", false);
+    registerOutputFile_("out_annotation", "<file>", "", "A copy of the input file, annotated with matching hits from the database.", "Output annotation", false);
     setValidFormats_("out_annotation", {"featureXML", "consensusXML", "oms"});
 
     // move some params from algorithm section to top level (to support input file functionality)
     Param p = AccurateMassSearchEngine().getDefaults();
     registerTOPPSubsection_("db", "Database files which contain the identifications");
-    registerInputFileList_("db:mapping", "<file(s)>", ListUtils::toStringList<std::string>(p.getValue("db:mapping")), p.getDescription("db:mapping"), true, false, {"skipexists"});
+    registerInputFileList_("db:mapping", "<file(s)>", ListUtils::toStringList<std::string>(p.getValue("db:mapping")), p.getDescription("db:mapping"), "Mapping file", true, false, {"skipexists"});
     setValidFormats_("db:mapping", {"tsv"});
-    registerInputFileList_("db:struct", "<file(s)>", ListUtils::toStringList<std::string>(p.getValue("db:struct")), p.getDescription("db:struct"), true, false, {"skipexists"});
+    registerInputFileList_("db:struct", "<file(s)>", ListUtils::toStringList<std::string>(p.getValue("db:struct")), p.getDescription("db:struct"), "Structure file", true, false, {"skipexists"});
     setValidFormats_("db:struct", {"tsv"});
-    registerInputFile_("positive_adducts", "<file>", p.getValue("positive_adducts").toString(), p.getDescription("positive_adducts"), true, false, {"skipexists"});
+    registerInputFile_("positive_adducts", "<file>", p.getValue("positive_adducts").toString(), p.getDescription("positive_adducts"), "Positive adducts", true, false, {"skipexists"});
     setValidFormats_("positive_adducts", {"tsv"});
-    registerInputFile_("negative_adducts", "<file>", p.getValue("negative_adducts").toString(), p.getDescription("negative_adducts"), true, false, {"skipexists"});
+    registerInputFile_("negative_adducts", "<file>", p.getValue("negative_adducts").toString(), p.getDescription("negative_adducts"), "Negative adducts", true, false, {"skipexists"});
     setValidFormats_("negative_adducts", {"tsv"});
     // addEmptyLine_();
     // addText_("Parameters for the accurate mass search can be given in the 'algorithm' part of INI file.");

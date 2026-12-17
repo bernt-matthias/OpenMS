@@ -99,8 +99,8 @@ public:
 protected:
   void registerOptionsAndFlags_() override
   {
-    registerFlag_("p", "Print information (flag can also be omitted)");
-    registerInputFile_("dummy", "<ignored>", "", "A fake input file, which is needed for some workflow systems to call this tool", false, true);
+    registerFlag_("p", "Print information (flag can also be omitted)", "Processing info");
+    registerInputFile_("dummy", "<ignored>", "", "A fake input file, which is needed for some workflow systems to call this tool", "Dummy input", false, true);
   }
 
   // Param getSubsectionDefaults_(const std::string& /*section*/) const override

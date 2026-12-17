@@ -151,30 +151,30 @@ public:
 
   void registerOptionsAndFlags_() override
   {
-    registerInputFileList_("in", "<file>", ListUtils::create<std::string>(""), "Input raw data file");
+    registerInputFileList_("in", "<file>", ListUtils::create<std::string>(""), "Input raw data file", "Input file");
     setValidFormats_("in", ListUtils::create<std::string>("mzML"));
 
-    registerInputFileList_("in_header", "<file>", ListUtils::create<std::string>(""), "[for Waters data only] Read additional information from _HEADER.TXT. Provide one for each raw input file.", false);
+    registerInputFileList_("in_header", "<file>", ListUtils::create<std::string>(""), "[for Waters data only] Read additional information from _HEADER.TXT. Provide one for each raw input file.", "Header input", false);
     setValidFormats_("in_header", ListUtils::create<std::string>("txt"));
 
-    registerInputFile_("pos", "<file>", "", "Input config file stating where to find signal");
+    registerInputFile_("pos", "<file>", "", "Input config file stating where to find signal", "Signal config");
     setValidFormats_("pos", ListUtils::create<std::string>("edta"));
-    registerDoubleOption_("rt_tol", "", 3, "RT tolerance in [s] for finding max peak (whole RT range around RT middle)", false, false);
-    registerDoubleOption_("mz_tol", "", 10, "m/z tolerance in [ppm] for finding a peak", false, false);
-    registerIntOption_("rt_collect", "", 1, "# of scans up & down in RT from highest point for ppm estimation in result", false, false);
+    registerDoubleOption_("rt_tol", "", 3, "RT tolerance in [s] for finding max peak (whole RT range around RT middle)", "RT tolerance", false, false);
+    registerDoubleOption_("mz_tol", "", 10, "m/z tolerance in [ppm] for finding a peak", "m/z tolerance", false, false);
+    registerIntOption_("rt_collect", "", 1, "# of scans up & down in RT from highest point for ppm estimation in result", "RT collection", false, false);
     setMinInt_("rt_collect", 0); // negative counts are meaningless and would wrap around when used in unsigned/iterator arithmetic
 
     registerTOPPSubsection_("auto_rt", "Parameters for automatic detection of injection RT peaks (no need to specify them in 'pos' input file)");
-    registerFlag_("auto_rt:enabled", "Automatically detect injection peaks from TIC and quantify all m/z x RT combinations.");
-    registerDoubleOption_("auto_rt:FHWM", "<FWHM [s]>", 5, "Expected full width at half-maximum of each raw RT peak in [s]. Gaussian smoothing filter with this width is applied to TIC.", false, true);
-    registerDoubleOption_("auto_rt:SNThreshold", "<S/N>", 5, "S/N threshold for a smoothed raw peak to pass peak picking. Higher thesholds will result in less peaks.", false, true);
-    registerOutputFile_("auto_rt:out_debug_TIC", "<file>", "", "Optional output file (for first input) containing the smoothed TIC, S/N levels and picked RT positions", false, true);
+    registerFlag_("auto_rt:enabled", "Automatically detect injection peaks from TIC and quantify all m/z x RT combinations.", "Enable auto RT");
+    registerDoubleOption_("auto_rt:FHWM", "<FWHM [s]>", 5, "Expected full width at half-maximum of each raw RT peak in [s]. Gaussian smoothing filter with this width is applied to TIC.", "Auto RT FWHM", false, true);
+    registerDoubleOption_("auto_rt:SNThreshold", "<S/N>", 5, "S/N threshold for a smoothed raw peak to pass peak picking. Higher thesholds will result in less peaks.", "S/N threshold", false, true);
+    registerOutputFile_("auto_rt:out_debug_TIC", "<file>", "", "Optional output file (for first input) containing the smoothed TIC, S/N levels and picked RT positions", "Debug TIC output", false, true);
     setValidFormats_("auto_rt:out_debug_TIC", ListUtils::create<std::string>("mzML"));
 
-    registerStringOption_("out_separator", "<sep>", ",", "Separator character for output CSV file.", false, true);
+    registerStringOption_("out_separator", "<sep>", ",", "Separator character for output CSV file.", "CSV separator", false, true);
     //setValidStrings_("out_separator", ListUtils::create<std::string>(",!\t! ", '!')); // comma not allowed as valid string
 
-    registerOutputFile_("out", "<file>", "", "Output quantitation file (multiple columns for each input compound)");
+    registerOutputFile_("out", "<file>", "", "Output quantitation file (multiple columns for each input compound)", "Output file");
     setValidFormats_("out", ListUtils::create<std::string>("csv"));
   }
 

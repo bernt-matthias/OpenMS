@@ -66,9 +66,9 @@ protected:
 
   void registerOptionsAndFlags_() override
   {
-    registerInputFile_("in", "<file>", "", "file to validate");
+    registerInputFile_("in", "<file>", "", "file to validate", "Input file");
     setValidFormats_("in", ListUtils::create<std::string>("mzML,mzData,featureXML,mzid,idXML,consensusXML,mzXML,ini,pepXML,traML,xml"));
-    registerInputFile_("schema", "<file>", "", "schema to validate against.\nIf no schema is given, the file is validated against the latest schema of the file type.", false);
+    registerInputFile_("schema", "<file>", "", "schema to validate against.\nIf no schema is given, the file is validated against the latest schema of the file type.", "Schema", false);
     setValidFormats_("schema", ListUtils::create<std::string>("xsd"));
   }
 

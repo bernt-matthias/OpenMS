@@ -175,7 +175,7 @@ protected:
 
   void registerOptionsAndFlags_() override
   {
-    registerInputFile_("in", "<file>", "", "Input file: LC-MS raw data");
+    registerInputFile_("in", "<file>", "", "Input file: LC-MS raw data", "Input file");
     setValidFormats_("in", {"mzML",
 #ifdef WITH_OPENTIMS
       "d",
@@ -184,17 +184,17 @@ protected:
       "raw",
 #endif
     });
-    registerInputFile_("id", "<file>", "", "Input file: Metabolite identifications");
+    registerInputFile_("id", "<file>", "", "Input file: Metabolite identifications", "ID");
     setValidFormats_("id", ListUtils::create<std::string>("tsv"));
-    registerOutputFile_("out", "<file>", "", "Output file: Features");
+    registerOutputFile_("out", "<file>", "", "Output file: Features", "Output file");
     setValidFormats_("out", ListUtils::create<std::string>("featureXML"));
-    registerOutputFile_("lib_out", "<file>", "", "Output file: Assay library", false);
+    registerOutputFile_("lib_out", "<file>", "", "Output file: Assay library", "Library output", false);
     setValidFormats_("lib_out", ListUtils::create<std::string>("traML"));
-    registerOutputFile_("chrom_out", "<file>", "", "Output file: Chromatograms", false);
+    registerOutputFile_("chrom_out", "<file>", "", "Output file: Chromatograms", "Chromatogram output", false);
     setValidFormats_("chrom_out", ListUtils::create<std::string>("mzML"));
-    registerOutputFile_("trafo_out", "<file>", "", "Output file: Retention times (expected vs. observed)", false);
+    registerOutputFile_("trafo_out", "<file>", "", "Output file: Retention times (expected vs. observed)", "Transform output", false);
     setValidFormats_("trafo_out", ListUtils::create<std::string>("trafoXML"));
-    registerFlag_("force", "Force processing of files with no MS1 spectra", true);
+    registerFlag_("force", "Force processing of files with no MS1 spectra", "Force", true);
 
     Param ffmetaboident_params;
     ffmetaboident_params.insert("", FeatureFinderAlgorithmMetaboIdent().getParameters());

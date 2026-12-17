@@ -81,7 +81,7 @@ public:
 protected:
   void registerOptionsAndFlags_() override
   {
-    registerInputFileList_("in", "<files>", StringList(), "Input mzML/sqMass files. By default each file is treated as one run.");
+    registerInputFileList_("in", "<files>", StringList(), "Input mzML/sqMass files. By default each file is treated as one run.", "Input file");
     StringList in_formats = {"mzML", "mzXML", "sqMass"};
 #ifdef WITH_OPENTIMS
     in_formats.push_back("d");
@@ -91,72 +91,72 @@ protected:
 #endif
     setValidFormats_("in", in_formats);
 
-    registerInputFile_("tr", "<file>", "", "Input transition file ('TraML', 'tsv', 'pqp', or 'oswpq').");
+    registerInputFile_("tr", "<file>", "", "Input transition file ('TraML', 'tsv', 'pqp', or 'oswpq').", "Transition");
     StringList tr_formats = {"traML", "tsv", "pqp"};
     tr_formats.push_back("oswpq");
     setValidFormats_("tr", tr_formats);
-    registerStringOption_("tr_type", "<type>", "", "Input transition file type. Default: determined from file extension or content.", false);
+    registerStringOption_("tr_type", "<type>", "", "Input transition file type. Default: determined from file extension or content.", "Transition type", false);
     setValidStrings_("tr_type", tr_formats);
 
-    registerOutputFile_("out", "<file>", "", "Filtered output transition file.");
+    registerOutputFile_("out", "<file>", "", "Filtered output transition file.", "Output file");
     StringList out_formats = {"tsv", "pqp"};
     out_formats.push_back("oswpq");
     setValidFormats_("out", out_formats);
-    registerStringOption_("out_type", "<type>", "", "Output transition file type. Default: determined from file extension.", false);
+    registerStringOption_("out_type", "<type>", "", "Output transition file type. Default: determined from file extension.", "Output type", false);
     setValidStrings_("out_type", out_formats);
 
     registerStringOption_("aggregation_method", "<any|all>", "any",
-                          "How to combine evidence across multiple input runs. 'any' keeps a target if it is supported in at least one run; 'all' requires support in every run.",
+                          "How to combine evidence across multiple input runs. 'any' keeps a target if it is supported in at least one run; 'all' requires support in every run.", "Aggregation method",
                           false, true);
     setValidStrings_("aggregation_method", {"any", "all"});
 
     registerStringOption_("decoy_handling", "<remove|keep_all|keep_matching>", "remove",
-                          "How to handle decoys in the output. 'remove' writes target-only output. 'keep_all' keeps all original decoys. 'keep_matching' keeps decoys whose peptide_ref maps to a kept target after removing decoy_prefix.",
+                          "How to handle decoys in the output. 'remove' writes target-only output. 'keep_all' keeps all original decoys. 'keep_matching' keeps decoys whose peptide_ref maps to a kept target after removing decoy_prefix.", "Decoy handling",
                           false, true);
     setValidStrings_("decoy_handling", {"remove", "keep_all", "keep_matching"});
-    registerStringOption_("decoy_prefix", "<prefix>", "DECOY_", "Prefix used by decoy_handling=keep_matching to map decoy peptide_ref values back to target peptide_ref values.", false, true);
+    registerStringOption_("decoy_prefix", "<prefix>", "DECOY_", "Prefix used by decoy_handling=keep_matching to map decoy peptide_ref values back to target peptide_ref values.", "Decoy prefix", false, true);
 
     registerDoubleOption_("min_upper_edge_dist", "<double>", 0.0,
-                          "Minimal distance to the upper edge of a SWATH window to still consider a precursor, in Thomson.",
+                          "Minimal distance to the upper edge of a SWATH window to still consider a precursor, in Thomson.", "Min upper edge distance",
                           false, true);
     setMinFloat_("min_upper_edge_dist", 0.0);
-    registerFlag_("pasef", "Data is PASEF data. If omitted, the tool auto-detects ion mobility SWATH windows.");
-    registerFlag_("prm", "Data is targeted DIA / PRM-like data with potentially overlapping DIA windows.", true);
-    registerFlag_("force", "Override SWATH window gap/overlap sanity checks.", true);
+    registerFlag_("pasef", "Data is PASEF data. If omitted, the tool auto-detects ion mobility SWATH windows.", "PASEF");
+    registerFlag_("prm", "Data is targeted DIA / PRM-like data with potentially overlapping DIA windows.", "PRM", true);
+    registerFlag_("force", "Override SWATH window gap/overlap sanity checks.", "Force", true);
     registerInputFile_("swath_windows_file", "<file>", "",
-                       "Optional tab-separated file containing SWATH windows for extraction: lower_offset upper_offset. The first line is a header and will be skipped.",
+                       "Optional tab-separated file containing SWATH windows for extraction: lower_offset upper_offset. The first line is a header and will be skipped.", "SWATH window file",
                        false);
-    registerFlag_("sort_swath_maps", "Sort input SWATH files when matching to SWATH windows from swath_windows_file.", true);
+    registerFlag_("sort_swath_maps", "Sort input SWATH files when matching to SWATH windows from swath_windows_file.", "Sort SWATH maps", true);
 
-    registerFlag_("split_file_input", "Treat all input files as one split SWATH run, with each file containing one SWATH window.", true);
+    registerFlag_("split_file_input", "Treat all input files as one split SWATH run, with each file containing one SWATH window.", "Split file input", true);
     registerStringOption_("readOptions", "<normal|cache>", "normal",
-                          "Whether to run directly on input data or cache data to disk first. If 'cache', set tempDirectory as needed.",
+                          "Whether to run directly on input data or cache data to disk first. If 'cache', set tempDirectory as needed.", "Read options",
                           false, true);
     setValidStrings_("readOptions", {"normal", "cache"});
-    registerStringOption_("tempDirectory", "<tmp>", SystemSettings::getTempDirectory(), "Temporary directory for cached data.", false, true);
-    registerFlag_("keep_cached_files", "If set, do not remove cached files created in tempDirectory.", false);
+    registerStringOption_("tempDirectory", "<tmp>", SystemSettings::getTempDirectory(), "Temporary directory for cached data.", "Temp directory", false, true);
+    registerFlag_("keep_cached_files", "If set, do not remove cached files created in tempDirectory.", "Keep cached files", false);
     registerIntOption_("outer_loop_threads", "<number>", -1,
-                       "How many threads the evidence filter should use (-1 uses the OpenMP maximum).",
+                       "How many threads the evidence filter should use (-1 uses the OpenMP maximum).", "Outer loop threads",
                        false, true);
 
     registerDoubleOption_("mz_extraction_window_ms1", "<double>", 50.0,
-                          "MS1 precursor m/z extraction window full width, in Thomson or ppm.",
+                          "MS1 precursor m/z extraction window full width, in Thomson or ppm.", "m/z extraction window MS1",
                           false, true);
     setMinFloat_("mz_extraction_window_ms1", 0.0);
-    registerStringOption_("mz_extraction_window_ms1_unit", "<Th|ppm>", "ppm", "Unit of mz_extraction_window_ms1.", false, true);
+    registerStringOption_("mz_extraction_window_ms1_unit", "<Th|ppm>", "ppm", "Unit of mz_extraction_window_ms1.", "MS1 extraction window unit", false, true);
     setValidStrings_("mz_extraction_window_ms1_unit", {"Th", "ppm"});
     registerDoubleOption_("im_extraction_window_ms1", "<double>", -1.0,
-                          "MS1 ion mobility extraction window full width. -1 disables MS1 IM filtering.",
+                          "MS1 ion mobility extraction window full width. -1 disables MS1 IM filtering.", "IM extraction window MS1",
                           false, true);
 
     registerDoubleOption_("mz_extraction_window_ms2", "<double>", 50.0,
-                          "MS2 fragment m/z extraction window full width, in Thomson or ppm.",
+                          "MS2 fragment m/z extraction window full width, in Thomson or ppm.", "m/z extraction window MS2",
                           false, true);
     setMinFloat_("mz_extraction_window_ms2", 0.0);
-    registerStringOption_("mz_extraction_window_ms2_unit", "<Th|ppm>", "ppm", "Unit of mz_extraction_window_ms2.", false, true);
+    registerStringOption_("mz_extraction_window_ms2_unit", "<Th|ppm>", "ppm", "Unit of mz_extraction_window_ms2.", "MS2 extraction window unit", false, true);
     setValidStrings_("mz_extraction_window_ms2_unit", {"Th", "ppm"});
     registerDoubleOption_("im_extraction_window_ms2", "<double>", -1.0,
-                          "MS2 ion mobility extraction window full width. -1 disables MS2 IM filtering.",
+                          "MS2 ion mobility extraction window full width. -1 disables MS2 IM filtering.", "IM extraction window MS2",
                           false, true);
 
     registerSubsection_("Algorithm", "Raw-data precursor evidence filtering parameters.");

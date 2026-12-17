@@ -51,16 +51,16 @@ class TOPPOpenSwathRewriteToFeatureXML :
 
   void registerOptionsAndFlags_() override
   {
-    registerInputFile_("csv","<file>","","mProphet tsv output file: \"all_peakgroups.xls\"", false);
+    registerInputFile_("csv","<file>","","mProphet tsv output file: \"all_peakgroups.xls\"", "CSV", false);
     setValidFormats_("csv", ListUtils::create<std::string>("csv"));
     
-    registerInputFile_("featureXML","<file>","","input featureXML file");
+    registerInputFile_("featureXML","<file>","","input featureXML file", "featureXML file");
     setValidFormats_("featureXML", ListUtils::create<std::string>("featureXML"));
 
-    registerOutputFile_("out","<file>","","output featureXML file");
+    registerOutputFile_("out","<file>","","output featureXML file", "Output file");
     setValidFormats_("out", ListUtils::create<std::string>("featureXML"));
 
-    registerDoubleOption_("FDR_cutoff", "<double>", -1, "FDR cutoff (e.g. to remove all features with a an m_score above 0.05 use 0.05 here)", false);
+    registerDoubleOption_("FDR_cutoff", "<double>", -1, "FDR cutoff (e.g. to remove all features with a an m_score above 0.05 use 0.05 here)", "FDR cutoff", false);
   }
 
   void applyFDRcutoff(FeatureMap & feature_map, double cutoff, std::string fdr_name)

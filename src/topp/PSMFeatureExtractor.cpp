@@ -84,13 +84,13 @@ public:
 protected:
   void registerOptionsAndFlags_() override
   {
-    registerInputFile_("in", "<file>", "", "Input file", true);
+    registerInputFile_("in", "<file>", "", "Input file", "Input file", true);
     setValidFormats_("in", ListUtils::create<std::string>("idXML,mzid,idparquet"));
-    registerOutputFile_("out", "<file>", "", "Output file in idXML, mzid or idparquet format", true);
+    registerOutputFile_("out", "<file>", "", "Output file in idXML, mzid or idparquet format", "Output file", true);
     setValidFormats_("out", ListUtils::create<std::string>("idXML,mzid,idparquet"));
-    registerStringOption_("out_type", "<type>", "", "Output file type -- default: determined from file extension or content.", false);
+    registerStringOption_("out_type", "<type>", "", "Output file type -- default: determined from file extension or content.", "Output type", false);
     setValidStrings_("out_type", ListUtils::create<std::string>("idXML,mzid,idparquet"));
-    registerStringList_("extra", "<MetaData parameter>", vector<std::string>(), "List of the MetaData parameters to be included in a feature set for precolator.", false, false);
+    registerStringList_("extra", "<MetaData parameter>", vector<std::string>(), "List of the MetaData parameters to be included in a feature set for precolator.", "Extra metadata", false, false);
   }
   
   ExitCodes main_(int, const char**) override

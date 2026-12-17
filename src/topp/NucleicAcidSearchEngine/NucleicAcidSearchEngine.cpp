@@ -155,7 +155,7 @@ protected:
 
   void registerOptionsAndFlags_() override
   {
-    registerInputFile_("in", "<file>", "", "Input file: spectra");
+    registerInputFile_("in", "<file>", "", "Input file: spectra", "Input file");
     setValidFormats_("in", {"mzML",
 #ifdef WITH_OPENTIMS
       "d",
@@ -165,146 +165,146 @@ protected:
 #endif
     });
 
-    registerInputFile_("database", "<file>", "", "Input file: sequence database. Required unless 'digest' is set.", false);
+    registerInputFile_("database", "<file>", "", "Input file: sequence database. Required unless 'digest' is set.", "Database", false);
     setValidFormats_("database", ListUtils::create<std::string>("fasta"));
 
-    registerInputFile_("digest", "<file>", "", "Input file: pre-digested sequence database. Can be used instead of 'database'. Sets all 'oligo:...' parameters.", false);
+    registerInputFile_("digest", "<file>", "", "Input file: pre-digested sequence database. Can be used instead of 'database'. Sets all 'oligo:...' parameters.", "Digest", false);
     setValidFormats_("digest", {"oms"});
 
-    registerOutputFile_("out", "<file>", "", "Output file: mzTab");
+    registerOutputFile_("out", "<file>", "", "Output file: mzTab", "Output file");
     setValidFormats_("out", ListUtils::create<std::string>("mzTab"));
 
-    registerOutputFile_("id_out", "<file>", "", "Output file: idXML (for visualization in TOPPView)", false);
+    registerOutputFile_("id_out", "<file>", "", "Output file: idXML (for visualization in TOPPView)", "ID output", false);
     setValidFormats_("id_out", ListUtils::create<std::string>("idXML"));
 
-    registerOutputFile_("db_out", "<file>", "", "Output file: oms (SQLite database)", false);
+    registerOutputFile_("db_out", "<file>", "", "Output file: oms (SQLite database)", "Database output", false);
     setValidFormats_("db_out", ListUtils::create<std::string>("oms"));
 
-    registerOutputFile_("digest_out", "<file>", "", "Output file: sequence database digest. Ignored if 'digest' input is used.", false);
+    registerOutputFile_("digest_out", "<file>", "", "Output file: sequence database digest. Ignored if 'digest' input is used.", "Digest output", false);
     setValidFormats_("digest_out", {"oms"});
 
-    registerOutputFile_("lfq_out", "<file>", "", "Output file: targets for label-free quantification using FeatureFinderMetaboIdent ('id' input)", false);
+    registerOutputFile_("lfq_out", "<file>", "", "Output file: targets for label-free quantification using FeatureFinderMetaboIdent ('id' input)", "LFQ output", false);
     setValidFormats_("lfq_out", vector<std::string>(1, "tsv"));
 
-    registerOutputFile_("bedrmod_out", "<file>", "", "Output file: bedRMod v2 RNA modification track", false);
+    registerOutputFile_("bedrmod_out", "<file>", "", "Output file: bedRMod v2 RNA modification track", "bedRMod output", false);
     setValidFormats_("bedrmod_out", {"bedrmod"});
 
-    registerInputFile_("bedrmod_chebi_mapping", "<file>", "", "Optional CSV mapping file for bedRMod export ('mod'/'name', 'chebi_id' and/or 'modomics_short_name' columns; required for unsupported custom modification names)", false, true);
+    registerInputFile_("bedrmod_chebi_mapping", "<file>", "", "Optional CSV mapping file for bedRMod export ('mod'/'name', 'chebi_id' and/or 'modomics_short_name' columns; required for unsupported custom modification names)", "bedRMod ChEBI mapping", false, true);
     setValidFormats_("bedrmod_chebi_mapping", {"csv"});
     registerTOPPSubsection_("bedrmod", "Reference metadata for bedRMod export");
     for (const std::string key : {"organism", "assembly", "annotation_source", "annotation_version"})
     {
-      registerStringOption_("bedrmod:" + key, "<value>", "NA", "Explicit reference " + key + " for bedRMod export (NA when unknown)", false);
+      registerStringOption_("bedrmod:" + key, "<value>", "NA", "Explicit reference " + key + " for bedRMod export (NA when unknown)", "bedRMod key", false);
     }
 
-    registerOutputFile_("theo_ms2_out", "<file>", "", "Output file: theoretical MS2 spectra for precursor mass matches", false, true);
+    registerOutputFile_("theo_ms2_out", "<file>", "", "Output file: theoretical MS2 spectra for precursor mass matches", "Theoretical MS2 output", false, true);
     setValidFormats_("theo_ms2_out", ListUtils::create<std::string>("mzML"));
-    registerOutputFile_("exp_ms2_out", "<file>", "", "Output file: experimental MS2 spectra for precursor mass matches", false, true);
+    registerOutputFile_("exp_ms2_out", "<file>", "", "Output file: experimental MS2 spectra for precursor mass matches", "Experimental MS2 output", false, true);
     setValidFormats_("exp_ms2_out", ListUtils::create<std::string>("mzML"));
 
-    registerFlag_("decharge_ms2", "Decharge the MS2 spectra for scoring", true);
+    registerFlag_("decharge_ms2", "Decharge the MS2 spectra for scoring", "Decharge MS2", true);
 
     registerTOPPSubsection_("precursor", "Precursor (parent ion) options");
-    registerDoubleOption_("precursor:mass_tolerance", "<tolerance>", 10.0, "Precursor mass tolerance (+/- around uncharged precursor mass)", false);
+    registerDoubleOption_("precursor:mass_tolerance", "<tolerance>", 10.0, "Precursor mass tolerance (+/- around uncharged precursor mass)", "Mass tolerance", false);
 
-    registerStringOption_("precursor:mass_tolerance_unit", "<unit>", "ppm", "Unit of precursor mass tolerance", false, false);
+    registerStringOption_("precursor:mass_tolerance_unit", "<unit>", "ppm", "Unit of precursor mass tolerance", "Mass tolerance unit", false, false);
     setValidStrings_("precursor:mass_tolerance_unit", ListUtils::create<std::string>("Da,ppm"));
 
-    registerIntOption_("precursor:min_charge", "<num>", -1, "Minimum precursor charge to be considered", false, false);
-    registerIntOption_("precursor:max_charge", "<num>", -20, "Maximum precursor charge to be considered", false, false);
+    registerIntOption_("precursor:min_charge", "<num>", -1, "Minimum precursor charge to be considered", "Min precursor charge", false, false);
+    registerIntOption_("precursor:max_charge", "<num>", -20, "Maximum precursor charge to be considered", "Max precursor charge", false, false);
 
-    registerFlag_("precursor:include_unknown_charge", "Include MS2 spectra with unknown precursor charge - try to match them in any possible charge between 'min_charge' and 'max_charge', at the risk of a higher error rate", false);
+    registerFlag_("precursor:include_unknown_charge", "Include MS2 spectra with unknown precursor charge - try to match them in any possible charge between 'min_charge' and 'max_charge', at the risk of a higher error rate", "Include unknown charge", false);
 
-    registerFlag_("precursor:use_avg_mass", "Use average instead of monoisotopic precursor masses (appropriate for low-resolution instruments)", false);
+    registerFlag_("precursor:use_avg_mass", "Use average instead of monoisotopic precursor masses (appropriate for low-resolution instruments)", "Use average mass", false);
 
     // Whether to look for precursors with salt adducts
-    registerFlag_("precursor:use_adducts", "Consider possible salt adducts (see 'precursor:potential_adducts') when matching precursor masses", false);
-    registerStringList_("precursor:potential_adducts", "<list>", ListUtils::create<std::string>("Na:+"), "Adducts considered to explain mass differences. Format: 'Element:Charge(+/-)', i.e. the number of '+' or '-' indicates the charge, e.g. 'Ca:++' indicates +2. Only used if 'precursor:use_adducts' is set.", false, false);
+    registerFlag_("precursor:use_adducts", "Consider possible salt adducts (see 'precursor:potential_adducts') when matching precursor masses", "Use adducts", false);
+    registerStringList_("precursor:potential_adducts", "<list>", ListUtils::create<std::string>("Na:+"), "Adducts considered to explain mass differences. Format: 'Element:Charge(+/-)', i.e. the number of '+' or '-' indicates the charge, e.g. 'Ca:++' indicates +2. Only used if 'precursor:use_adducts' is set.", "Potential adducts", false, false);
 
     IntList isotopes = {0, 1, 2, 3, 4};
-    registerIntList_("precursor:isotopes", "<list>", isotopes, "Correct for mono-isotopic peak misassignments. E.g.: 1 = precursor may be misassigned to the first isotopic peak. Ignored if 'use_avg_mass' is set.", false, false);
+    registerIntList_("precursor:isotopes", "<list>", isotopes, "Correct for mono-isotopic peak misassignments. E.g.: 1 = precursor may be misassigned to the first isotopic peak. Ignored if 'use_avg_mass' is set.", "Precursor isotopes", false, false);
 
-    registerFlag_("precursor:correct_with_flash", "Infer MS2 monoisotopic precursor m/z using precursor-directed FLASH RNA on the complete parent MS1. Confident corrected or monoisotopic scans search only additional isotope offset 0 around the corrected m/z. The configured 'precursor:isotopes' list is used only for unresolved or ambiguous scans. Requires monoisotopic masses and ppm precursor tolerance.", false);
+    registerFlag_("precursor:correct_with_flash", "Infer MS2 monoisotopic precursor m/z using precursor-directed FLASH RNA on the complete parent MS1. Confident corrected or monoisotopic scans search only additional isotope offset 0 around the corrected m/z. The configured 'precursor:isotopes' list is used only for unresolved or ambiguous scans. Requires monoisotopic masses and ppm precursor tolerance.", "Correct with FLASH", false);
     registerTOPPSubsection_("precursor:flash", "FLASH RNA parent-MS1 precursor correction options");
-    registerDoubleOption_("precursor:flash:mass_tolerance", "<ppm>", 0.0, "MS1 isotope detection and selected-ion matching tolerance in ppm (0 = use precursor:mass_tolerance)", false, true);
+    registerDoubleOption_("precursor:flash:mass_tolerance", "<ppm>", 0.0, "MS1 isotope detection and selected-ion matching tolerance in ppm (0 = use precursor:mass_tolerance)", "Mass tolerance", false, true);
     setMinFloat_("precursor:flash:mass_tolerance", 0.0);
-    registerDoubleOption_("precursor:flash:min_cos", "<value>", 0.85, "Minimum charge-specific RNA averagine isotope cosine for an MS1 precursor envelope", false, true);
+    registerDoubleOption_("precursor:flash:min_cos", "<value>", 0.85, "Minimum charge-specific RNA averagine isotope cosine for an MS1 precursor envelope", "Min cosine", false, true);
     setMinFloat_("precursor:flash:min_cos", 0.5);
     setMaxFloat_("precursor:flash:min_cos", 1.0);
-    registerDoubleOption_("precursor:flash:min_snr", "<value>", 0.25, "Minimum charge-specific SNR for an MS1 precursor envelope", false, true);
+    registerDoubleOption_("precursor:flash:min_snr", "<value>", 0.25, "Minimum charge-specific SNR for an MS1 precursor envelope", "Min S/N", false, true);
     setMinFloat_("precursor:flash:min_snr", 0.25);
-    registerOutputFile_("out_precursor_corrections", "<file>", "", "Tab-delimited FLASH precursor correction audit, one row per MS2 (requires precursor:correct_with_flash)", false, true);
+    registerOutputFile_("out_precursor_corrections", "<file>", "", "Tab-delimited FLASH precursor correction audit, one row per MS2 (requires precursor:correct_with_flash)", "Output precursor corrections", false, true);
 
     registerTOPPSubsection_("fragment", "Fragment (Product Ion) Options");
-    registerDoubleOption_("fragment:mass_tolerance", "<tolerance>", 10.0, "Fragment mass tolerance (+/- around fragment m/z)", false);
+    registerDoubleOption_("fragment:mass_tolerance", "<tolerance>", 10.0, "Fragment mass tolerance (+/- around fragment m/z)", "Fragment tolerance", false);
 
-    registerStringOption_("fragment:mass_tolerance_unit", "<unit>", "ppm", "Unit of fragment mass tolerance", false, false);
+    registerStringOption_("fragment:mass_tolerance_unit", "<unit>", "ppm", "Unit of fragment mass tolerance", "Fragment tolerance unit", false, false);
     setValidStrings_("fragment:mass_tolerance_unit", ListUtils::create<std::string>("Da,ppm"));
 
-    registerStringList_("fragment:ions", "<choice>", fragment_ion_codes_, "Fragment ions to include in theoretical spectra", false);
+    registerStringList_("fragment:ions", "<choice>", fragment_ion_codes_, "Fragment ions to include in theoretical spectra", "Fragment ions", false);
     setValidStrings_("fragment:ions", fragment_ion_codes_);
 
-    registerOutputFile_("out_preprocessed", "<file>", "", "Optional MS2 spectra after preprocessing", false, true);
+    registerOutputFile_("out_preprocessed", "<file>", "", "Optional MS2 spectra after preprocessing", "Preprocessed output", false, true);
     setValidFormats_("out_preprocessed", {"mzML"});
     registerTOPPSubsection_("preprocessing", "Spectrum preprocessing options");
-    registerStringOption_("preprocessing:deisotoping", "<method>", "legacy", "Isotope removal: legacy spacing detector, none, or FLASHDeconv RNA averagine (profile or centroided input; requires ppm fragment tolerance)", false, true);
+    registerStringOption_("preprocessing:deisotoping", "<method>", "legacy", "Isotope removal: legacy spacing detector, none, or FLASHDeconv RNA averagine (profile or centroided input; requires ppm fragment tolerance)", "Deisotoping", false, true);
     setValidStrings_("preprocessing:deisotoping", {"legacy", "none", "flash"});
     registerTOPPSubsection_("preprocessing:legacy", "Legacy isotope-spacing detector options");
-    registerIntOption_("preprocessing:legacy:min_isopeaks", "<num>", 3, "Minimum isotope peaks required for a legacy fragment charge assignment",
+    registerIntOption_("preprocessing:legacy:min_isopeaks", "<num>", 3, "Minimum isotope peaks required for a legacy fragment charge assignment", "Min isotope peaks",
                        false, true);
     setMinInt_("preprocessing:legacy:min_isopeaks", 2);
     setMaxInt_("preprocessing:legacy:min_isopeaks", 20);
     registerDoubleOption_("preprocessing:legacy:mass_tolerance", "<ppm>", 0.0,
-                          "Legacy isotope-spacing tolerance in ppm; zero uses the fragment matching tolerance and unit", false, true);
+                          "Legacy isotope-spacing tolerance in ppm; zero uses the fragment matching tolerance and unit", "Mass tolerance", false, true);
     setMinFloat_("preprocessing:legacy:mass_tolerance", 0.0);
-    registerFlag_("preprocessing:legacy:sum_intensities", "Sum assigned isotope-envelope intensities into each retained monoisotopic peak", true);
+    registerFlag_("preprocessing:legacy:sum_intensities", "Sum assigned isotope-envelope intensities into each retained monoisotopic peak", "Sum intensities", true);
     registerIntOption_("preprocessing:legacy:unknown_max_charge", "<num>", 0,
                        "Optional maximum fragment charge for legacy isotope detection when precursor charge is unknown; zero preserves skipping "
-                       "this detection. Does not assign a precursor charge.",
+                       "this detection. Does not assign a precursor charge.", "Unknown max charge",
                        false, true);
     setMinInt_("preprocessing:legacy:unknown_max_charge", 0);
     setMaxInt_("preprocessing:legacy:unknown_max_charge", 20);
     registerTOPPSubsection_("preprocessing:flash", "FLASHDeconv RNA isotope detection options");
-    registerDoubleOption_("preprocessing:flash:min_cos", "<value>", 0.85, "Minimum charge-specific RNA averagine isotope cosine", false, true);
+    registerDoubleOption_("preprocessing:flash:min_cos", "<value>", 0.85, "Minimum charge-specific RNA averagine isotope cosine", "Min cosine", false, true);
     setMinFloat_("preprocessing:flash:min_cos", 0.5);
     setMaxFloat_("preprocessing:flash:min_cos", 1.0);
-    registerDoubleOption_("preprocessing:flash:min_snr", "<value>", 0.25, "Minimum charge-specific isotope envelope SNR", false, true);
+    registerDoubleOption_("preprocessing:flash:min_snr", "<value>", 0.25, "Minimum charge-specific isotope envelope SNR", "Min S/N", false, true);
     setMinFloat_("preprocessing:flash:min_snr", 0.25);
-    registerFlag_("preprocessing:filter_window_mower", "Apply WindowMower filter to remove noise peaks by m/z windows", true);
+    registerFlag_("preprocessing:filter_window_mower", "Apply WindowMower filter to remove noise peaks by m/z windows", "Filter window mower", true);
     registerTOPPSubsection_("preprocessing:window_mower", "WindowMower filter parameters");
-    registerDoubleOption_("preprocessing:window_mower:windowsize", "<size>", 100.0, "Size of the sliding window along the m/z axis for WindowMower", false, true);
+    registerDoubleOption_("preprocessing:window_mower:windowsize", "<size>", 100.0, "Size of the sliding window along the m/z axis for WindowMower", "Window size", false, true);
     setMinFloat_("preprocessing:window_mower:windowsize", 1.0);
-    registerIntOption_("preprocessing:window_mower:peakcount", "<num>", 50, "Number of peaks that should be kept per window", false, true);
+    registerIntOption_("preprocessing:window_mower:peakcount", "<num>", 50, "Number of peaks that should be kept per window", "Window peak count", false, true);
     setMinInt_("preprocessing:window_mower:peakcount", 1);
-    registerStringOption_("preprocessing:window_mower:movetype", "<type>", "slide", "Window movement for noise filtering; use jump to reproduce historical NASE preprocessing", false, true);
+    registerStringOption_("preprocessing:window_mower:movetype", "<type>", "slide", "Window movement for noise filtering; use jump to reproduce historical NASE preprocessing", "Window move type", false, true);
     setValidStrings_("preprocessing:window_mower:movetype", ListUtils::create<std::string>("slide,jump"));
-    registerFlag_("preprocessing:filter_nlargest", "Apply NLargest filter to keep only the top N most intense peaks", true);
+    registerFlag_("preprocessing:filter_nlargest", "Apply NLargest filter to keep only the top N most intense peaks", "Filter nlargest", true);
     registerTOPPSubsection_("preprocessing:nlargest", "NLargest filter parameters");
-    registerIntOption_("preprocessing:nlargest:n", "<num>", 1000, "Number of largest (most intense) peaks to keep per spectrum", false, true);
+    registerIntOption_("preprocessing:nlargest:n", "<num>", 1000, "Number of largest (most intense) peaks to keep per spectrum", "Top N peaks", false, true);
     setMinInt_("preprocessing:nlargest:n", 1);
-    registerFlag_("preprocessing:remove_precursor_peak", "Remove the precursor peak (and isotopic peaks) from the MS2 spectrum", false);
-    registerDoubleOption_("preprocessing:precursor_mass_tolerance", "<tolerance>", 1.5, "Tolerance for precursor peak removal (applied to both sides of the peak)", false, true);
+    registerFlag_("preprocessing:remove_precursor_peak", "Remove the precursor peak (and isotopic peaks) from the MS2 spectrum", "Remove precursor peak", false);
+    registerDoubleOption_("preprocessing:precursor_mass_tolerance", "<tolerance>", 1.5, "Tolerance for precursor peak removal (applied to both sides of the peak)", "Precursor mass tolerance", false, true);
     setMinFloat_("preprocessing:precursor_mass_tolerance", 0.0);
-    registerStringOption_("preprocessing:precursor_mass_tolerance_unit", "<unit>", "Da", "Unit for precursor peak removal tolerance", false, true);
+    registerStringOption_("preprocessing:precursor_mass_tolerance_unit", "<unit>", "Da", "Unit for precursor peak removal tolerance", "Precursor mass tolerance unit", false, true);
     setValidStrings_("preprocessing:precursor_mass_tolerance_unit", ListUtils::create<std::string>("Da,ppm"));
-    registerIntOption_("preprocessing:precursor_peak_isotopes", "<num>", 2, "Number of isotopic peaks to remove around the precursor (0 = monoisotopic only)", false, true);
+    registerIntOption_("preprocessing:precursor_peak_isotopes", "<num>", 2, "Number of isotopic peaks to remove around the precursor (0 = monoisotopic only)", "Precursor peak isotopes", false, true);
     setMinInt_("preprocessing:precursor_peak_isotopes", 0);
 
     registerTOPPSubsection_("scoring", "Scoring Options");
-    registerStringOption_("scoring:method", "<method>", "hyperscore", "Scoring method to use for spectrum matching", false);
+    registerStringOption_("scoring:method", "<method>", "hyperscore", "Scoring method to use for spectrum matching", "Scoring method", false);
     setValidStrings_("scoring:method", ListUtils::create<std::string>("hyperscore,mvh"));
-    registerIntOption_("scoring:num_intensity_classes", "<num>", 3, "Number of intensity classes for peak stratification in MVH scoring (only used if scoring:method is 'mvh')", false, true);
+    registerIntOption_("scoring:num_intensity_classes", "<num>", 3, "Number of intensity classes for peak stratification in MVH scoring (only used if scoring:method is 'mvh')", "Number of intensity classes", false, true);
     setMinInt_("scoring:num_intensity_classes", 1);
     setMaxInt_("scoring:num_intensity_classes", 7);
-    registerDoubleOption_("scoring:tic_fraction", "<fraction>", 0.98, "Fraction of total ion current to retain for MVH scoring (only used if scoring:method is 'mvh')", false, true);
+    registerDoubleOption_("scoring:tic_fraction", "<fraction>", 0.98, "Fraction of total ion current to retain for MVH scoring (only used if scoring:method is 'mvh')", "TIC fraction", false, true);
     setMinFloat_("scoring:tic_fraction", 0.5);
     setMaxFloat_("scoring:tic_fraction", 1.0);
-    registerStringOption_("scoring:single_peak_credit", "<choice>", "true", "MVH: count at most one match per retained observed peak, using the best mass-accuracy weight. Set false for the previous per-theoretical-ion counting and weighting; all matching annotations are retained in either mode.", false, true);
+    registerStringOption_("scoring:single_peak_credit", "<choice>", "true", "MVH: count at most one match per retained observed peak, using the best mass-accuracy weight. Set false for the previous per-theoretical-ion counting and weighting; all matching annotations are retained in either mode.", "Single peak credit", false, true);
     setValidStrings_("scoring:single_peak_credit", ListUtils::create<std::string>("true,false"));
-    registerFlag_("scoring:use_mass_accuracy", "Apply mass accuracy-based distance weighting to scores (applies to both 'hyperscore' and 'mvh' methods)", true);
+    registerFlag_("scoring:use_mass_accuracy", "Apply mass accuracy-based distance weighting to scores (applies to both 'hyperscore' and 'mvh' methods)", "Use mass accuracy", true);
 
-    registerDoubleList_("scoring:blacklist_mz", "<values>", DoubleList(), "List of m/z values to exclude from theoretical spectra during scoring (e.g., uninformative c1/d1 ions from unmodified bases). Peaks matching these values within the blacklist tolerance will be removed before scoring.", false, true);
-    registerDoubleOption_("scoring:blacklist_tolerance", "<ppm>", 10.0, "Tolerance (in ppm) for matching peaks to blacklisted m/z values", false, true);
+    registerDoubleList_("scoring:blacklist_mz", "<values>", DoubleList(), "List of m/z values to exclude from theoretical spectra during scoring (e.g., uninformative c1/d1 ions from unmodified bases). Peaks matching these values within the blacklist tolerance will be removed before scoring.", "Blacklist m/z", false, true);
+    registerDoubleOption_("scoring:blacklist_tolerance", "<ppm>", 10.0, "Tolerance (in ppm) for matching peaks to blacklisted m/z values", "Blacklist tolerance", false, true);
     setMinFloat_("scoring:blacklist_tolerance", 0.0);
 
     registerTOPPSubsection_("modifications", "Modification options");
@@ -320,46 +320,46 @@ protected:
         all_mods.push_back(StringUtils::remove(code, ','));
       }
     }
-    registerStringList_("modifications:fixed", "<mods>", ListUtils::create<std::string>(""), "Fixed modifications, specified using modomics (https://genesilico.pl/modomics/modifications) terms.", false);
+    registerStringList_("modifications:fixed", "<mods>", ListUtils::create<std::string>(""), "Fixed modifications, specified using modomics (https://genesilico.pl/modomics/modifications) terms.", "Fixed modifications", false);
     setValidStrings_("modifications:fixed", all_mods);
-    registerStringList_("modifications:variable", "<mods>", ListUtils::create<std::string>(""), "Variable modifications", false);
+    registerStringList_("modifications:variable", "<mods>", ListUtils::create<std::string>(""), "Variable modifications", "Variable modifications", false);
     setValidStrings_("modifications:variable", all_mods);
-    registerIntOption_("modifications:variable_max_per_oligo", "<num>", 2, "Maximum number of residues carrying a variable modification per candidate oligonucleotide", false, false);
-    registerFlag_("modifications:resolve_ambiguities", "Attempt to resolve ambiguous modifications (e.g. 'mA?' for 'mA'/'Am') based on a-B ions.\nThis incurs a performance cost because two modifications have to be considered for each case.\nRequires a-B ions to be enabled in parameter 'fragment:ions'.");
+    registerIntOption_("modifications:variable_max_per_oligo", "<num>", 2, "Maximum number of residues carrying a variable modification per candidate oligonucleotide", "Max variable mods/oligo", false, false);
+    registerFlag_("modifications:resolve_ambiguities", "Attempt to resolve ambiguous modifications (e.g. 'mA?' for 'mA'/'Am') based on a-B ions.\nThis incurs a performance cost because two modifications have to be considered for each case.\nRequires a-B ions to be enabled in parameter 'fragment:ions'.", "Resolve ambiguities");
 
     registerTOPPSubsection_("oligo", "Oligonucleotide (digestion) options (ignored if 'digest' input is used)");
-    registerIntOption_("oligo:min_size", "<num>", 5, "Minimum size an oligonucleotide must have after digestion to be considered in the search", false);
-    registerIntOption_("oligo:max_size", "<num>", 0, "Maximum size an oligonucleotide must have after digestion to be considered in the search, leave at 0 for no limit", false);
+    registerIntOption_("oligo:min_size", "<num>", 5, "Minimum size an oligonucleotide must have after digestion to be considered in the search", "Min size", false);
+    registerIntOption_("oligo:max_size", "<num>", 0, "Maximum size an oligonucleotide must have after digestion to be considered in the search, leave at 0 for no limit", "Max size", false);
 
-    registerIntOption_("oligo:missed_cleavages", "<num>", 1, "Number of missed cleavages", false, false);
+    registerIntOption_("oligo:missed_cleavages", "<num>", 1, "Number of missed cleavages", "Missed cleavages", false, false);
 
     StringList all_enzymes;
     RNaseDB::getInstance()->getAllNames(all_enzymes);
-    registerStringOption_("oligo:enzyme", "<choice>", "no cleavage", "The enzyme used for RNA digestion", false);
+    registerStringOption_("oligo:enzyme", "<choice>", "no cleavage", "The enzyme used for RNA digestion", "Oligo enzyme", false);
     setValidStrings_("oligo:enzyme", all_enzymes);
 
     registerTOPPSubsection_("report", "Reporting Options");
-    registerIntOption_("report:top_hits", "<num>", 1, "Number of top-scoring hits per spectrum to retain; all exact ties at the cutoff are included (0 for all hits)", false, true);
+    registerIntOption_("report:top_hits", "<num>", 1, "Number of top-scoring hits per spectrum to retain; all exact ties at the cutoff are included (0 for all hits)", "Top hits", false, true);
     setMinInt_("report:top_hits", 0);
 
-    registerFlag_("report:precursor_percentage", "Report the strongest peak in the configured precursor m/z window as a percentage of the raw MS2 base peak intensity. Uses its independent report tolerance; wide windows can include isotope peaks. This does not integrate an isotope envelope or measure preprocessing removal, and is omitted unless there is exactly one precursor.", false);
-    registerDoubleOption_("report:precursor_percentage_mass_tolerance", "<tolerance>", 10.0, "Mass tolerance for finding the residual precursor peak in the raw MS2 spectrum", false, true);
+    registerFlag_("report:precursor_percentage", "Report the strongest peak in the configured precursor m/z window as a percentage of the raw MS2 base peak intensity. Uses its independent report tolerance; wide windows can include isotope peaks. This does not integrate an isotope envelope or measure preprocessing removal, and is omitted unless there is exactly one precursor.", "Precursor percentage", false);
+    registerDoubleOption_("report:precursor_percentage_mass_tolerance", "<tolerance>", 10.0, "Mass tolerance for finding the residual precursor peak in the raw MS2 spectrum", "Precursor percentage mass tolerance", false, true);
     setMinFloat_("report:precursor_percentage_mass_tolerance", 0.0);
-    registerStringOption_("report:precursor_percentage_mass_tolerance_unit", "<unit>", "ppm", "Unit for the residual precursor peak mass tolerance", false, true);
+    registerStringOption_("report:precursor_percentage_mass_tolerance_unit", "<unit>", "ppm", "Unit for the residual precursor peak mass tolerance", "Precursor percentage tolerance unit", false, true);
     setValidStrings_("report:precursor_percentage_mass_tolerance_unit", {"Da", "ppm"});
-    registerDoubleOption_("report:require_coverage", "<fraction>", 0.0, "Minimum fraction of internal oligonucleotide positions that must be covered by fragment ions (0.0 = no requirement, 1.0 = full coverage required). Coverage requires at least one fragment of type a, a-B, b, c, d, w, x, y, or z at each position.", false, true);
+    registerDoubleOption_("report:require_coverage", "<fraction>", 0.0, "Minimum fraction of internal oligonucleotide positions that must be covered by fragment ions (0.0 = no requirement, 1.0 = full coverage required). Coverage requires at least one fragment of type a, a-B, b, c, d, w, x, y, or z at each position.", "Require coverage", false, true);
     setMinFloat_("report:require_coverage", 0.0);
     setMaxFloat_("report:require_coverage", 1.0);
 
     registerTOPPSubsection_("fdr", "False Discovery Rate options");
     registerIntOption_("fdr:max_decoy_reshuffle_attempts", "<num>", 0,
-                       "Maximum attempts to repair a shared target/decoy digestion product while preserving composition and cleavage. Zero leaves shared products unchanged. A cached digest requires the attempt limit used to generate it.", false, true);
+                       "Maximum attempts to repair a shared target/decoy digestion product while preserving composition and cleavage. Zero leaves shared products unchanged. A cached digest requires the attempt limit used to generate it.", "Max decoy reshuffle attempts", false, true);
     setMinInt_("fdr:max_decoy_reshuffle_attempts", 0);
-    registerStringOption_("fdr:decoy_pattern", "<string>", "", "std::string used as part of the accession to annotate decoy sequences (e.g. 'DECOY_'). Leave empty to skip the FDR/q-value calculation.", false);
-    registerDoubleOption_("fdr:cutoff", "<value>", 1.0, "Cut-off for FDR filtering; search hits with higher q-values will be removed", false);
+    registerStringOption_("fdr:decoy_pattern", "<string>", "", "std::string used as part of the accession to annotate decoy sequences (e.g. 'DECOY_'). Leave empty to skip the FDR/q-value calculation.", "Decoy pattern", false);
+    registerDoubleOption_("fdr:cutoff", "<value>", 1.0, "Cut-off for FDR filtering; search hits with higher q-values will be removed", "FDR cutoff", false);
     setMinFloat_("fdr:cutoff", 0.0);
     setMaxFloat_("fdr:cutoff", 1.0);
-    registerFlag_("fdr:remove_decoys", "Do not score hits to decoy sequences and remove them when filtering");
+    registerFlag_("fdr:remove_decoys", "Do not score hits to decoy sequences and remove them when filtering", "Remove decoys");
   }
 
   // relevant information about an MS2 precursor ion

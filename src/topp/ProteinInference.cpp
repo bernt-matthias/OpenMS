@@ -83,48 +83,48 @@ protected:
   void registerOptionsAndFlags_() override
   {
     //TODO allow consensusXML version
-    registerInputFileList_("in", "<file>", StringList(), "input file(s)");
+    registerInputFileList_("in", "<file>", StringList(), "input file(s)", "Input file");
     setValidFormats_("in", ListUtils::create<std::string>("idXML,consensusXML"));
-    registerOutputFile_("out", "<file>", "", "output file");
+    registerOutputFile_("out", "<file>", "", "output file", "Output file");
     setValidFormats_("out", ListUtils::create<std::string>("idXML,consensusXML"));
-    registerStringOption_("out_type", "<file>", "", "output file type", false);
+    registerStringOption_("out_type", "<file>", "", "output file type", "Output type", false);
     setValidStrings_("out_type", ListUtils::create<std::string>("idXML,consensusXML"));
 
     //TODO add function to merge based on replicates only. Needs additional exp. design file then.
     registerStringOption_("merge_runs", "<choice>", "all",
-                          "If your idXML contains multiple runs, merge them beforehand? Otherwise performs inference separately per run.", false);
+                          "If your idXML contains multiple runs, merge them beforehand? Otherwise performs inference separately per run.", "Merge runs", false);
     setValidStrings_("merge_runs", ListUtils::create<std::string>("no,all"));
 
     registerStringOption_("protein_fdr",
                           "<option>",
                           "false",
-                          "Additionally calculate the target-decoy FDR on protein-level after inference", false, false);
+                          "Additionally calculate the target-decoy FDR on protein-level after inference", "Protein FDR", false, false);
     setValidStrings_("protein_fdr", {"true","false"});
 
     registerStringOption_("conservative_fdr",
                           "<option>",
                           "true",
-                          "Use (D+1)/(T) instead of (D+1)/(T+D) for reporting protein FDRs.", false, true);
+                          "Use (D+1)/(T) instead of (D+1)/(T+D) for reporting protein FDRs.", "Conservative FDR", false, true);
     setValidStrings_("conservative_fdr", {"true","false"});
 
     registerStringOption_("picked_fdr",
                           "<option>",
                           "true",
-                          "Use picked protein FDRs.", false, true);
+                          "Use picked protein FDRs.", "Picked FDR", false, true);
     setValidStrings_("picked_fdr", {"true","false"});
     registerStringOption_("picked_decoy_string",
                           "<decoy_string>",
                           "",
-                          "If using picked protein FDRs, which decoy string was used? Leave blank for auto-detection.", false, true);
+                          "If using picked protein FDRs, which decoy string was used? Leave blank for auto-detection.", "Picked decoy string", false, true);
     registerStringOption_("picked_decoy_prefix",
                           "<option>",
                           "prefix",
-                          "If using picked protein FDRs, was the decoy string a prefix or suffix? Ignored during auto-detection.", false, true);
+                          "If using picked protein FDRs, was the decoy string a prefix or suffix? Ignored during auto-detection.", "Picked decoy prefix", false, true);
     setValidStrings_("picked_decoy_prefix", {"prefix","suffix"});
 
     // If we support more psms per spectrum, it should be done in the Algorithm class first
     /*registerIntOption_("nr_psms_per_spectrum", "<choice>", 1,
-                          "The number of top scoring PSMs per spectrum to consider. 0 means all.", false);
+                          "The number of top scoring PSMs per spectrum to consider. 0 means all.", "PSMs per spectrum", false);
     setMinInt_("nr_psms_per_spectrum", 0);*/
 
     addEmptyLine_();

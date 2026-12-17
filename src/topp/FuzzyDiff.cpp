@@ -56,35 +56,35 @@ protected:
   void registerOptionsAndFlags_() override
   {
     addEmptyLine_();
-    registerInputFile_("in1", "<file>", "", "first input file", true, false);
-    registerInputFile_("in2", "<file>", "", "second input file", true, false);
+    registerInputFile_("in1", "<file>", "", "first input file", "Input 1", true, false);
+    registerInputFile_("in2", "<file>", "", "second input file", "Input 2", true, false);
     addEmptyLine_();
 
-    registerDoubleOption_("ratio", "<double>", 1, R"(acceptable relative error. Only one of 'ratio' or 'absdiff' has to be satisfied.  Use "absdiff" to deal with cases like "zero vs. epsilon".)", false, false);
+    registerDoubleOption_("ratio", "<double>", 1, R"(acceptable relative error. Only one of 'ratio' or 'absdiff' has to be satisfied.  Use "absdiff" to deal with cases like "zero vs. epsilon".)", "Ratio", false, false);
     setMinFloat_("ratio", 1);
-    registerDoubleOption_("absdiff", "<double>", 0, "acceptable absolute difference. Only one of 'ratio' or 'absdiff' has to be satisfied. ", false, false);
+    registerDoubleOption_("absdiff", "<double>", 0, "acceptable absolute difference. Only one of 'ratio' or 'absdiff' has to be satisfied. ", "Abs diff", false, false);
     setMinFloat_("absdiff", 0);
     addEmptyLine_();
 
-    registerStringList_("whitelist", "<string list>", ListUtils::create<std::string>("<?xml-stylesheet"), "Lines containing one of these strings are skipped", false, true);
+    registerStringList_("whitelist", "<string list>", ListUtils::create<std::string>("<?xml-stylesheet"), "Lines containing one of these strings are skipped", "Whitelist", false, true);
 
-    registerStringList_("matched_whitelist", "<string list>", ListUtils::create<std::string>(""), "Lines where one file contains one string and the other file another string are skipped. Input is given as list of colon separated tuples, e.g. String1:String2 String3:String4", false, true);
+    registerStringList_("matched_whitelist", "<string list>", ListUtils::create<std::string>(""), "Lines where one file contains one string and the other file another string are skipped. Input is given as list of colon separated tuples, e.g. String1:String2 String3:String4", "Matched whitelist", false, true);
 
     registerIntOption_("verbose", "<int>", 2, "set verbose level:\n"
                                               "0 = very quiet mode (absolutely no output)\n"
                                               "1 = quiet mode (no output unless differences detected)\n"
                                               "2 = default (include summary at end)\n"
-                                              "3 = continue after errors\n",
+                                              "3 = continue after errors\n", "Verbose",
                        false, false
                        );
     setMinInt_("verbose", 0);
     setMaxInt_("verbose", 3);
-    registerIntOption_("tab_width", "<int>", 8, "tabulator width, used for calculation of column numbers", false, false);
+    registerIntOption_("tab_width", "<int>", 8, "tabulator width, used for calculation of column numbers", "Tab width", false, false);
     setMinInt_("tab_width", 1);
-    registerIntOption_("first_column", "<int>", 1, "number of first column, used for calculation of column numbers", false, false);
+    registerIntOption_("first_column", "<int>", 1, "number of first column, used for calculation of column numbers", "First column", false, false);
     setMinInt_("first_column", 0);
     addEmptyLine_();
-    registerFlag_("sort", "sort the input files before comparison (useful for tabular files where row order may vary). The first line of each file is assumed to be a header and is not sorted.");
+    registerFlag_("sort", "sort the input files before comparison (useful for tabular files where row order may vary). The first line of each file is assumed to be a header and is not sorted.", "Sort");
   }
 
   ExitCodes main_(int, const char **) override

@@ -91,61 +91,61 @@ protected:
 
   void registerOptionsAndFlags_() override
   {
-    registerInputFileList_("in", "<file(s)>", StringList(), "MzML input file(s) used for assay library generation");
+    registerInputFileList_("in", "<file(s)>", StringList(), "MzML input file(s) used for assay library generation", "Input file");
     setValidFormats_("in", ListUtils::create<std::string>("mzML"));
 
-    registerInputFileList_("in_featureinfo", "<file(s)>", StringList(), "FeatureXML input file(s) containing identification information (e.g. AccurateMassSearch)");
+    registerInputFileList_("in_featureinfo", "<file(s)>", StringList(), "FeatureXML input file(s) containing identification information (e.g. AccurateMassSearch)", "Input feature");
     setValidFormats_("in_featureinfo", ListUtils::create<std::string>("featureXML"));
 
-    registerOutputFile_("out", "<file>", "", "Assay library output file");
+    registerOutputFile_("out", "<file>", "", "Assay library output file", "Output file");
     setValidFormats_("out", ListUtils::create<std::string>("tsv,traML,pqp"));
 
-    registerDoubleOption_("ambiguity_resolution_mz_tolerance", "<num>", 10.0, "Mz tolerance for the resolution of identification ambiguity over multiple files", false);
-    registerStringOption_("ambiguity_resolution_mz_tolerance_unit", "<choice>", "ppm", "Unit of the ambiguity_resolution_mz_tolerance", false, true);
+    registerDoubleOption_("ambiguity_resolution_mz_tolerance", "<num>", 10.0, "Mz tolerance for the resolution of identification ambiguity over multiple files", "Ambiguity resolution m/z tolerance", false);
+    registerStringOption_("ambiguity_resolution_mz_tolerance_unit", "<choice>", "ppm", "Unit of the ambiguity_resolution_mz_tolerance", "Ambiguity resolution tolerance unit", false, true);
     setValidStrings_("ambiguity_resolution_mz_tolerance_unit", ListUtils::create<std::string>("ppm,Da"));
-    registerDoubleOption_("ambiguity_resolution_rt_tolerance", "<num>", 10.0, "RT tolerance in seconds for the resolution of identification ambiguity over multiple files", false);
-    registerDoubleOption_("total_occurrence_filter", "<num>", 0.1, "Filter compound based on total occurrence in analysed samples", false);
+    registerDoubleOption_("ambiguity_resolution_rt_tolerance", "<num>", 10.0, "RT tolerance in seconds for the resolution of identification ambiguity over multiple files", "Ambiguity resolution RT tolerance", false);
+    registerDoubleOption_("total_occurrence_filter", "<num>", 0.1, "Filter compound based on total occurrence in analysed samples", "Total occurrence filter", false);
     setMinFloat_("total_occurrence_filter", 0.0);
     setMaxFloat_("total_occurrence_filter", 1.0);
 
-    registerStringOption_("method", "<choice>", "highest_intensity", "Spectrum with the highest precursor intensity or a consensus spectrum is used for assay library construction (if no fragment annotation is used).",false);
+    registerStringOption_("method", "<choice>", "highest_intensity", "Spectrum with the highest precursor intensity or a consensus spectrum is used for assay library construction (if no fragment annotation is used).", "Library method",false);
     setValidStrings_("method", ListUtils::create<std::string>("highest_intensity,consensus_spectrum"));
 
-    registerFlag_("exclude_ms2_precursor", "Excludes precursor in ms2 from transition list", false);
-    registerFlag_("use_known_unknowns", "Use features without identification information", false);
+    registerFlag_("exclude_ms2_precursor", "Excludes precursor in ms2 from transition list", "Exclude MS2 precursor", false);
+    registerFlag_("use_known_unknowns", "Use features without identification information", "Use known unknowns", false);
 
     // transition extraction 
-    registerIntOption_("min_transitions", "<int>", 3, "Minimal number of transitions", false);
-    registerIntOption_("max_transitions", "<int>", 6, "Maximal number of transitions", false);
-    registerDoubleOption_("cosine_similarity_threshold", "<num>", 0.98, "Threshold for cosine similarity of MS2 spectra from the same precursor used in consensus spectrum creation", false);
-    registerDoubleOption_("transition_threshold", "<num>", 5, "Further transitions need at least x% of the maximum intensity (default 5%)", false);
-    registerDoubleOption_("min_fragment_mz", "<num>", 0.0, "Minimal m/z of a fragment ion choosen as a transition", false, true);
-    registerDoubleOption_("max_fragment_mz", "<num>", 2000.0, "Maximal m/z of a fragment ion choosen as a transition" , false, true);
+    registerIntOption_("min_transitions", "<int>", 3, "Minimal number of transitions", "Min transitions", false);
+    registerIntOption_("max_transitions", "<int>", 6, "Maximal number of transitions", "Max transitions", false);
+    registerDoubleOption_("cosine_similarity_threshold", "<num>", 0.98, "Threshold for cosine similarity of MS2 spectra from the same precursor used in consensus spectrum creation", "Cosine similarity threshold", false);
+    registerDoubleOption_("transition_threshold", "<num>", 5, "Further transitions need at least x% of the maximum intensity (default 5%)", "Transition threshold", false);
+    registerDoubleOption_("min_fragment_mz", "<num>", 0.0, "Minimal m/z of a fragment ion choosen as a transition", "Min fragment m/z", false, true);
+    registerDoubleOption_("max_fragment_mz", "<num>", 2000.0, "Maximal m/z of a fragment ion choosen as a transition", "Max fragment m/z" , false, true);
     
 
     // precursor
     addEmptyLine_();
-    registerDoubleOption_("precursor_mz_distance", "<num>", 0.0001, "Max m/z distance of the precursor entries of two spectra to be merged in [Da].", false);
-    registerDoubleOption_("precursor_recalibration_window", "<num>", 0.01, "Tolerance window for precursor selection (Annotation of precursor mz and intensity)", false, true);
-    registerStringOption_("precursor_recalibration_window_unit", "<choice>", "Da", "Unit of the precursor_mz_tolerance_annotation", false, true);
+    registerDoubleOption_("precursor_mz_distance", "<num>", 0.0001, "Max m/z distance of the precursor entries of two spectra to be merged in [Da].", "Precursor m/z distance", false);
+    registerDoubleOption_("precursor_recalibration_window", "<num>", 0.01, "Tolerance window for precursor selection (Annotation of precursor mz and intensity)", "Precursor recalibration window", false, true);
+    registerStringOption_("precursor_recalibration_window_unit", "<choice>", "Da", "Unit of the precursor_mz_tolerance_annotation", "Precursor recalibration window unit", false, true);
     setValidStrings_("precursor_recalibration_window_unit", ListUtils::create<std::string>("Da,ppm"));
-    registerDoubleOption_("precursor_consensus_spectrum_rt_tolerance", "<num>", 5, "Tolerance window (left and right) for precursor selection [seconds], for consensus spectrum generation (only available without fragment annotation)", false);
+    registerDoubleOption_("precursor_consensus_spectrum_rt_tolerance", "<num>", 5, "Tolerance window (left and right) for precursor selection [seconds], for consensus spectrum generation (only available without fragment annotation)", "Precursor consensus RT tolerance", false);
 
     addEmptyLine_();
-    registerFlag_("deisotoping_use_deisotoper", "Use Deisotoper (if no fragment annotation is used)", false);
-    registerDoubleOption_("deisotoping_fragment_tolerance", "<num>", 1, "Tolerance used to match isotopic peaks", false);
-    registerStringOption_("deisotoping_fragment_unit", "<choice>", "ppm", "Unit of the fragment tolerance", false);
+    registerFlag_("deisotoping_use_deisotoper", "Use Deisotoper (if no fragment annotation is used)", "Use deisotoper", false);
+    registerDoubleOption_("deisotoping_fragment_tolerance", "<num>", 1, "Tolerance used to match isotopic peaks", "Deisotoping fragment tolerance", false);
+    registerStringOption_("deisotoping_fragment_unit", "<choice>", "ppm", "Unit of the fragment tolerance", "Deisotoping fragment unit", false);
     setValidStrings_("deisotoping_fragment_unit", ListUtils::create<std::string>("ppm,Da"));
-    registerIntOption_("deisotoping_min_charge", "<num>", 1, "The minimum charge considered", false);
+    registerIntOption_("deisotoping_min_charge", "<num>", 1, "The minimum charge considered", "Deisotoping min charge", false);
     setMinInt_("deisotoping_min_charge", 1);
-    registerIntOption_("deisotoping_max_charge", "<num>", 1, "The maximum charge considered", false);
+    registerIntOption_("deisotoping_max_charge", "<num>", 1, "The maximum charge considered", "Deisotoping max charge", false);
     setMinInt_("deisotoping_max_charge", 1);
-    registerIntOption_("deisotoping_min_isopeaks", "<num>", 2, "The minimum number of isotopic peaks (at least 2) required for an isotopic cluster", false);
+    registerIntOption_("deisotoping_min_isopeaks", "<num>", 2, "The minimum number of isotopic peaks (at least 2) required for an isotopic cluster", "Deisotoping min isopeaks", false);
     setMinInt_("deisotoping_min_isopeaks", 2);
-    registerIntOption_("deisotoping_max_isopeaks", "<num>", 3, "The maximum number of isotopic peaks (at least 2) considered for an isotopic cluster", false);
+    registerIntOption_("deisotoping_max_isopeaks", "<num>", 3, "The maximum number of isotopic peaks (at least 2) considered for an isotopic cluster", "Deisotoping max isopeaks", false);
     setMinInt_("deisotoping_max_isopeaks", 3);
-    registerFlag_("deisotoping_keep_only_deisotoped", "Only monoisotopic peaks of fragments with isotopic pattern are retained", false);
-    registerFlag_("deisotoping_annotate_charge", "Annotate the charge to the peaks", false);
+    registerFlag_("deisotoping_keep_only_deisotoped", "Only monoisotopic peaks of fragments with isotopic pattern are retained", "Keep only deisotoped peaks", false);
+    registerFlag_("deisotoping_annotate_charge", "Annotate the charge to the peaks", "Annotate deisotoped charge", false);
 
     addEmptyLine_();
     registerFullParam_(siriusExportParamSubset_());

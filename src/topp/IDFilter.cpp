@@ -130,116 +130,116 @@ protected:
     ProteaseDB::getInstance()->getAllNames(all_enzymes);
     specificity.assign(EnzymaticDigestion::NamesOfSpecificity, EnzymaticDigestion::NamesOfSpecificity + 3); //only allow none,semi,full for now
 
-    registerInputFile_("in", "<file>", "", "input file ");
+    registerInputFile_("in", "<file>", "", "input file ", "Input file");
     setValidFormats_("in", {"idXML","consensusXML","idparquet","consensusparquet"});
-    registerOutputFile_("out", "<file>", "", "output file ");
+    registerOutputFile_("out", "<file>", "", "output file ", "Output file");
     setValidFormats_("out", {"idXML","consensusXML","idparquet","consensusparquet"});
 
     registerTOPPSubsection_("precursor", "Filtering by precursor attributes (RT, m/z, charge, length)");
-    registerStringOption_("precursor:rt", "[min]:[max]", ":", "Retention time range to extract [s].", false);
-    registerStringOption_("precursor:mz", "[min]:[max]", ":", "Mass-to-charge range to extract.", false);
-    registerStringOption_("precursor:length", "[min]:[max]", ":", "Keep only peptide hits with a sequence length in this range.", false);
-    registerStringOption_("precursor:charge", "[min]:[max]", ":", "Keep only peptide hits with charge states in this range.", false);
+    registerStringOption_("precursor:rt", "[min]:[max]", ":", "Retention time range to extract [s].", "Precursor RT", false);
+    registerStringOption_("precursor:mz", "[min]:[max]", ":", "Mass-to-charge range to extract.", "Precursor m/z", false);
+    registerStringOption_("precursor:length", "[min]:[max]", ":", "Keep only peptide hits with a sequence length in this range.", "Precursor length", false);
+    registerStringOption_("precursor:charge", "[min]:[max]", ":", "Keep only peptide hits with charge states in this range.", "Precursor charge", false);
 
     registerTOPPSubsection_("score", "Filtering by peptide/protein score.");
     auto ids = IDScoreSwitcherAlgorithm();
-    registerDoubleOption_("score:psm", "<score>", NAN, "The score which should be reached by a peptide hit to be kept. (use 'NAN' to disable this filter)", false);
-    registerDoubleOption_("score:peptide", "<score>", NAN, "The score which should be reached by a peptide hit to be kept.  (use 'NAN' to disable this filter)", false);
-    registerStringOption_("score:type_peptide", "<type>", "", "Score used for filtering. If empty, the main score is used.", false, true);
+    registerDoubleOption_("score:psm", "<score>", NAN, "The score which should be reached by a peptide hit to be kept. (use 'NAN' to disable this filter)", "PSM score", false);
+    registerDoubleOption_("score:peptide", "<score>", NAN, "The score which should be reached by a peptide hit to be kept.  (use 'NAN' to disable this filter)", "Peptide score", false);
+    registerStringOption_("score:type_peptide", "<type>", "", "Score used for filtering. If empty, the main score is used.", "Type peptide", false, true);
     setValidStrings_("score:type_peptide", ids.getScoreNames());
 
-    registerDoubleOption_("score:protein", "<score>", NAN, "The score which should be reached by a protein hit to be kept. All proteins are filtered based on their singleton scores irrespective of grouping. Use in combination with 'delete_unreferenced_peptide_hits' to remove affected peptides. (use 'NAN' to disable this filter)", false);
-    registerStringOption_("score:type_protein", "<type>", "", "The type of the score which should be reached by a protein hit to be kept. If empty, the most recently set score is used.", false, true);
+    registerDoubleOption_("score:protein", "<score>", NAN, "The score which should be reached by a protein hit to be kept. All proteins are filtered based on their singleton scores irrespective of grouping. Use in combination with 'delete_unreferenced_peptide_hits' to remove affected peptides. (use 'NAN' to disable this filter)", "Protein score", false);
+    registerStringOption_("score:type_protein", "<type>", "", "The type of the score which should be reached by a protein hit to be kept. If empty, the most recently set score is used.", "Type protein", false, true);
     setValidStrings_("score:type_protein", ids.getScoreNames());
 
-    registerDoubleOption_("score:proteingroup", "<score>", NAN, "The score which should be reached by a protein group to be kept. Performs group level score filtering (including groups of single proteins). Use in combination with 'delete_unreferenced_peptide_hits' to remove affected peptides. The cutoff is recorded in the output (and exported as protein detection threshold to mzIdentML). (use 'NAN' to disable this filter)", false);
+    registerDoubleOption_("score:proteingroup", "<score>", NAN, "The score which should be reached by a protein group to be kept. Performs group level score filtering (including groups of single proteins). Use in combination with 'delete_unreferenced_peptide_hits' to remove affected peptides. The cutoff is recorded in the output (and exported as protein detection threshold to mzIdentML). (use 'NAN' to disable this filter)", "Protein group score", false);
 
     registerTOPPSubsection_("whitelist", "Filtering by whitelisting (only peptides/proteins from a given set can pass)");
     registerInputFile_("whitelist:proteins", "<file>", "", "Filename of a FASTA file containing protein sequences.\n"
                                                            "All peptides that are not referencing a protein in this file are removed.\n"
-                                                           "All proteins whose accessions are not present in this file are removed.", false);
+                                                           "All proteins whose accessions are not present in this file are removed.", "Whitelist proteins", false);
     setValidFormats_("whitelist:proteins", {"fasta"});
-    registerStringList_("whitelist:protein_accessions", "<accessions>", vector<std::string>(), "All peptides that do not reference at least one of the provided protein accession are removed.\nOnly proteins of the provided list are retained.", false);
-    registerInputFile_("whitelist:peptides", "<file>", "", "Only peptides with the same sequence and modification assignment as any peptide in this file are kept. Use with 'whitelist:ignore_modifications' to only compare by sequence.\n", false);
+    registerStringList_("whitelist:protein_accessions", "<accessions>", vector<std::string>(), "All peptides that do not reference at least one of the provided protein accession are removed.\nOnly proteins of the provided list are retained.", "Protein accessions", false);
+    registerInputFile_("whitelist:peptides", "<file>", "", "Only peptides with the same sequence and modification assignment as any peptide in this file are kept. Use with 'whitelist:ignore_modifications' to only compare by sequence.\n", "Whitelist peptides", false);
     setValidFormats_("whitelist:peptides", {"idXML","idparquet"});
-    registerFlag_("whitelist:ignore_modifications", "Compare whitelisted peptides by sequence only.", true);
-    registerStringList_("whitelist:modifications", "<selection>", vector<std::string>(), "Keep only peptides with sequences that contain (any of) the selected modification(s)", false, true);
+    registerFlag_("whitelist:ignore_modifications", "Compare whitelisted peptides by sequence only.", "Ignore modifications", true);
+    registerStringList_("whitelist:modifications", "<selection>", vector<std::string>(), "Keep only peptides with sequences that contain (any of) the selected modification(s)", "Whitelist mods", false, true);
     setValidStrings_("whitelist:modifications", all_mods);
 
     registerTOPPSubsection_("blacklist", "Filtering by blacklisting (only peptides/proteins NOT present in a given set can pass)");
     registerInputFile_("blacklist:proteins", "<file>", "", "Filename of a FASTA file containing protein sequences.\n"
                                                            "All peptides that are referencing a protein in this file are removed.\n"
-                                                           "All proteins whose accessions are present in this file are removed.", false);
+                                                           "All proteins whose accessions are present in this file are removed.", "Blacklist proteins", false);
     setValidFormats_("blacklist:proteins", {"fasta"});
-    registerStringList_("blacklist:protein_accessions", "<accessions>", vector<std::string>(), "All peptides that reference at least one of the provided protein accession are removed.\nOnly proteins not in the provided list are retained.", false);
-    registerInputFile_("blacklist:peptides", "<file>", "", "Peptides with the same sequence and modification assignment as any peptide in this file are filtered out. Use with 'blacklist:ignore_modifications' to only compare by sequence.\n", false);
+    registerStringList_("blacklist:protein_accessions", "<accessions>", vector<std::string>(), "All peptides that reference at least one of the provided protein accession are removed.\nOnly proteins not in the provided list are retained.", "Protein accessions", false);
+    registerInputFile_("blacklist:peptides", "<file>", "", "Peptides with the same sequence and modification assignment as any peptide in this file are filtered out. Use with 'blacklist:ignore_modifications' to only compare by sequence.\n", "Blacklist peptides", false);
     setValidFormats_("blacklist:peptides", {"idXML","idparquet"});
-    registerFlag_("blacklist:ignore_modifications", "Compare blacklisted peptides by sequence only.", true);
-    registerStringList_("blacklist:modifications", "<selection>", vector<std::string>(), "Remove all peptides with sequences that contain (any of) the selected modification(s)", false, true);
+    registerFlag_("blacklist:ignore_modifications", "Compare blacklisted peptides by sequence only.", "Ignore modifications", true);
+    registerStringList_("blacklist:modifications", "<selection>", vector<std::string>(), "Remove all peptides with sequences that contain (any of) the selected modification(s)", "Blacklist mods", false, true);
     setValidStrings_("blacklist:modifications", all_mods);
-    registerStringOption_("blacklist:RegEx",  "<selection>", "", "Remove all peptides with (unmodified) sequences matched by the RegEx e.g. [BJXZ] removes ambiguous peptides.", false, true);
+    registerStringOption_("blacklist:RegEx",  "<selection>", "", "Remove all peptides with (unmodified) sequences matched by the RegEx e.g. [BJXZ] removes ambiguous peptides.", "Blacklist regex", false, true);
     registerTOPPSubsection_("in_silico_digestion", "This filter option removes peptide hits which are not in the list of in silico peptides generated by the rules specified below");
-    registerInputFile_("in_silico_digestion:fasta", "<file>", "", "fasta protein sequence database.", false);
+    registerInputFile_("in_silico_digestion:fasta", "<file>", "", "fasta protein sequence database.", "FASTA database", false);
     setValidFormats_("in_silico_digestion:fasta", {"fasta"});
-    registerStringOption_("in_silico_digestion:enzyme", "<enzyme>", "Trypsin", "enzyme used for the digestion of the sample",false, true);
+    registerStringOption_("in_silico_digestion:enzyme", "<enzyme>", "Trypsin", "enzyme used for the digestion of the sample", "Digestion enzyme",false, true);
     setValidStrings_("in_silico_digestion:enzyme", all_enzymes);
-    registerStringOption_("in_silico_digestion:specificity", "<specificity>", specificity[EnzymaticDigestion::SPEC_FULL], "Specificity of the filter", false, true);
+    registerStringOption_("in_silico_digestion:specificity", "<specificity>", specificity[EnzymaticDigestion::SPEC_FULL], "Specificity of the filter", "Digestion specificity", false, true);
     setValidStrings_("in_silico_digestion:specificity", specificity);
     registerIntOption_("in_silico_digestion:missed_cleavages", "<integer>", -1,
                        "range of allowed missed cleavages in the peptide sequences\n"
-                       "By default missed cleavages are ignored", false, true);
+                       "By default missed cleavages are ignored", "Missed cleavages", false, true);
     setMinInt_("in_silico_digestion:missed_cleavages", -1);
-    registerFlag_("in_silico_digestion:methionine_cleavage", "Allow methionine cleavage at the N-terminus of the protein.", true);
+    registerFlag_("in_silico_digestion:methionine_cleavage", "Allow methionine cleavage at the N-terminus of the protein.", "Methionine cleavage", true);
 
     registerTOPPSubsection_("missed_cleavages", "This filter option removes peptide hits which do not confirm with the allowed missed cleavages specified below.");
     registerStringOption_("missed_cleavages:number_of_missed_cleavages", "[min]:[max]", ":",
                           "range of allowed missed cleavages in the peptide sequences.\n"
                           "For example: 0:1 -> peptides with two or more missed cleavages will be removed,\n"
-                          "0:0 -> peptides with any missed cleavages will be removed", false);
-    registerStringOption_("missed_cleavages:enzyme", "<enzyme>", "Trypsin", "enzyme used for the digestion of the sample", false, true);
+                          "0:0 -> peptides with any missed cleavages will be removed", "Number of missed cleavages", false);
+    registerStringOption_("missed_cleavages:enzyme", "<enzyme>", "Trypsin", "enzyme used for the digestion of the sample", "Cleavage enzyme", false, true);
     setValidStrings_("missed_cleavages:enzyme", all_enzymes);
 
     registerTOPPSubsection_("rt", "Filtering by RT predicted by 'RTPredict'");
-    registerDoubleOption_("rt:p_value", "<float>", 0.0, "Retention time filtering by the p-value predicted by RTPredict.", false, true);
-    registerDoubleOption_("rt:p_value_1st_dim", "<float>", 0.0, "Retention time filtering by the p-value predicted by RTPredict for first dimension.", false, true);
+    registerDoubleOption_("rt:p_value", "<float>", 0.0, "Retention time filtering by the p-value predicted by RTPredict.", "RT p-value", false, true);
+    registerDoubleOption_("rt:p_value_1st_dim", "<float>", 0.0, "Retention time filtering by the p-value predicted by RTPredict for first dimension.", "First-dimension p-value", false, true);
     setMinFloat_("rt:p_value", 0);
     setMaxFloat_("rt:p_value", 1);
     setMinFloat_("rt:p_value_1st_dim", 0);
     setMaxFloat_("rt:p_value_1st_dim", 1);
 
     registerTOPPSubsection_("mz", "Filtering by mass error");
-    registerDoubleOption_("mz:error", "<float>", -1, "Filtering by deviation to theoretical mass (disabled for negative values).", false, true);
-    registerStringOption_("mz:unit", "<std::string>", "ppm", "Absolute or relative error.", false, true);
+    registerDoubleOption_("mz:error", "<float>", -1, "Filtering by deviation to theoretical mass (disabled for negative values).", "m/z error", false, true);
+    registerStringOption_("mz:unit", "<std::string>", "ppm", "Absolute or relative error.", "m/z unit", false, true);
     setValidStrings_("mz:unit", ListUtils::create<std::string>("Da,ppm"));
 
     registerTOPPSubsection_("best", "Filtering best hits per spectrum (for peptides) or from proteins");
-    registerIntOption_("best:n_spectra", "<integer>", 0, "Keep only the 'n' best spectra (i.e., PeptideIdentifications) (for n > 0). A spectrum is considered better if it has a higher scoring peptide hit than the other spectrum. Applied after 'spectrum_per_peptide': both together keep the best spectra of 'n' different peptides.", false);
+    registerIntOption_("best:n_spectra", "<integer>", 0, "Keep only the 'n' best spectra (i.e., PeptideIdentifications) (for n > 0). A spectrum is considered better if it has a higher scoring peptide hit than the other spectrum. Applied after 'spectrum_per_peptide': both together keep the best spectra of 'n' different peptides.", "N spectra", false);
     setMinInt_("best:n_spectra", 0);
-    registerIntOption_("best:n_peptide_hits", "<integer>", 0, "Keep only the 'n' highest scoring peptide hits per spectrum (for n > 0).", false);
+    registerIntOption_("best:n_peptide_hits", "<integer>", 0, "Keep only the 'n' highest scoring peptide hits per spectrum (for n > 0).", "Top peptide hits", false);
     setMinInt_("best:n_peptide_hits", 0);
-    registerStringOption_("best:spectrum_per_peptide", "<std::string>", "false", "Keep one spectrum per peptide. Value determines if same sequence but different charges or modifications are treated as separate peptides or the same peptide. (default: false = filter disabled).", false);
+    registerStringOption_("best:spectrum_per_peptide", "<std::string>", "false", "Keep one spectrum per peptide. Value determines if same sequence but different charges or modifications are treated as separate peptides or the same peptide. (default: false = filter disabled).", "Spectrum per peptide", false);
     setValidStrings_("best:spectrum_per_peptide", {"false", "sequence", "sequence+charge", "sequence+modification", "sequence+charge+modification"});    
-    registerIntOption_("best:n_protein_hits", "<integer>", 0, "Keep only the 'n' highest scoring protein hits (for n > 0).", false);
+    registerIntOption_("best:n_protein_hits", "<integer>", 0, "Keep only the 'n' highest scoring protein hits (for n > 0).", "Top protein hits", false);
     setMinInt_("best:n_protein_hits", 0);
     registerFlag_("best:strict", "Keep only the highest scoring peptide hit.\n"
-                                 "Similar to n_peptide_hits=1, but if there are ties between two or more highest scoring hits, none are kept.");
-    registerStringOption_("best:n_to_m_peptide_hits", "[min]:[max]", ":", "Peptide hit rank range to extracts", false, true);
+                                 "Similar to n_peptide_hits=1, but if there are ties between two or more highest scoring hits, none are kept.", "Strict mode");
+    registerStringOption_("best:n_to_m_peptide_hits", "[min]:[max]", ":", "Peptide hit rank range to extracts", "Peptide hit range", false, true);
 
 
     registerTOPPSubsection_("random", "Random subsampling of spectra");
-    registerIntOption_("random:n_spectra", "<integer>", 0, "Keep only 'n' spectra (i.e., PeptideIdentifications) with peptide hits, drawn at random (for n > 0). Applied after all filters on peptide hits (including 'remove_decoys' and 'remove_peptide_hits_by_metavalue'); only 'delete_unreferenced_peptide_hits' can remove some of the drawn spectra afterwards. Combine with 'best:spectrum_per_peptide' to draw spectra of different peptides.", false);
+    registerIntOption_("random:n_spectra", "<integer>", 0, "Keep only 'n' spectra (i.e., PeptideIdentifications) with peptide hits, drawn at random (for n > 0). Applied after all filters on peptide hits (including 'remove_decoys' and 'remove_peptide_hits_by_metavalue'); only 'delete_unreferenced_peptide_hits' can remove some of the drawn spectra afterwards. Combine with 'best:spectrum_per_peptide' to draw spectra of different peptides.", "N spectra", false);
     setMinInt_("random:n_spectra", 0);
-    registerIntOption_("random:seed", "<integer>", 0, "Seed for 'random:n_spectra'. The same seed and input give the same selection on every platform.", false);
+    registerIntOption_("random:seed", "<integer>", 0, "Seed for 'random:n_spectra'. The same seed and input give the same selection on every platform.", "Random seed", false);
 
-    registerFlag_("var_mods", "Keep only peptide hits with variable modifications (as defined in the 'SearchParameters' section of the input file).", false);
+    registerFlag_("var_mods", "Keep only peptide hits with variable modifications (as defined in the 'SearchParameters' section of the input file).", "Var mods", false);
 
-    registerFlag_("remove_duplicate_psm", "Removes duplicated PSMs per spectrum and retains the one with the higher score.", true);
-    registerFlag_("remove_shared_peptides", "Only peptides matching exactly one protein are kept. Remember that isoforms count as different proteins!");
-    registerFlag_("keep_unreferenced_protein_hits", "Proteins not referenced by a peptide are retained in the IDs.");
-    registerFlag_("remove_decoys", "Remove proteins according to the information in the user parameters. Usually used in combination with 'delete_unreferenced_peptide_hits'.");
-    registerFlag_("delete_unreferenced_peptide_hits", "Peptides not referenced by any protein are deleted in the IDs. Usually used in combination with 'score:protein' or 'thresh:prot'.");
+    registerFlag_("remove_duplicate_psm", "Removes duplicated PSMs per spectrum and retains the one with the higher score.", "Remove duplicate PSM", true);
+    registerFlag_("remove_shared_peptides", "Only peptides matching exactly one protein are kept. Remember that isoforms count as different proteins!", "Remove shared peptides");
+    registerFlag_("keep_unreferenced_protein_hits", "Proteins not referenced by a peptide are retained in the IDs.", "Keep unreferenced protein hits");
+    registerFlag_("remove_decoys", "Remove proteins according to the information in the user parameters. Usually used in combination with 'delete_unreferenced_peptide_hits'.", "Remove decoys");
+    registerFlag_("delete_unreferenced_peptide_hits", "Peptides not referenced by any protein are deleted in the IDs. Usually used in combination with 'score:protein' or 'thresh:prot'.", "Delete unreferenced peptide hits");
 
-    registerStringList_("remove_peptide_hits_by_metavalue", "<name> 'lt|eq|gt|ne' <value>", StringList(), "Expects a 3-tuple (=3 entries in the list), i.e. <name> 'lt|eq|gt|ne' <value>; the first is the name of meta value, followed by the comparison operator (equal, less, greater, not equal) and the value to compare to. All comparisons are done after converting the given value to the corresponding data value type of the meta value (for lists, this simply compares length, not content!)!", false, true);
+    registerStringList_("remove_peptide_hits_by_metavalue", "<name> 'lt|eq|gt|ne' <value>", StringList(), "Expects a 3-tuple (=3 entries in the list), i.e. <name> 'lt|eq|gt|ne' <value>; the first is the name of meta value, followed by the comparison operator (equal, less, greater, not equal) and the value to compare to. All comparisons are done after converting the given value to the corresponding data value type of the meta value (for lists, this simply compares length, not content!)!", "Remove hits by metavalue", false, true);
   }
 
 

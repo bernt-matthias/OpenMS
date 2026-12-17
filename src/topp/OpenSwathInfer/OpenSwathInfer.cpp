@@ -272,77 +272,77 @@ protected:
 
   void registerOptionsAndFlags_() override
   {
-    registerInputFile_("in", "<file>", "", "Input OpenSWATH OSW file.");
+    registerInputFile_("in", "<file>", "", "Input OpenSWATH OSW file.", "Input file");
     setValidFormats_("in", {"osw"});
-    registerOutputFile_("out", "<file>", "", "Optional output OSW file. If empty, the input file is updated in place.", false);
+    registerOutputFile_("out", "<file>", "", "Optional output OSW file. If empty, the input file is updated in place.", "Output file", false);
     setValidFormats_("out", {"osw"});
 
     registerTOPPSubsection_("peptidoform", "Peptidoform/IPF inference options.");
-    registerStringOption_("peptidoform:run", "<true|false>", "false", "Enable peptidoform inference in this invocation.", false);
+    registerStringOption_("peptidoform:run", "<true|false>", "false", "Enable peptidoform inference in this invocation.", "Peptidoform run", false);
     setValidStrings_("peptidoform:run", {"true", "false"});
     const PeptidoformInferenceConfig ipf_defaults;
-    registerStringOption_("peptidoform:ipf_ms1_scoring", "<true|false>", ipf_defaults.ipf_ms1_scoring ? "true" : "false", "Use MS1 precursor evidence.", false);
+    registerStringOption_("peptidoform:ipf_ms1_scoring", "<true|false>", ipf_defaults.ipf_ms1_scoring ? "true" : "false", "Use MS1 precursor evidence.", "IPF MS1 scoring", false);
     setValidStrings_("peptidoform:ipf_ms1_scoring", {"true", "false"});
-    registerStringOption_("peptidoform:ipf_ms2_scoring", "<true|false>", ipf_defaults.ipf_ms2_scoring ? "true" : "false", "Use MS2 precursor evidence from transition-level precursor rows.", false);
+    registerStringOption_("peptidoform:ipf_ms2_scoring", "<true|false>", ipf_defaults.ipf_ms2_scoring ? "true" : "false", "Use MS2 precursor evidence from transition-level precursor rows.", "IPF MS2 scoring", false);
     setValidStrings_("peptidoform:ipf_ms2_scoring", {"true", "false"});
-    registerStringOption_("peptidoform:ipf_h0", "<true|false>", ipf_defaults.ipf_h0 ? "true" : "false", "Include the null hypothesis in IPF transition inference.", false, true);
+    registerStringOption_("peptidoform:ipf_h0", "<true|false>", ipf_defaults.ipf_h0 ? "true" : "false", "Include the null hypothesis in IPF transition inference.", "IPF null hypothesis", false, true);
     setValidStrings_("peptidoform:ipf_h0", {"true", "false"});
-    registerStringOption_("peptidoform:ipf_grouped_fdr", "<true|false>", ipf_defaults.ipf_grouped_fdr ? "true" : "false", "Compute model FDR separately per num_peptidoforms group.", false, true);
+    registerStringOption_("peptidoform:ipf_grouped_fdr", "<true|false>", ipf_defaults.ipf_grouped_fdr ? "true" : "false", "Compute model FDR separately per num_peptidoforms group.", "IPF grouped FDR", false, true);
     setValidStrings_("peptidoform:ipf_grouped_fdr", {"true", "false"});
-    registerDoubleOption_("peptidoform:ipf_max_peakgroup_pep", "<num>", ipf_defaults.ipf_max_peakgroup_pep, "Maximum peakgroup PEP for entering precursor inference.", false, true);
-    registerDoubleOption_("peptidoform:ipf_max_precursor_pep", "<num>", ipf_defaults.ipf_max_precursor_pep, "Maximum precursor-level evidence PEP for precursor inference.", false, true);
-    registerDoubleOption_("peptidoform:ipf_max_precursor_peakgroup_pep", "<num>", ipf_defaults.ipf_max_precursor_peakgroup_pep, "Maximum precursor-peakgroup PEP retained for transition inference.", false, true);
-    registerDoubleOption_("peptidoform:ipf_max_transition_pep", "<num>", ipf_defaults.ipf_max_transition_pep, "Maximum transition evidence PEP retained for IPF.", false, true);
-    registerStringOption_("peptidoform:propagate_signal_across_runs", "<true|false>", ipf_defaults.propagate_signal_across_runs ? "true" : "false", "Propagate confident transition evidence across aligned runs using FEATURE_MS2_ALIGNMENT_CANDIDATE.", false);
+    registerDoubleOption_("peptidoform:ipf_max_peakgroup_pep", "<num>", ipf_defaults.ipf_max_peakgroup_pep, "Maximum peakgroup PEP for entering precursor inference.", "Max IPF peak-group PEP", false, true);
+    registerDoubleOption_("peptidoform:ipf_max_precursor_pep", "<num>", ipf_defaults.ipf_max_precursor_pep, "Maximum precursor-level evidence PEP for precursor inference.", "Max precursor PEP", false, true);
+    registerDoubleOption_("peptidoform:ipf_max_precursor_peakgroup_pep", "<num>", ipf_defaults.ipf_max_precursor_peakgroup_pep, "Maximum precursor-peakgroup PEP retained for transition inference.", "Max precursor peak-group PEP", false, true);
+    registerDoubleOption_("peptidoform:ipf_max_transition_pep", "<num>", ipf_defaults.ipf_max_transition_pep, "Maximum transition evidence PEP retained for IPF.", "Max transition PEP", false, true);
+    registerStringOption_("peptidoform:propagate_signal_across_runs", "<true|false>", ipf_defaults.propagate_signal_across_runs ? "true" : "false", "Propagate confident transition evidence across aligned runs using FEATURE_MS2_ALIGNMENT_CANDIDATE.", "Propagate signal across runs", false);
     setValidStrings_("peptidoform:propagate_signal_across_runs", {"true", "false"});
-    registerDoubleOption_("peptidoform:ipf_min_alignment_mapping_confidence", "<num>", ipf_defaults.ipf_min_alignment_mapping_confidence, "Minimum mapping confidence retained for across-run propagation from FEATURE_MS2_ALIGNMENT_CANDIDATE.", false, true);
-    registerDoubleOption_("peptidoform:across_run_confidence_threshold", "<num>", ipf_defaults.across_run_confidence_threshold, "Maximum transition PEP eligible for across-run propagation.", false, true);
+    registerDoubleOption_("peptidoform:ipf_min_alignment_mapping_confidence", "<num>", ipf_defaults.ipf_min_alignment_mapping_confidence, "Minimum mapping confidence retained for across-run propagation from FEATURE_MS2_ALIGNMENT_CANDIDATE.", "Min alignment mapping confidence", false, true);
+    registerDoubleOption_("peptidoform:across_run_confidence_threshold", "<num>", ipf_defaults.across_run_confidence_threshold, "Maximum transition PEP eligible for across-run propagation.", "Across-run confidence threshold", false, true);
 
     registerTOPPSubsection_("peptide", "Peptide-level inference selection options.");
-    registerStringOption_("peptide:global", "<true|false>", "true", "Enable peptide inference in the global context.", false);
+    registerStringOption_("peptide:global", "<true|false>", "true", "Enable peptide inference in the global context.", "Global peptide", false);
     setValidStrings_("peptide:global", {"true", "false"});
-    registerStringOption_("peptide:experiment_wide", "<true|false>", "false", "Enable peptide inference in the experiment-wide context.", false);
+    registerStringOption_("peptide:experiment_wide", "<true|false>", "false", "Enable peptide inference in the experiment-wide context.", "Experiment-wide peptide", false);
     setValidStrings_("peptide:experiment_wide", {"true", "false"});
-    registerStringOption_("peptide:run_specific", "<true|false>", "false", "Enable peptide inference in the run-specific context.", false);
+    registerStringOption_("peptide:run_specific", "<true|false>", "false", "Enable peptide inference in the run-specific context.", "Per-run peptide", false);
     setValidStrings_("peptide:run_specific", {"true", "false"});
 
     registerTOPPSubsection_("protein", "Protein-level inference selection options.");
-    registerStringOption_("protein:global", "<true|false>", "true", "Enable protein inference in the global context.", false);
+    registerStringOption_("protein:global", "<true|false>", "true", "Enable protein inference in the global context.", "Global protein", false);
     setValidStrings_("protein:global", {"true", "false"});
-    registerStringOption_("protein:experiment_wide", "<true|false>", "false", "Enable protein inference in the experiment-wide context.", false);
+    registerStringOption_("protein:experiment_wide", "<true|false>", "false", "Enable protein inference in the experiment-wide context.", "Experiment-wide protein", false);
     setValidStrings_("protein:experiment_wide", {"true", "false"});
-    registerStringOption_("protein:run_specific", "<true|false>", "false", "Enable protein inference in the run-specific context.", false);
+    registerStringOption_("protein:run_specific", "<true|false>", "false", "Enable protein inference in the run-specific context.", "Per-run protein", false);
     setValidStrings_("protein:run_specific", {"true", "false"});
 
     registerTOPPSubsection_("gene", "Gene-level inference selection options.");
-    registerStringOption_("gene:global", "<true|false>", "false", "Enable gene inference in the global context.", false);
+    registerStringOption_("gene:global", "<true|false>", "false", "Enable gene inference in the global context.", "Global gene", false);
     setValidStrings_("gene:global", {"true", "false"});
-    registerStringOption_("gene:experiment_wide", "<true|false>", "false", "Enable gene inference in the experiment-wide context.", false);
+    registerStringOption_("gene:experiment_wide", "<true|false>", "false", "Enable gene inference in the experiment-wide context.", "Experiment-wide gene", false);
     setValidStrings_("gene:experiment_wide", {"true", "false"});
-    registerStringOption_("gene:run_specific", "<true|false>", "false", "Enable gene inference in the run-specific context.", false);
+    registerStringOption_("gene:run_specific", "<true|false>", "false", "Enable gene inference in the run-specific context.", "Per-run gene", false);
     setValidStrings_("gene:run_specific", {"true", "false"});
 
     registerTOPPSubsection_("error_estimation", "Context-level error estimation options.");
     const ErrorEstimationConfig error_defaults;
-    registerStringOption_("error_estimation:parametric", "<true|false>", error_defaults.parametric ? "true" : "false", "Use parametric p-value estimation instead of empirical estimation.", false, true);
+    registerStringOption_("error_estimation:parametric", "<true|false>", error_defaults.parametric ? "true" : "false", "Use parametric p-value estimation instead of empirical estimation.", "Parametric model", false, true);
     setValidStrings_("error_estimation:parametric", {"true", "false"});
-    registerStringOption_("error_estimation:pfdr", "<true|false>", error_defaults.pfdr ? "true" : "false", "Use positive FDR in q-value and s-value calculations.", false, true);
+    registerStringOption_("error_estimation:pfdr", "<true|false>", error_defaults.pfdr ? "true" : "false", "Use positive FDR in q-value and s-value calculations.", "pFDR correction", false, true);
     setValidStrings_("error_estimation:pfdr", {"true", "false"});
-    registerDoubleList_("error_estimation:pi0_lambda", "<l1,l2,...>", error_defaults.pi0_lambda, "Lambda grid for pi0 estimation.", false, true);
-    registerStringOption_("error_estimation:pi0_method", "<choice>", error_defaults.pi0_method, "Method for pi0 estimation.", false, true);
+    registerDoubleList_("error_estimation:pi0_lambda", "<l1,l2,...>", error_defaults.pi0_lambda, "Lambda grid for pi0 estimation.", "Pi0 lambda", false, true);
+    registerStringOption_("error_estimation:pi0_method", "<choice>", error_defaults.pi0_method, "Method for pi0 estimation.", "Pi0 method", false, true);
     setValidStrings_("error_estimation:pi0_method", {"bootstrap", "smoother"});
-    registerIntOption_("error_estimation:pi0_smooth_df", "<num>", error_defaults.pi0_smooth_df, "Degrees of freedom for smoother-based pi0 estimation.", false, true);
+    registerIntOption_("error_estimation:pi0_smooth_df", "<num>", error_defaults.pi0_smooth_df, "Degrees of freedom for smoother-based pi0 estimation.", "Pi0 smoothing df", false, true);
     setMinInt_("error_estimation:pi0_smooth_df", 1);
-    registerStringOption_("error_estimation:pi0_smooth_log_pi0", "<true|false>", error_defaults.pi0_smooth_log_pi0 ? "true" : "false", "Smooth log(pi0) instead of pi0 directly.", false, true);
+    registerStringOption_("error_estimation:pi0_smooth_log_pi0", "<true|false>", error_defaults.pi0_smooth_log_pi0 ? "true" : "false", "Smooth log(pi0) instead of pi0 directly.", "Pi0 log smoothing", false, true);
     setValidStrings_("error_estimation:pi0_smooth_log_pi0", {"true", "false"});
-    registerStringOption_("error_estimation:lfdr_truncate", "<true|false>", error_defaults.lfdr_truncate ? "true" : "false", "Truncate local FDR/PEP values to [0,1].", false, true);
+    registerStringOption_("error_estimation:lfdr_truncate", "<true|false>", error_defaults.lfdr_truncate ? "true" : "false", "Truncate local FDR/PEP values to [0,1].", "Local FDR truncate", false, true);
     setValidStrings_("error_estimation:lfdr_truncate", {"true", "false"});
-    registerStringOption_("error_estimation:lfdr_monotone", "<true|false>", error_defaults.lfdr_monotone ? "true" : "false", "Enforce monotone local FDR/PEP estimates.", false, true);
+    registerStringOption_("error_estimation:lfdr_monotone", "<true|false>", error_defaults.lfdr_monotone ? "true" : "false", "Enforce monotone local FDR/PEP estimates.", "Local FDR monotone", false, true);
     setValidStrings_("error_estimation:lfdr_monotone", {"true", "false"});
-    registerStringOption_("error_estimation:lfdr_transformation", "<choice>", error_defaults.lfdr_transformation, "Transformation used by local FDR estimation.", false, true);
+    registerStringOption_("error_estimation:lfdr_transformation", "<choice>", error_defaults.lfdr_transformation, "Transformation used by local FDR estimation.", "Local FDR transform", false, true);
     setValidStrings_("error_estimation:lfdr_transformation", {"probit", "logit"});
-    registerDoubleOption_("error_estimation:lfdr_adj", "<num>", error_defaults.lfdr_adj, "Adjustment factor for local FDR estimation bandwidth.", false, true);
-    registerDoubleOption_("error_estimation:lfdr_eps", "<num>", error_defaults.lfdr_eps, "Epsilon used to clip p-values before local FDR estimation.", false, true);
+    registerDoubleOption_("error_estimation:lfdr_adj", "<num>", error_defaults.lfdr_adj, "Adjustment factor for local FDR estimation bandwidth.", "Local FDR adjust", false, true);
+    registerDoubleOption_("error_estimation:lfdr_eps", "<num>", error_defaults.lfdr_eps, "Epsilon used to clip p-values before local FDR estimation.", "Local FDR epsilon", false, true);
   }
 
   ExitCodes main_(int, const char**) override

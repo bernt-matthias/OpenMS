@@ -220,11 +220,11 @@ protected:
 
   void registerOptionsAndFlags_() override
   {
-    registerInputFile_("in", "<file>", "", "Input file with MS/MS spectra");
+    registerInputFile_("in", "<file>", "", "Input file with MS/MS spectra", "Input file");
     setValidFormats_("in", ListUtils::create<std::string>("mzML"));
-    registerInputFile_("id", "<file>", "", "Identification input file which contains a search against a concatenated sequence database");
+    registerInputFile_("id", "<file>", "", "Identification input file which contains a search against a concatenated sequence database", "ID");
     setValidFormats_("id", ListUtils::create<std::string>("idXML"));
-    registerOutputFile_("out", "<file>", "", "Identification output annotated with phosphorylation scores");
+    registerOutputFile_("out", "<file>", "", "Identification output annotated with phosphorylation scores", "Output file");
     setValidFormats_("out", { "idXML" });
     // Ascore algorithm parameters:
     registerFullParam_(AScore().getDefaults());

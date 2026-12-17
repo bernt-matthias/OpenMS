@@ -101,47 +101,47 @@ protected:
   void registerOptionsAndFlags_() override
   {
     //TODO support separate runs
-    registerInputFileList_("in", "<file>", StringList(), "Input: identification results");
+    registerInputFileList_("in", "<file>", StringList(), "Input: identification results", "Input file");
     setValidFormats_("in", {"idXML","consensusXML"});
-    registerInputFile_("exp_design", "<file>", "", "Input: experimental design. Only read when the input is consensusXML, where it merges protein identifications across the fractions and replicates of each sample; without it every ID run is merged into one. Ignored for idXML input.", false);
+    registerInputFile_("exp_design", "<file>", "", "Input: experimental design. Only read when the input is consensusXML, where it merges protein identifications across the fractions and replicates of each sample; without it every ID run is merged into one. Ignored for idXML input.", "Experimental design", false);
     setValidFormats_("exp_design", ListUtils::create<std::string>("tsv"));
-    registerOutputFile_("out", "<file>", "", "Output: identification results with scored/grouped proteins");
+    registerOutputFile_("out", "<file>", "", "Output: identification results with scored/grouped proteins", "Output file");
     setValidFormats_("out", {"idXML","consensusXML"});
-    registerStringOption_("out_type", "<file>", "", "Output type: auto detected by file extension but can be overwritten here.", false);
+    registerStringOption_("out_type", "<file>", "", "Output type: auto detected by file extension but can be overwritten here.", "Output type", false);
     setValidStrings_("out_type", {"idXML","consensusXML"});
 
     registerStringOption_("protein_fdr",
                           "<option>",
                           "false",
-                          "Additionally calculate the target-decoy FDR on protein-level based on the posteriors", false, false);
+                          "Additionally calculate the target-decoy FDR on protein-level based on the posteriors", "Protein FDR", false, false);
     setValidStrings_("protein_fdr", {"true","false"});
 
     registerStringOption_("conservative_fdr",
                           "<option>",
                           "true",
-                          "Use (D+1)/(T) instead of (D+1)/(T+D) for reporting protein FDRs.", false, true);
+                          "Use (D+1)/(T) instead of (D+1)/(T+D) for reporting protein FDRs.", "Conservative FDR", false, true);
     setValidStrings_("conservative_fdr", {"true","false"});
 
     registerStringOption_("picked_fdr",
                           "<option>",
                           "true",
-                          "Use picked protein FDRs.", false, true);
+                          "Use picked protein FDRs.", "Picked FDR", false, true);
     setValidStrings_("picked_fdr", {"true","false"});
     registerStringOption_("picked_decoy_string",
                           "<decoy_string>",
                           "",
-                          "If using picked protein FDRs, which decoy string was used? Leave blank for auto-detection.", false, true);
+                          "If using picked protein FDRs, which decoy string was used? Leave blank for auto-detection.", "Picked decoy string", false, true);
     registerStringOption_("picked_decoy_prefix",
                           "<option>",
                           "prefix",
-                          "If using picked protein FDRs, was the decoy string a prefix or suffix? Ignored during auto-detection.", false, true);
+                          "If using picked protein FDRs, was the decoy string a prefix or suffix? Ignored during auto-detection.", "Picked decoy prefix", false, true);
     setValidStrings_("picked_decoy_prefix", {"prefix","suffix"});
 
     registerStringOption_("greedy_group_resolution",
                        "<option>",
                        "none",
                        "Post-process inference output with greedy resolution of shared peptides based on the parent protein probabilities."
-                       " Also adds the resolved ambiguity groups to output.", false, false);
+                       " Also adds the resolved ambiguity groups to output.", "Greedy group resolution", false, false);
     setValidStrings_("greedy_group_resolution", {"none","remove_associations_only","remove_proteins_wo_evidence"});
 
     addEmptyLine_();

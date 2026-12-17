@@ -52,11 +52,11 @@ public:
 protected:
   void registerOptionsAndFlags_() override
   {
-    registerInputFile_("in_database", "<file>", "", "input file containing the database in FASTA format");
+    registerInputFile_("in_database", "<file>", "", "input file containing the database in FASTA format", "Database input");
     setValidFormats_("in_database", ListUtils::create<std::string>("fasta"));
-    registerInputFile_("in_peptides", "<file>", "", "input file containing the identified peptides");
+    registerInputFile_("in_peptides", "<file>", "", "input file containing the identified peptides", "Peptide input");
     setValidFormats_("in_peptides", ListUtils::create<std::string>("idXML"), true);
-    registerOutputFile_("out", "<file>", "", "Optional text output file. If left out, the output is written to the command line.", false);
+    registerOutputFile_("out", "<file>", "", "Optional text output file. If left out, the output is written to the command line.", "Output file", false);
     setValidFormats_("out", ListUtils::create<std::string>("idXML"), true);
   }
 

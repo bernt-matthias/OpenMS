@@ -64,19 +64,19 @@ public:
 protected:
   void registerOptionsAndFlags_() override
   {
-    registerInputFile_("in", "<file>", "", "Input file (containing RT, IM, m/z, i.e. IM-frames).");
+    registerInputFile_("in", "<file>", "", "Input file (containing RT, IM, m/z, i.e. IM-frames).", "Input file");
     setValidFormats_("in", {"mzML",
 #ifdef WITH_OPENTIMS
       "d",
 #endif
     });
-    registerOutputPrefix_("out", "<directory>", "", "Path to the output directory to write the binned mzML files to.", true, false);
-    registerIntOption_("bins", "<number>", 5, "Number of ion mobility bins to split the input file into", false, false);
+    registerOutputPrefix_("out", "<directory>", "", "Path to the output directory to write the binned mzML files to.", "Output file", true, false);
+    registerIntOption_("bins", "<number>", 5, "Number of ion mobility bins to split the input file into", "Ion mobility bins", false, false);
     registerDoubleOption_("bin_extension_abs", "<number>", 0.0,
-                          "Absolute extension of the bin in IM dimension (causes bins to overlap by 2x this value)", false, false);
+                          "Absolute extension of the bin in IM dimension (causes bins to overlap by 2x this value)", "Absolute bin extension", false, false);
     registerTOPPSubsection_("SpectraMerging", "Options for merging spectra within the same IM bin (from the same IM-frame)");
-    registerDoubleOption_("SpectraMerging:mz_binning_width", "<number>", 0.01, "Width of the m/z bins", false, false);
-    registerStringOption_("SpectraMerging:mz_binning_width_unit", "<unit>", "Da", "Unit of the m/z bin width", false, false);
+    registerDoubleOption_("SpectraMerging:mz_binning_width", "<number>", 0.01, "Width of the m/z bins", "m/z binning width", false, false);
+    registerStringOption_("SpectraMerging:mz_binning_width_unit", "<unit>", "Da", "Unit of the m/z bin width", "m/z binning width unit", false, false);
     setValidStrings_("SpectraMerging:mz_binning_width_unit", {"Da", "ppm"});
     
   }

@@ -86,28 +86,28 @@ public:
 protected:
   void registerOptionsAndFlags_() override
   {
-    registerInputFile_("in", "<file>", "", "input file");
+    registerInputFile_("in", "<file>", "", "input file", "Input file");
     setValidFormats_("in", ListUtils::create<std::string>("consensusXML"));
-    registerOutputFile_("out", "<file>", "", "output file");
+    registerOutputFile_("out", "<file>", "", "output file", "Output file");
     setValidFormats_("out", ListUtils::create<std::string>("consensusXML"));
     addEmptyLine_();
-    registerStringOption_("algorithm_type", "<type>", "robust_regression", "The normalization algorithm that is applied. 'robust_regression' scales each map by a fator computed from the ratios of non-differential background features (as determined by the ratio_threshold parameter), 'quantile' performs quantile normalization, 'median' scales all maps to the same median intensity, 'median_shift' shifts the median instead of scaling (WARNING: if you have regular, log-normal MS data, 'median_shift' is probably the wrong choice. Use only if you know what you're doing!), 'rt_local' scales each map by a factor that may vary with retention time, estimated from the features quantified in several maps (see 'rt_local:*')", false, false);
+    registerStringOption_("algorithm_type", "<type>", "robust_regression", "The normalization algorithm that is applied. 'robust_regression' scales each map by a fator computed from the ratios of non-differential background features (as determined by the ratio_threshold parameter), 'quantile' performs quantile normalization, 'median' scales all maps to the same median intensity, 'median_shift' shifts the median instead of scaling (WARNING: if you have regular, log-normal MS data, 'median_shift' is probably the wrong choice. Use only if you know what you're doing!), 'rt_local' scales each map by a factor that may vary with retention time, estimated from the features quantified in several maps (see 'rt_local:*')", "Algorithm type", false, false);
     setValidStrings_("algorithm_type", ListUtils::create<std::string>("robust_regression,median,median_shift,quantile,rt_local"));
-    registerDoubleOption_("ratio_threshold", "<ratio>", 0.67, "Only for 'robust_regression': the parameter is used to distinguish between non-outliers (ratio_threshold < intensity ratio < 1/ratio_threshold) and outliers.", false);
+    registerDoubleOption_("ratio_threshold", "<ratio>", 0.67, "Only for 'robust_regression': the parameter is used to distinguish between non-outliers (ratio_threshold < intensity ratio < 1/ratio_threshold) and outliers.", "Ratio threshold", false);
     setMinFloat_("ratio_threshold", 0.001);
     setMaxFloat_("ratio_threshold", 1.0);
-    registerStringOption_("accession_filter", "<regexp>", "", "Use only features with accessions (partially) matching this regular expression for computing the normalization factors. Useful, e.g., if you have known house keeping proteins in your samples. When this parameter is empty or the regular expression matches the empty string, all features are used (even those without an ID). No effect if quantile normalization is used.", false, true);
-    registerStringOption_("description_filter", "<regexp>", "", "Use only features with description (partially) matching this regular expression for computing the normalization factors. Useful, e.g., if you have known house keeping proteins in your samples. When this parameter is empty or the regular expression matches the empty string, all features are used (even those without an ID). No effect if quantile normalization is used.", false, true);
+    registerStringOption_("accession_filter", "<regexp>", "", "Use only features with accessions (partially) matching this regular expression for computing the normalization factors. Useful, e.g., if you have known house keeping proteins in your samples. When this parameter is empty or the regular expression matches the empty string, all features are used (even those without an ID). No effect if quantile normalization is used.", "Accession filter", false, true);
+    registerStringOption_("description_filter", "<regexp>", "", "Use only features with description (partially) matching this regular expression for computing the normalization factors. Useful, e.g., if you have known house keeping proteins in your samples. When this parameter is empty or the regular expression matches the empty string, all features are used (even those without an ID). No effect if quantile normalization is used.", "Description filter", false, true);
 
     registerTOPPSubsection_("rt_local", "Options for the 'rt_local' normalization");
     const ConsensusMapNormalizerAlgorithmRTLocal::Settings rt_local_defaults;
-    registerIntOption_("rt_local:neighbors", "<number>", int(rt_local_defaults.neighbors), "Number of reference features on each side (before and after in retention time) whose median log2 deviation is a feature's offset. Fewer: follows faster drifts, but noisier offsets.", false, true);
+    registerIntOption_("rt_local:neighbors", "<number>", int(rt_local_defaults.neighbors), "Number of reference features on each side (before and after in retention time) whose median log2 deviation is a feature's offset. Fewer: follows faster drifts, but noisier offsets.", "RT neighbors", false, true);
     setMinInt_("rt_local:neighbors", 1);
-    registerIntOption_("rt_local:min_maps", "<number>", int(rt_local_defaults.min_maps), "A consensus feature is a reference feature if it has an intensity in at least this many maps.", false, true);
+    registerIntOption_("rt_local:min_maps", "<number>", int(rt_local_defaults.min_maps), "A consensus feature is a reference feature if it has an intensity in at least this many maps.", "Min maps", false, true);
     setMinInt_("rt_local:min_maps", 2);
-    registerIntOption_("rt_local:min_reference", "<number>", int(rt_local_defaults.min_reference), "Maps with fewer reference features are not normalized.", false, true);
+    registerIntOption_("rt_local:min_reference", "<number>", int(rt_local_defaults.min_reference), "Maps with fewer reference features are not normalized.", "Min references", false, true);
     setMinInt_("rt_local:min_reference", 1);
-    registerIntOption_("rt_local:rounds", "<number>", int(rt_local_defaults.rounds), "Backfitting rounds: each round recomputes the features' mean levels from the offset-corrected intensities and then the offsets.", false, true);
+    registerIntOption_("rt_local:rounds", "<number>", int(rt_local_defaults.rounds), "Backfitting rounds: each round recomputes the features' mean levels from the offset-corrected intensities and then the offsets.", "RT rounds", false, true);
     setMinInt_("rt_local:rounds", 1);
   }
 

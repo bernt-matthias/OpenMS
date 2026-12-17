@@ -149,22 +149,22 @@ protected:
 
   void registerOptionsAndFlags_() override
   {
-    registerInputFile_("in", "<file>", "", "Input file");
+    registerInputFile_("in", "<file>", "", "Input file", "Input file");
     setValidFormats_("in", ListUtils::create<std::string>("featureXML,consensusXML"));
-    registerStringOption_("in_type", "<type>", "", "Input file type -- default: determined from file extension or content", false);
+    registerStringOption_("in_type", "<type>", "", "Input file type -- default: determined from file extension or content", "Input type", false);
     setValidStrings_("in_type", ListUtils::create<std::string>("featureXML,consensusXML"));
-    registerOutputFile_("out", "<file>", "", "Optional output txt file. If empty, the output is written to the command line.", false);
+    registerOutputFile_("out", "<file>", "", "Optional output txt file. If empty, the output is written to the command line.", "Output file", false);
     setValidFormats_("out", ListUtils::create<std::string>("txt"));
 
     registerIntOption_("n", "<n>", 4, // 4 slices is the default
-                       "Report separate statistics for each of n RT slices of the map.",
+                       "Report separate statistics for each of n RT slices of the map.", "RT slices",
                        false, false);
     setMinInt_("n", 1);
     setMaxInt_("n", 100);
 
-    registerFlag_("m", "Show meta information about the whole experiment");
-    registerFlag_("p", "Shows data processing information");
-    registerFlag_("s", "Computes a summary statistics of intensities, qualities, and widths");
+    registerFlag_("m", "Show meta information about the whole experiment", "Show metadata");
+    registerFlag_("p", "Shows data processing information", "Processing info");
+    registerFlag_("s", "Computes a summary statistics of intensities, qualities, and widths", "Intensity statistics");
   }
 
   ExitCodes outputTo(ostream& os)

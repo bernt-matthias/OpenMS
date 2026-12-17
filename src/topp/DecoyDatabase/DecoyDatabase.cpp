@@ -99,23 +99,23 @@ public:
 protected:
   void registerOptionsAndFlags_() override
   {
-    registerInputFileList_("in", "<file(s)>", ListUtils::create<std::string>(""), "Input FASTA file(s), each containing a database. It is recommended to include a contaminant database as well.");
+    registerInputFileList_("in", "<file(s)>", ListUtils::create<std::string>(""), "Input FASTA file(s), each containing a database. It is recommended to include a contaminant database as well.", "Input file");
     setValidFormats_("in", {"fasta"});
-    registerOutputFile_("out", "<file>", "", "Output FASTA file where the decoy database (target + decoy or only decoy, see 'only_decoy') will be written to.");
+    registerOutputFile_("out", "<file>", "", "Output FASTA file where the decoy database (target + decoy or only decoy, see 'only_decoy') will be written to.", "Output file");
     setValidFormats_("out", {"fasta"});
-    registerStringOption_("decoy_string", "<string>", "DECOY_", "std::string that is combined with the accession of the protein identifier to indicate a decoy protein.", false);
-    registerStringOption_("decoy_string_position", "<choice>", "prefix", "Should the 'decoy_string' be prepended (prefix) or appended (suffix) to the protein accession?", false);
+    registerStringOption_("decoy_string", "<string>", "DECOY_", "std::string that is combined with the accession of the protein identifier to indicate a decoy protein.", "Decoy string", false);
+    registerStringOption_("decoy_string_position", "<choice>", "prefix", "Should the 'decoy_string' be prepended (prefix) or appended (suffix) to the protein accession?", "Decoy string position", false);
     setValidStrings_("decoy_string_position", {"prefix", "suffix"});
-    registerFlag_("only_decoy", "Write only decoy proteins to the output database instead of a combined database.", false);
+    registerFlag_("only_decoy", "Write only decoy proteins to the output database instead of a combined database.", "Only decoys", false);
 
-    registerStringOption_("type", "<choice>", "protein", "Type of sequence. RNA sequences may contain modification codes, which will be handled correctly if this is set to 'RNA'.", false);
+    registerStringOption_("type", "<choice>", "protein", "Type of sequence. RNA sequences may contain modification codes, which will be handled correctly if this is set to 'RNA'.", "Sequence type", false);
     setValidStrings_("type", {"protein", "RNA"});
 
-    registerStringOption_("method", "<choice>", "reverse", "Method by which decoy sequences are generated from target sequences. Note that all sequences are shuffled using the same random seed, ensuring that identical sequences produce the same shuffled decoy sequences. Shuffled sequences that produce highly similar output sequences are shuffled again (see shuffle_sequence_identity_threshold).", false);
+    registerStringOption_("method", "<choice>", "reverse", "Method by which decoy sequences are generated from target sequences. Note that all sequences are shuffled using the same random seed, ensuring that identical sequences produce the same shuffled decoy sequences. Shuffled sequences that produce highly similar output sequences are shuffled again (see shuffle_sequence_identity_threshold).", "Decoy method", false);
     setValidStrings_("method", {"reverse", "shuffle"});
-    registerIntOption_("shuffle_max_attempts", "<int>", 30, "shuffle: maximum attempts to lower the amino acid sequence identity between target and decoy for the shuffle algorithm", false, true);
-    registerDoubleOption_("shuffle_sequence_identity_threshold", "<double>", 0.5, "shuffle: target-decoy amino acid sequence identity threshold for the shuffle algorithm. If the sequence identity is above this threshold, shuffling is repeated. In case of repeated failure, individual amino acids are 'mutated' to produce a different amino acid sequence.", false, true);
-    registerIntOption_("shuffle_decoy_ratio", "<int>", 1, "shuffle: target-decoy database size ratio. The resulting size between target and decoy databases is 1 to this integer value.", false, true);
+    registerIntOption_("shuffle_max_attempts", "<int>", 30, "shuffle: maximum attempts to lower the amino acid sequence identity between target and decoy for the shuffle algorithm", "Max shuffle attempts", false, true);
+    registerDoubleOption_("shuffle_sequence_identity_threshold", "<double>", 0.5, "shuffle: target-decoy amino acid sequence identity threshold for the shuffle algorithm. If the sequence identity is above this threshold, shuffling is repeated. In case of repeated failure, individual amino acids are 'mutated' to produce a different amino acid sequence.", "Shuffle sequence identity threshold", false, true);
+    registerIntOption_("shuffle_decoy_ratio", "<int>", 1, "shuffle: target-decoy database size ratio. The resulting size between target and decoy databases is 1 to this integer value.", "Shuffle decoy ratio", false, true);
     setMinInt_("shuffle_decoy_ratio", 1);
 
     registerIntOption_("entrapment_ratio", "<int>", 0,
@@ -127,41 +127,41 @@ protected:
                        "shuffle is used); identical target peptides get the same entrapment peptide. "
                        "Entrapment proteins receive decoys like "
                        "targets do and are searched as targets; PSMs that only match entrapment proteins are false by construction, which lets "
-                       "EntrapmentEvaluator measure the false discovery proportion at a nominal FDR.", false);
+                       "EntrapmentEvaluator measure the false discovery proportion at a nominal FDR.", "Entrapment ratio", false);
     setMinInt_("entrapment_ratio", 0);
-    registerStringOption_("entrapment_string", "<string>", "ENTRAP_", "Prefix added to the accession of each entrapment protein.", false);
-    registerStringOption_("seed", "<int/'time')>", "1", "Random number seed (use 'time' for system time)", false, true);
+    registerStringOption_("entrapment_string", "<string>", "ENTRAP_", "Prefix added to the accession of each entrapment protein.", "Entrapment string", false);
+    registerStringOption_("seed", "<int/'time')>", "1", "Random number seed (use 'time' for system time)", "Seed", false, true);
 
     StringList all_enzymes;
     ProteaseDB::getInstance()->getAllNames(all_enzymes);
-    registerStringOption_("enzyme", "<enzyme>", "Trypsin", "Enzyme used for the digestion of the sample. Only applicable if parameter 'type' is 'protein'.",false);
+    registerStringOption_("enzyme", "<enzyme>", "Trypsin", "Enzyme used for the digestion of the sample. Only applicable if parameter 'type' is 'protein'.", "Enzyme",false);
     setValidStrings_("enzyme", all_enzymes);
 
     registerSubsection_("Decoy", "Decoy parameters section");
 
-    registerFlag_("keep_terminal_nucleotides", "Keep the first and last nucleotide when reversing or shuffling RNA. Terminal chain modifications are always retained.", false);
+    registerFlag_("keep_terminal_nucleotides", "Keep the first and last nucleotide when reversing or shuffling RNA. Terminal chain modifications are always retained.", "Keep terminal nucleotides", false);
     StringList all_rnases;
     RNaseDB::getInstance()->getAllNames(all_rnases);
     // Unspecific cleavage yields overlapping products, which cannot define a per-product decoy.
     std::erase(all_rnases, "unspecific cleavage");
-    registerStringOption_("rnase", "<enzyme>", "no cleavage", "RNase used for the digestion of the RNA. Only applicable if parameter 'type' is 'RNA'. Per-fragment reversal/shuffling (analogous to protein mode with an enzyme) is performed when an RNase other than 'no cleavage' is specified. Unspecific cleavage is not offered because its products overlap; a warning is issued if all products are single nucleotides and the decoy is unchanged.", false);
+    registerStringOption_("rnase", "<enzyme>", "no cleavage", "RNase used for the digestion of the RNA. Only applicable if parameter 'type' is 'RNA'. Per-fragment reversal/shuffling (analogous to protein mode with an enzyme) is performed when an RNase other than 'no cleavage' is specified. Unspecific cleavage is not offered because its products overlap; a warning is issued if all products are single nucleotides and the decoy is unchanged.", "RNase enzyme", false);
     setValidStrings_("rnase", all_rnases);
 
     // New options for neighbor peptide search
     registerTOPPSubsection_("NeighborSearch", "Parameters for neighbor peptide search ('in' holds the neighbor candidates)");
-    registerInputFile_("NeighborSearch:in_relevant_proteins", "<file>","", "These are the relevant proteins, for which we seek neighbors", false);
+    registerInputFile_("NeighborSearch:in_relevant_proteins", "<file>","", "These are the relevant proteins, for which we seek neighbors", "Relevant proteins", false);
     setValidFormats_("NeighborSearch:in_relevant_proteins", {"fasta"});
-    registerOutputFile_("NeighborSearch:out_neighbor", "<file>", "", "Output FASTA file with neighbors of relevant peptides (given in 'in_relevant_proteins').",false);
+    registerOutputFile_("NeighborSearch:out_neighbor", "<file>", "", "Output FASTA file with neighbors of relevant peptides (given in 'in_relevant_proteins').", "Neighbor output",false);
     registerOutputFile_("NeighborSearch:out_relevant", "<file>", "",
-                        "Output FASTA file with target+decoy of relevant peptides (given in 'in_relevant_proteins'). Required for downstream filtering of search results via IDFilter and subsequent FDR.", false);
-    registerIntOption_("NeighborSearch:missed_cleavages", "<int>", 0, "Number of missed cleavages for relevant and neighbor peptides.", false);
-    registerDoubleOption_("NeighborSearch:mz_bin_size", "<num>", 0.05,"Bin size for spectra m/z comparison (the original study suggests 0.05 Th for high-res and 1.0005079 Th for low-res spectra).", false);
-    registerDoubleOption_("NeighborSearch:pc_mass_tolerance", "<double>", 0.01, "Maximal precursor mass difference (in Da or ppm; see 'pc_mass_tolerance_unit') between neighbor and relevant peptide.", false);
-    registerStringOption_("NeighborSearch:pc_mass_tolerance_unit", "<choice>", "Da", "Is 'pc_mass_tolerance' in Da or ppm?", false);
+                        "Output FASTA file with target+decoy of relevant peptides (given in 'in_relevant_proteins'). Required for downstream filtering of search results via IDFilter and subsequent FDR.", "Relevant output", false);
+    registerIntOption_("NeighborSearch:missed_cleavages", "<int>", 0, "Number of missed cleavages for relevant and neighbor peptides.", "Missed cleavages", false);
+    registerDoubleOption_("NeighborSearch:mz_bin_size", "<num>", 0.05,"Bin size for spectra m/z comparison (the original study suggests 0.05 Th for high-res and 1.0005079 Th for low-res spectra).", "m/z bin size", false);
+    registerDoubleOption_("NeighborSearch:pc_mass_tolerance", "<double>", 0.01, "Maximal precursor mass difference (in Da or ppm; see 'pc_mass_tolerance_unit') between neighbor and relevant peptide.", "PC mass tolerance", false);
+    registerStringOption_("NeighborSearch:pc_mass_tolerance_unit", "<choice>", "Da", "Is 'pc_mass_tolerance' in Da or ppm?", "PC mass tolerance unit", false);
     setValidStrings_("NeighborSearch:pc_mass_tolerance_unit", {"Da", "ppm"});
-    registerIntOption_("NeighborSearch:min_peptide_length", "<int>", 5, "Minimum peptide length (relevant and neighbor peptides)", false);
+    registerIntOption_("NeighborSearch:min_peptide_length", "<int>", 5, "Minimum peptide length (relevant and neighbor peptides)", "Min peptide length", false);
     registerDoubleOption_("NeighborSearch:min_shared_ion_fraction", "<double>", 0.25,
-                          "Minimal required overlap 't_i' of b/y ions shared between neighbor candidate and a relevant peptide (t_i <= 2*B12/(B1+B2)). Higher values result in fewer neighbors.", false);
+                          "Minimal required overlap 't_i' of b/y ions shared between neighbor candidate and a relevant peptide (t_i <= 2*B12/(B1+B2)). Higher values result in fewer neighbors.", "Min shared ion fraction", false);
   }
 
 

@@ -153,22 +153,22 @@ public:
 protected:
   void registerOptionsAndFlags_() override
   {
-    registerInputFile_("in", "<file>", "", "input file ");
+    registerInputFile_("in", "<file>", "", "input file ", "Input file");
     setValidFormats_("in", ListUtils::create<std::string>("idXML"));
-    registerOutputFile_("out", "<file>", "", "output file ");
+    registerOutputFile_("out", "<file>", "", "output file ", "Output file");
     setValidFormats_("out", ListUtils::create<std::string>("idXML"));
-    registerOutputFile_("out_plot", "<file>", "", "txt file (if gnuplot is available, a corresponding PDF will be created as well.)", false);
+    registerOutputFile_("out_plot", "<file>", "", "txt file (if gnuplot is available, a corresponding PDF will be created as well.)", "Plot output", false);
     setValidFormats_("out_plot", ListUtils::create<std::string>("txt"));
 
-    registerFlag_("split_charge", "The search engine scores are split by charge if this flag is set. Thus, for each charge state a new model will be computed.");
-    registerFlag_("split_run", "If set, the PEPs of each MS run (spectra file) are estimated separately. By default, one model is fitted to all runs of the input file (per search engine).");
+    registerFlag_("split_charge", "The search engine scores are split by charge if this flag is set. Thus, for each charge state a new model will be computed.", "Split charge");
+    registerFlag_("split_run", "If set, the PEPs of each MS run (spectra file) are estimated separately. By default, one model is fitted to all runs of the input file (per search engine).", "Split run");
     registerStringOption_("fit_level", "<level>", "psm", "Fit the model to the PSMs ('psm'), or to the best PSM of each peptide ('peptide'; for protein inference that uses the best PSM per peptide, e.g. Epifany). "
-                          "Every PSM gets the PEP of the model at its score.", false);
+                          "Every PSM gets the PEP of the model at its score.", "Fit level", false);
     setValidStrings_("fit_level", ListUtils::create<std::string>("psm,peptide"));
-    registerFlag_("top_hits_only", "If set only the top hits of every PeptideIdentification will be used for fitting the mixture model without target/decoy information. (Target-decoy based estimates always use the top hits only.)");
-    registerDoubleOption_("fdr_for_targets_smaller", "<value>", 0.05, "Deprecated and ignored. Target and decoy hits are determined by their target/decoy annotation.", false, true);
-    registerFlag_("ignore_bad_data", "If set errors will be written but ignored. Useful for pipelines with many datasets where only a few are bad, but the pipeline should run through.");
-    registerFlag_("prob_correct", "If set scores will be calculated as '1 - ErrorProbabilities' and can be interpreted as probabilities for correct identifications.");
+    registerFlag_("top_hits_only", "If set only the top hits of every PeptideIdentification will be used for fitting the mixture model without target/decoy information. (Target-decoy based estimates always use the top hits only.)", "Top hits only");
+    registerDoubleOption_("fdr_for_targets_smaller", "<value>", 0.05, "Deprecated and ignored. Target and decoy hits are determined by their target/decoy annotation.", "Targets smaller than decoys", false, true);
+    registerFlag_("ignore_bad_data", "If set errors will be written but ignored. Useful for pipelines with many datasets where only a few are bad, but the pipeline should run through.", "Ignore bad data");
+    registerFlag_("prob_correct", "If set scores will be calculated as '1 - ErrorProbabilities' and can be interpreted as probabilities for correct identifications.", "Probability correct");
     registerSubsection_("fit_algorithm", "Algorithm parameter subsection");
     addEmptyLine_();
   }

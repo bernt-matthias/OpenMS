@@ -30,7 +30,7 @@ protected:
   /// Declares the single string option '-greeting'.
   void registerOptionsAndFlags_() override
   {
-    registerStringOption_("greeting", "<text>", "hello", "Text to print", false);
+    registerStringOption_("greeting", "<text>", "hello", "Text to print", "Greeting", false);
   }
 
   /// Prints the greeting and reports success.

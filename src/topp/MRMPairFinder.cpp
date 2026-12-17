@@ -95,24 +95,24 @@ public:
 protected:
   void registerOptionsAndFlags_() override
   {
-    registerInputFile_("in", "<file>", "", "Input featureXML file containing the features of the MRM experiment spectra.");
+    registerInputFile_("in", "<file>", "", "Input featureXML file containing the features of the MRM experiment spectra.", "Input file");
     setValidFormats_("in", ListUtils::create<std::string>("featureXML"));
 
-    registerInputFile_("pair_in", "<file>", "", "Pair-file in the format: prec-m/z-light prec-m/z-heavy frag-m/z-light frag-m/z-heavy rt");
+    registerInputFile_("pair_in", "<file>", "", "Pair-file in the format: prec-m/z-light prec-m/z-heavy frag-m/z-light frag-m/z-heavy rt", "Pair input");
     setValidFormats_("pair_in", ListUtils::create<std::string>("csv"));
 
-    registerOutputFile_("out", "<file>", "", "Output consensusXML file were the pairs of the features will be written to.");
+    registerOutputFile_("out", "<file>", "", "Output consensusXML file were the pairs of the features will be written to.", "Output file");
     setValidFormats_("out", ListUtils::create<std::string>("consensusXML"));
 
-    registerOutputFile_("feature_out", "<file>", "", "Output featureXML file, only written if given, skipped otherwise.", false);
+    registerOutputFile_("feature_out", "<file>", "", "Output featureXML file, only written if given, skipped otherwise.", "Feature output", false);
     setValidFormats_("feature_out", ListUtils::create<std::string>("featureXML"));
 
-    registerDoubleOption_("mass_tolerance", "<tolerance>", 0.01, "Precursor mass tolerance which is used for the pair finding and the matching of the given pair m/z values to the features.", false, true);
+    registerDoubleOption_("mass_tolerance", "<tolerance>", 0.01, "Precursor mass tolerance which is used for the pair finding and the matching of the given pair m/z values to the features.", "Mass tolerance", false, true);
     setMinFloat_("mass_tolerance", 0.0);
 
-    registerDoubleOption_("RT_tolerance", "<tolerance>", 200, "Maximal deviation in RT dimension in seconds a feature can have when comparing to the RT values given in the pair file.", false, true);
+    registerDoubleOption_("RT_tolerance", "<tolerance>", 200, "Maximal deviation in RT dimension in seconds a feature can have when comparing to the RT values given in the pair file.", "RT tolerance", false, true);
     setMinFloat_("RT_tolerance", 0.0);
-    registerDoubleOption_("RT_pair_tolerance", "<tolerance>", 5, "Maximal deviation in RT dimension in seconds the two partners of a pair is allowed to have.", false, true);
+    registerDoubleOption_("RT_pair_tolerance", "<tolerance>", 5, "Maximal deviation in RT dimension in seconds the two partners of a pair is allowed to have.", "RT pair tolerance", false, true);
     setMinFloat_("RT_pair_tolerance", 0.0);
   }
 

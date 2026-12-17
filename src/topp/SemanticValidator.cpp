@@ -60,13 +60,13 @@ protected:
 
   void registerOptionsAndFlags_() override
   {
-    registerInputFile_("in", "<file>", "", "Input file (any xml file)");
+    registerInputFile_("in", "<file>", "", "Input file (any xml file)", "Input file");
     setValidFormats_("in", ListUtils::create<std::string>("analysisXML,mzML,traML,mzid,mzData,xml"));
 
-    registerInputFile_("mapping_file", "<file>", "", "Mapping file which is used to semantically validate the given XML file against this mapping file (see 'share/OpenMS/MAPPING' for templates).");
+    registerInputFile_("mapping_file", "<file>", "", "Mapping file which is used to semantically validate the given XML file against this mapping file (see 'share/OpenMS/MAPPING' for templates).", "Mapping file");
     setValidFormats_("mapping_file", ListUtils::create<std::string>("xml"));
 
-    registerInputFileList_("cv", "<files>", ListUtils::create<std::string>(""), "Controlled Vocabulary files containg the CV terms (if left empty, a set of default files are used)", false);
+    registerInputFileList_("cv", "<files>", ListUtils::create<std::string>(""), "Controlled Vocabulary files containg the CV terms (if left empty, a set of default files are used)", "CV", false);
     setValidFormats_("cv", ListUtils::create<std::string>("obo"));
   }
 

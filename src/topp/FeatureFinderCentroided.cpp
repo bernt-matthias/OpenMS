@@ -138,22 +138,22 @@ protected:
 
   void registerOptionsAndFlags_() override
   {
-    registerInputFile_("in", "<file>", "", "input file");
+    registerInputFile_("in", "<file>", "", "input file", "Input file");
     setValidFormats_("in", {"mzML",
 #ifdef WITH_THERMO_RAW
       "raw",
 #endif
     });
-    registerOutputFile_("out", "<file>", "", "output file");
+    registerOutputFile_("out", "<file>", "", "output file", "Output file");
     setValidFormats_("out", ListUtils::create<std::string>("featureXML"));
-    registerInputFile_("seeds", "<file>", "", "User specified seed list", false);
+    registerInputFile_("seeds", "<file>", "", "User specified seed list", "Seed list", false);
     setValidFormats_("seeds", ListUtils::create<std::string>("featureXML"));
 
     addEmptyLine_();
     registerStringOption_("faims_merge_features", "<true/false>", "true",
       "For FAIMS data with multiple compensation voltages: Merge features representing the same analyte "
       "detected at different CV values into a single feature. Only features with DIFFERENT FAIMS CV values "
-      "are merged (same CV = different analytes). Has no effect on non-FAIMS data.", false);
+      "are merged (same CV = different analytes). Has no effect on non-FAIMS data.", "FAIMS merge features", false);
     setValidStrings_("faims_merge_features", {"true", "false"});
 
     addEmptyLine_();

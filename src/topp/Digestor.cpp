@@ -79,32 +79,32 @@ public:
 protected:
   void registerOptionsAndFlags_() override
   {
-    registerInputFile_("in", "<file>", "", "input file");
+    registerInputFile_("in", "<file>", "", "input file", "Input file");
     setValidFormats_("in", {"fasta"});
-    registerOutputFile_("out", "<file>", "", "Output file (peptides)");
+    registerOutputFile_("out", "<file>", "", "Output file (peptides)", "Output file");
     setValidFormats_("out", {"idXML", "fasta"});
-    registerStringOption_("out_type", "<type>", "", "Set this if you cannot control the filename of 'out', e.g., in TOPPAS.", false);
+    registerStringOption_("out_type", "<type>", "", "Set this if you cannot control the filename of 'out', e.g., in TOPPAS.", "Output type", false);
     setValidStrings_("out_type", {"idXML", "fasta"});
 
-    registerIntOption_("missed_cleavages", "<number>", 1, "The number of allowed missed cleavages", false);
+    registerIntOption_("missed_cleavages", "<number>", 1, "The number of allowed missed cleavages", "Missed cleavages", false);
     setMinInt_("missed_cleavages", 0);
-    registerIntOption_("min_length", "<number>", 6, "Minimum length of peptide", false);
-    registerIntOption_("max_length", "<number>", 40, "Maximum length of peptide", false);
+    registerIntOption_("min_length", "<number>", 6, "Minimum length of peptide", "Min length", false);
+    registerIntOption_("max_length", "<number>", 40, "Maximum length of peptide", "Max length", false);
     vector<std::string> all_enzymes;
     ProteaseDB::getInstance()->getAllNames(all_enzymes);
-    registerStringOption_("enzyme", "<string>", "Trypsin", "The type of digestion enzyme", false);
+    registerStringOption_("enzyme", "<string>", "Trypsin", "The type of digestion enzyme", "Enzyme", false);
     setValidStrings_("enzyme", all_enzymes);
-    registerStringOption_("motif", "<sequence>", "", "Only report peptides that contain this amino acid sequence (one-letter codes, e.g. 'C' for cysteine-containing peptides). Empty: report all peptides.", false);
+    registerStringOption_("motif", "<sequence>", "", "Only report peptides that contain this amino acid sequence (one-letter codes, e.g. 'C' for cysteine-containing peptides). Empty: report all peptides.", "Sequence motif", false);
 
     registerTOPPSubsection_("FASTA", "Options for FASTA output files");
-    registerStringOption_("FASTA:ID", "<option>", "parent", "Identifier to use for each peptide: copy from parent protein (parent); a consecutive number (number); parent ID + consecutive number (both)", false);
+    registerStringOption_("FASTA:ID", "<option>", "parent", "Identifier to use for each peptide: copy from parent protein (parent); a consecutive number (number); parent ID + consecutive number (both)", "FASTA ID", false);
     setValidStrings_("FASTA:ID", {"parent", "number", "both"});
-    registerStringOption_("FASTA:description", "<option>", "remove", "Keep or remove the (possibly lengthy) FASTA header description. Keeping it can increase resulting FASTA file significantly.", false);
+    registerStringOption_("FASTA:description", "<option>", "remove", "Keep or remove the (possibly lengthy) FASTA header description. Keeping it can increase resulting FASTA file significantly.", "FASTA description", false);
     setValidStrings_("FASTA:description", {"remove", "keep"});
 
     registerFlag_("replace_ambiguous",
                   "Replace ambiguous amino acids with a random unambiguous amino acid. This is useful for generating an output file that "
-                  "mimics a search engine result (since they usually do not contain ambiguous amino acids).",
+                  "mimics a search engine result (since they usually do not contain ambiguous amino acids).", "Replace ambiguous",
                   false);
   }
 

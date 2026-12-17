@@ -59,9 +59,9 @@ protected:
 
   void registerOptionsAndFlags_() override
   {
-    registerInputFile_("in", "<file>", "", "Input file");
+    registerInputFile_("in", "<file>", "", "Input file", "Input file");
     setValidFormats_("in", ListUtils::create<std::string>("idXML,idparquet"));
-    registerOutputFile_("out", "<file>", "", "Output file");
+    registerOutputFile_("out", "<file>", "", "Output file", "Output file");
     setValidFormats_("out", ListUtils::create<std::string>("idXML,idparquet"));
     registerFullParam_(switcher_.getParameters());
   }

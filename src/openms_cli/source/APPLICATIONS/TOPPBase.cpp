@@ -449,21 +449,21 @@ namespace OpenMS
       addText_("Common TOPP options:");
     else
       addText_("Common UTIL options:");
-    registerStringOption_("ini", "<file>", "", "Use the given TOPP INI file", false);
-    registerStringOption_("log", "<file>", "", "Name of log file (created only when specified)", false, true);
-    registerIntOption_("debug", "<n>", 0, "Sets the debug level", false, true);
-    registerIntOption_("threads", "<n>", 1, "Sets the number of threads allowed to be used by the TOPP tool (0 = all available cores)", false);
-    registerStringOption_("write_ini", "<file>", "", "Writes the default configuration file", false);
-    registerStringOption_("write_ctd", "<out_dir>", "", "Writes the common tool description file(s) (Toolname(s).ctd) to <out_dir>", false, true);
-    registerStringOption_("write_nested_cwl", "<out_dir>", "", "Writes the Common Workflow Language file(s) (Toolname(s).cwl) to <out_dir>", false, true);
-    registerStringOption_("write_cwl", "<out_dir>", "", "Writes the Common Workflow Language file(s) (Toolname(s).cwl) to <out_dir>, but enforce a flat parameter hierarchy", false, true);
-    registerStringOption_("write_nested_json", "<out_dir>", "", "Writes the default configuration file", false, true);
-    registerStringOption_("write_json", "<out_dir>", "", "Writes the default configuration file, but compatible to the flat hierarchy", false, true);
-    registerFlag_("no_progress", "Disables progress logging to command line", true);
-    registerFlag_("force", "Overrides tool-specific checks", true);
-    registerFlag_("test", "Enables the test mode (needed for internal use only)", true);
-    registerFlag_("-help", "Shows options");
-    registerFlag_("-helphelp", "Shows all options (including advanced)", false);
+    registerStringOption_("ini", "<file>", "", "Use the given TOPP INI file", "INI file", false);
+    registerStringOption_("log", "<file>", "", "Name of log file (created only when specified)", "Log file", false, true);
+    registerIntOption_("debug", "<n>", 0, "Sets the debug level", "Debug", false, true);
+    registerIntOption_("threads", "<n>", 1, "Sets the number of threads allowed to be used by the TOPP tool (0 = all available cores)", "Threads", false);
+    registerStringOption_("write_ini", "<file>", "", "Writes the default configuration file", "Write INI", false);
+    registerStringOption_("write_ctd", "<out_dir>", "", "Writes the common tool description file(s) (Toolname(s).ctd) to <out_dir>", "Write CTD", false, true);
+    registerStringOption_("write_nested_cwl", "<out_dir>", "", "Writes the Common Workflow Language file(s) (Toolname(s).cwl) to <out_dir>", "Write nested CWL", false, true);
+    registerStringOption_("write_cwl", "<out_dir>", "", "Writes the Common Workflow Language file(s) (Toolname(s).cwl) to <out_dir>, but enforce a flat parameter hierarchy", "Write CWL", false, true);
+    registerStringOption_("write_nested_json", "<out_dir>", "", "Writes the default configuration file", "Write nested JSON", false, true);
+    registerStringOption_("write_json", "<out_dir>", "", "Writes the default configuration file, but compatible to the flat hierarchy", "Write JSON", false, true);
+    registerFlag_("no_progress", "Disables progress logging to command line", "No progress", true);
+    registerFlag_("force", "Overrides tool-specific checks", "Force", true);
+    registerFlag_("test", "Enables the test mode (needed for internal use only)", "Test", true);
+    registerFlag_("-help", "Shows options", "Help");
+    registerFlag_("-helphelp", "Shows all options (including advanced)", "Help help", false);
 
     // The parser logs debug messages; keep them out of the console until '-debug' is known,
     // even if an earlier tool in this process enabled debug output.
@@ -1202,7 +1202,7 @@ namespace OpenMS
         (entry.valid_strings.size() == 2) &&
         (entry.valid_strings[0] == "true") && (entry.valid_strings[1] == "false"))
     {
-      return ParameterInformation(name, ParameterInformation::FLAG, "", "", entry.description, false, advanced);
+      return ParameterInformation(name, ParameterInformation::FLAG, "", "", entry.description, entry.short_description, false, advanced);
     }
 
     const bool input_file = entry.tags.count(TAG_INPUT_FILE);
@@ -1256,7 +1256,7 @@ namespace OpenMS
       break;
     }
     bool required = entry.tags.count("required");
-    ParameterInformation param(name, type, argument, entry.value, entry.description, required, advanced);
+    ParameterInformation param(name, type, argument, entry.value, entry.description, entry.short_description, required, advanced);
     param.valid_strings = ListUtils::toStringList<std::string>(entry.valid_strings);
     // here, we rely on the fact that defaults (meaning "not set") are the same for both:
     param.min_int = entry.min_int;
@@ -1342,11 +1342,11 @@ namespace OpenMS
     parameters_.insert(parameters_.end(), parameter_information.begin(), parameter_information.end());
   }
 
-  void TOPPBase::registerStringOption_(const std::string& name, const std::string& argument, const std::string& default_value, const std::string& description, bool required, bool advanced)
+  void TOPPBase::registerStringOption_(const std::string& name, const std::string& argument, const std::string& default_value, const std::string& description, "String name", bool required, bool advanced)
   {
     if (required && !default_value.empty())
       throw InvalidValue(__FILE__, __LINE__, OPENMS_PRETTY_FUNCTION, "Registering a required StringOption param (" + name + ") with a non-empty default is forbidden!", default_value);
-    parameters_.emplace_back(name, ParameterInformation::STRING, argument, default_value, description, required, advanced);
+    parameters_.emplace_back(name, ParameterInformation::STRING, argument, default_value, description, short_description, required, advanced);
   }
 
   ParameterInformation& TOPPBase::getParameterByName_(const std::string& name)
@@ -1543,7 +1543,7 @@ namespace OpenMS
     p.max_float = max;
   }
 
-  void TOPPBase::registerInputFile_(const std::string& name, const std::string& argument, const std::string& default_value, const std::string& description, bool required, bool advanced, const StringList& tags)
+  void TOPPBase::registerInputFile_(const std::string& name, const std::string& argument, const std::string& default_value, const std::string& description, "String name", bool required, bool advanced, const StringList& tags)
   {
     int count_conflicting_tags = (ListUtils::contains(tags, "skipexists") + ListUtils::contains(tags, "is_executable"));
     if (count_conflicting_tags >= 2)
@@ -1552,56 +1552,56 @@ namespace OpenMS
     }
     if (required && !default_value.empty() && count_conflicting_tags == 0)
       throw InvalidValue(__FILE__, __LINE__, OPENMS_PRETTY_FUNCTION, "Registering a required InputFile param (" + name + ") with a non-empty default is forbidden!", default_value);
-    parameters_.emplace_back(name, ParameterInformation::INPUT_FILE, argument, default_value, description, required, advanced, tags);
+    parameters_.emplace_back(name, ParameterInformation::INPUT_FILE, argument, default_value, description, short_description, required, advanced, tags);
   }
 
-  void TOPPBase::registerOutputFile_(const std::string& name, const std::string& argument, const std::string& default_value, const std::string& description, bool required, bool advanced)
+  void TOPPBase::registerOutputFile_(const std::string& name, const std::string& argument, const std::string& default_value, const std::string& description, "String name", bool required, bool advanced)
   {
     if (required && !default_value.empty())
       throw InvalidValue(__FILE__, __LINE__, OPENMS_PRETTY_FUNCTION, "Registering a required OutputFile param (" + name + ") with a non-empty default is forbidden!", default_value);
-    parameters_.emplace_back(name, ParameterInformation::OUTPUT_FILE, argument, default_value, description, required, advanced);
+    parameters_.emplace_back(name, ParameterInformation::OUTPUT_FILE, argument, default_value, description, short_description, required, advanced);
   }
 
-  void TOPPBase::registerOutputPrefix_(const std::string& name, const std::string& argument, const std::string& default_value, const std::string& description, bool required, bool advanced)
+  void TOPPBase::registerOutputPrefix_(const std::string& name, const std::string& argument, const std::string& default_value, const std::string& description, "String name", bool required, bool advanced)
   {
     if (required && !default_value.empty())
       throw InvalidValue(__FILE__, __LINE__, OPENMS_PRETTY_FUNCTION, "Registering a required OutputPrefix param (" + name + ") with a non-empty default is forbidden!", default_value);
-    parameters_.emplace_back(name, ParameterInformation::OUTPUT_PREFIX, argument, default_value, description, required, advanced);
+    parameters_.emplace_back(name, ParameterInformation::OUTPUT_PREFIX, argument, default_value, description, short_description, required, advanced);
   }
   
-  void TOPPBase::registerOutputDir_(const std::string& name, const std::string& argument, const std::string& default_value, const std::string& description, bool required, bool advanced)
+  void TOPPBase::registerOutputDir_(const std::string& name, const std::string& argument, const std::string& default_value, const std::string& description, "String name", bool required, bool advanced)
   {
     if (required && !default_value.empty())
       throw InvalidValue(__FILE__, __LINE__, OPENMS_PRETTY_FUNCTION, "Registering a required OutputDir param (" + name + ") with a non-empty default is forbidden!", default_value);
-    parameters_.emplace_back(name, ParameterInformation::OUTPUT_DIR, argument, default_value, description, required, advanced);
+    parameters_.emplace_back(name, ParameterInformation::OUTPUT_DIR, argument, default_value, description, short_description, required, advanced);
   }
 
-  void TOPPBase::registerDoubleOption_(const std::string& name, const std::string& argument, double default_value, const std::string& description, bool required, bool advanced)
+  void TOPPBase::registerDoubleOption_(const std::string& name, const std::string& argument, double default_value, const std::string& description, "String name", bool required, bool advanced)
   {
     if (required)
     {
       throw InvalidValue(__FILE__, __LINE__, OPENMS_PRETTY_FUNCTION, "Registering a double param (" + name + ") as 'required' is forbidden (there is no value to indicate it is missing)!",StringUtils::toStr(default_value));
     }
-    parameters_.emplace_back(name, ParameterInformation::DOUBLE, argument, default_value, description, required, advanced);
+    parameters_.emplace_back(name, ParameterInformation::DOUBLE, argument, default_value, description, short_description, required, advanced);
   }
 
-  void TOPPBase::registerIntOption_(const std::string& name, const std::string& argument, Int default_value, const std::string& description, bool required, bool advanced)
+  void TOPPBase::registerIntOption_(const std::string& name, const std::string& argument, Int default_value, const std::string& description, "String name", bool required, bool advanced)
   {
     if (required)
     {
       throw InvalidValue(__FILE__, __LINE__, OPENMS_PRETTY_FUNCTION, "Registering an Int param (" + name + ") as 'required' is forbidden (there is no value to indicate it is missing)!",StringUtils::toStr(default_value));
     }
-    parameters_.emplace_back(name, ParameterInformation::INT, argument, default_value, description, required, advanced);
+    parameters_.emplace_back(name, ParameterInformation::INT, argument, default_value, description, short_description, required, advanced);
   }
 
-  void TOPPBase::registerOutputFileList_(const std::string& name, const std::string& argument, const StringList& default_value, const std::string& description, bool required, bool advanced)
+  void TOPPBase::registerOutputFileList_(const std::string& name, const std::string& argument, const StringList& default_value, const std::string& description, "String name", bool required, bool advanced)
   {
     if (required && !default_value.empty())
       throw InvalidValue(__FILE__, __LINE__, OPENMS_PRETTY_FUNCTION, "Registering a required OutputFileList param (" + name + ") with a non-empty default is forbidden!", ListUtils::concatenate(default_value, ","));
-    parameters_.emplace_back(name, ParameterInformation::OUTPUT_FILE_LIST, argument, ListUtils::create<std::string>(default_value), description, required, advanced);
+    parameters_.emplace_back(name, ParameterInformation::OUTPUT_FILE_LIST, argument, ListUtils::create<std::string>(default_value), description, short_description, required, advanced);
   }
 
-  void TOPPBase::registerInputFileList_(const std::string& name, const std::string& argument, const StringList& default_value, const std::string& description, bool required, bool advanced, const StringList& tags)
+  void TOPPBase::registerInputFileList_(const std::string& name, const std::string& argument, const StringList& default_value, const std::string& description, "String name", bool required, bool advanced, const StringList& tags)
   {
     int count_conflicting_tags = (ListUtils::contains(tags, "skipexists") + ListUtils::contains(tags, "is_executable"));
     if (count_conflicting_tags >= 2)
@@ -1610,47 +1610,47 @@ namespace OpenMS
     }
     if (required && !default_value.empty() && count_conflicting_tags == 0)
       throw InvalidValue(__FILE__, __LINE__, OPENMS_PRETTY_FUNCTION, "Registering a required InputFileList param (" + name + ") with a non-empty default is forbidden!", ListUtils::concatenate(default_value, ","));
-    parameters_.emplace_back(name, ParameterInformation::INPUT_FILE_LIST, argument, ListUtils::create<std::string>(default_value), description, required, advanced, tags);
+    parameters_.emplace_back(name, ParameterInformation::INPUT_FILE_LIST, argument, ListUtils::create<std::string>(default_value), description, short_description, required, advanced, tags);
   }
 
-  void TOPPBase::registerStringList_(const std::string& name, const std::string& argument, const StringList& default_value, const std::string& description, bool required, bool advanced)
+  void TOPPBase::registerStringList_(const std::string& name, const std::string& argument, const StringList& default_value, const std::string& description, "String name", bool required, bool advanced)
   {
     if (required && !default_value.empty())
       throw InvalidValue(__FILE__, __LINE__, OPENMS_PRETTY_FUNCTION, "Registering a required StringList param (" + name + ") with a non-empty default is forbidden!", ListUtils::concatenate(default_value, ","));
-    parameters_.emplace_back(name, ParameterInformation::STRINGLIST, argument, ListUtils::create<std::string>(default_value), description, required, advanced);
+    parameters_.emplace_back(name, ParameterInformation::STRINGLIST, argument, ListUtils::create<std::string>(default_value), description, short_description, required, advanced);
   }
 
-  void TOPPBase::registerIntList_(const std::string& name, const std::string& argument, const IntList& default_value, const std::string& description, bool required, bool advanced)
+  void TOPPBase::registerIntList_(const std::string& name, const std::string& argument, const IntList& default_value, const std::string& description, "String name", bool required, bool advanced)
   {
     stringstream ss;
     ss << default_value;
     if (required && !default_value.empty())
       throw InvalidValue(__FILE__, __LINE__, OPENMS_PRETTY_FUNCTION, "Registering a required IntList param (" + name + ") with a non-empty default is forbidden!",ss.str());
-    parameters_.emplace_back(name, ParameterInformation::INTLIST, argument, default_value, description, required, advanced);
+    parameters_.emplace_back(name, ParameterInformation::INTLIST, argument, default_value, description, short_description, required, advanced);
   }
 
-  void TOPPBase::registerDoubleList_(const std::string& name, const std::string& argument, const DoubleList& default_value, const std::string& description, bool required, bool advanced)
+  void TOPPBase::registerDoubleList_(const std::string& name, const std::string& argument, const DoubleList& default_value, const std::string& description, "String name", bool required, bool advanced)
   {
     stringstream ss;
     ss << default_value;
     if (required && !default_value.empty())
       throw InvalidValue(__FILE__, __LINE__, OPENMS_PRETTY_FUNCTION, "Registering a required DoubleList param (" + name + ") with a non-empty default is forbidden!",ss.str());
-    parameters_.emplace_back(name, ParameterInformation::DOUBLELIST, argument, default_value, description, required, advanced);
+    parameters_.emplace_back(name, ParameterInformation::DOUBLELIST, argument, default_value, description, short_description, required, advanced);
   }
 
-  void TOPPBase::registerFlag_(const std::string& name, const std::string& description, bool advanced)
+  void TOPPBase::registerFlag_(const std::string& name, const std::string& description, "String name", bool advanced)
   {
-    parameters_.emplace_back(name, ParameterInformation::FLAG, "", "", description, false, advanced);
+    parameters_.emplace_back(name, ParameterInformation::FLAG, "", "", description, short_description, false, advanced);
   }
 
   void TOPPBase::addEmptyLine_()
   {
-    parameters_.emplace_back("", ParameterInformation::NEWLINE, "", "", "", false, false);
+    parameters_.emplace_back("", ParameterInformation::NEWLINE, "", "", "", "", false, false);
   }
 
   void TOPPBase::addText_(const std::string& text)
   {
-    parameters_.emplace_back("", ParameterInformation::TEXT, "", "", text, false, false);
+    parameters_.emplace_back("", ParameterInformation::TEXT, "", "", text, "", false, false);
   }
 
   const ParameterInformation& TOPPBase::findEntry_(const std::string& name) const
@@ -2558,6 +2558,10 @@ namespace OpenMS
       default:
         break;
       }
+      if (!it->short_description.empty())
+      {
+        tmp.setShortDescription(name, it->short_description);
+      }
     }
 
     //subsections intrinsic to TOPP tool (i.e. a command line param with a ':')
@@ -2568,6 +2572,7 @@ namespace OpenMS
 
     // set tool version
     tmp.setValue(tool_name_ + ":version", version_, "Version of the tool that generated this parameters file.", {"advanced"});
+    tmp.setShortDescription(tool_name_ + ":version", "Version");
 
     // Descriptions
     tmp.setSectionDescription(tool_name_, tool_description_);

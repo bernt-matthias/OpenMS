@@ -81,23 +81,23 @@ public:
 protected:
   void registerOptionsAndFlags_() override
   {
-    registerInputFile_("in", "<file>", "", "Input file (mzML or Bruker .d)");
+    registerInputFile_("in", "<file>", "", "Input file (mzML or Bruker .d)", "Input file");
     setValidFormats_("in", { "mzML",
 #ifdef WITH_OPENTIMS
       "d",
 #endif
     });
 
-    registerOutputFile_("out", "<file>", "", "Output mzML file");
+    registerOutputFile_("out", "<file>", "", "Output mzML file", "Output file");
     setValidFormats_("out", { "mzML" });
 
     registerStringOption_("processOption", "<name>", "inmemory",
-                          "Whether to load all data and process them in-memory or process on-the-fly (lowmemory) without loading the whole file into memory first",
+                          "Whether to load all data and process them in-memory or process on-the-fly (lowmemory) without loading the whole file into memory first", "Process option",
                           false, true);
     setValidStrings_("processOption", { "inmemory", "lowmemory" } );
 
     registerStringOption_("method", "<name>", "mobilogram",
-                          "Method to pick peaks in IM dimension", false, true);
+                          "Method to pick peaks in IM dimension", "Peak picking method", false, true);
     setValidStrings_("method", { "mobilogram", "cluster", "traces" } );
 
     addEmptyLine_();
@@ -106,11 +106,11 @@ protected:
 #ifdef WITH_OPENTIMS
     registerTOPPSubsection_("bruker", "Options for reading Bruker TimsTOF .d files (requires WITH_OPENTIMS)");
     registerStringOption_("bruker:export_mode", "<mode>", "frame", "Export mode: 'auto' detects DDA/DIA acquisition type, "
-      "'frame' returns raw 4D frames without signal processing.", false, true);
+      "'frame' returns raw 4D frames without signal processing.", "Export mode", false, true);
     setValidStrings_("bruker:export_mode", {"auto", "frame"});
-    registerDoubleOption_("bruker:calibration_tolerance", "<float>", 0.0, "m/z recalibration tolerance (0 = library default)", false, true);
+    registerDoubleOption_("bruker:calibration_tolerance", "<float>", 0.0, "m/z recalibration tolerance (0 = library default)", "Calibration tolerance", false, true);
     setMinFloat_("bruker:calibration_tolerance", 0.0);
-    registerStringOption_("bruker:calibrate", "<toggle>", "false", "Enable m/z recalibration (may fail on some datasets)", false, true);
+    registerStringOption_("bruker:calibrate", "<toggle>", "false", "Enable m/z recalibration (may fail on some datasets)", "Calibrate", false, true);
     setValidStrings_("bruker:calibrate", {"true", "false"});
     registerIntOption_("bruker:calibration_state", "<id>", -1,
       "Calibration state of calibration.sqlite in the .d directory, a recalibration by timsControl (online lock mass) "
@@ -118,81 +118,81 @@ protected:
       "(as the Bruker SDK), 0 = the acquisition calibration, N > 0 = the state with CalibrationState Id N (the log lists "
       "the states of a run). Applies to the m/z and 1/K0 of the peaks, also of TSF data; the m/z of DDA-PASEF "
       "precursors follow it, except for an online lock mass state (their isolation windows and TSF precursors keep "
-      "their stored values).", false, true);
+      "their stored values).", "Calibration state", false, true);
     setMinInt_("bruker:calibration_state", -1);
     registerDoubleOption_("bruker:ms1_centroid_mz_ppm", "<float>", 10.0,
       "MS1 m/z linking tolerance in ppm. HillBased default 10 ppm tuned for "
       "detector-centroided TIMS-PASEF MS1; Greedy2D additionally requires "
-      "ms1_centroid_im_pct > 0. Set to 0 to disable MS1 centroiding.",
+      "ms1_centroid_im_pct > 0. Set to 0 to disable MS1 centroiding.", "MS1 centroid m/z ppm",
       false, true);
     setMinFloat_("bruker:ms1_centroid_mz_ppm", 0.0);
     registerDoubleOption_("bruker:ms1_centroid_im_pct", "<float>", 0.0,
       "MS1 frame IM-centroiding ion mobility tolerance in percent. Both this and ms1_centroid_mz_ppm "
-      "must be > 0 to enable. Suggested value: 3.0.", false, true);
+      "must be > 0 to enable. Suggested value: 3.0.", "MS1 centroid IM percentile", false, true);
     setMinFloat_("bruker:ms1_centroid_im_pct", 0.0);
     registerIntOption_("bruker:dia_ms2_n_neighbors", "<int>", 0,
       "DIA MS2 frame aggregation: 0 = raw per-frame export, 1 = 3-frame sum, 2 = 5-frame sum. "
-      "Switches the entire DIA-MS2 export pipeline regardless of ms2_centroid_algo.",
+      "Switches the entire DIA-MS2 export pipeline regardless of ms2_centroid_algo.", "DIA MS2 neighbor count",
       false, true);
     setMinInt_("bruker:dia_ms2_n_neighbors", 0);
     registerIntOption_("bruker:dia_ms2_min_support", "<int>", 1,
       "DIA MS2 denoising: minimum occupied neighbor cells in a 3x3 (m/z x IM) grid to keep a point "
       "(center cell excluded from count). Applied after frame aggregation. Only effective when "
       "dia_ms2_n_neighbors > 0. Set to 0 to disable denoising (useful for pure centroiding "
-      "without noise filtering).", false, true);
+      "without noise filtering).", "DIA MS2 min support", false, true);
     setMinInt_("bruker:dia_ms2_min_support", 0);
     registerStringOption_("bruker:dia_ms2_centroid", "<toggle>", "false",
       "Apply 2D Gaussian smoothing + local maxima peak picking to the denoised DIA MS2 grid. "
-      "Produces IM_CENTROIDED spectra with sub-bin (m/z, IM) precision. Only effective when dia_ms2_n_neighbors > 0.", false, true);
+      "Produces IM_CENTROIDED spectra with sub-bin (m/z, IM) precision. Only effective when dia_ms2_n_neighbors > 0.", "DIA MS2 centroid", false, true);
     setValidStrings_("bruker:dia_ms2_centroid", {"true", "false"});
 
     // Hill-based centroiding (IM-axis trace linking + valley splitting).
     registerStringOption_("bruker:ms1_centroid_algo", "<algo>", "off",
       "MS1 centroiding algorithm. 'off' = no IM-axis centroiding. 'greedy2d' = legacy 2D box "
-      "clustering using ms1_centroid_mz_ppm/pct. 'hillbased' = IM-axis hill detection.",
+      "clustering using ms1_centroid_mz_ppm/pct. 'hillbased' = IM-axis hill detection.", "MS1 centroid algorithm",
       false, true);
     setValidStrings_("bruker:ms1_centroid_algo", {"off", "greedy2d", "hillbased"});
     registerStringOption_("bruker:ms2_centroid_algo", "<algo>", "off",
-      "MS2 centroiding algorithm. Takes precedence over dia_ms2_centroid.",
+      "MS2 centroiding algorithm. Takes precedence over dia_ms2_centroid.", "MS2 centroid algorithm",
       false, true);
     setValidStrings_("bruker:ms2_centroid_algo", {"off", "greedy2d", "hillbased"});
     registerDoubleOption_("bruker:ms2_centroid_mz_ppm", "<float>", 20.0,
       "HillBased MS2 m/z linking tolerance in ppm. Default 20.0 is DIA-PASEF-tuned. "
-      "Set to 0 to refuse to run HillBased MS2 (the algo helper falls back to Off).",
+      "Set to 0 to refuse to run HillBased MS2 (the algo helper falls back to Off).", "MS2 centroid m/z ppm",
       false, true);
     setMinFloat_("bruker:ms2_centroid_mz_ppm", 0.0);
     registerDoubleOption_("bruker:centroid_valley_factor", "<float>", 1.3,
-      "HillBased: hill valley factor (hvf). Smaller = more aggressive splitting.",
+      "HillBased: hill valley factor (hvf). Smaller = more aggressive splitting.", "Centroid valley factor",
       false, true);
     setMinFloat_("bruker:centroid_valley_factor", 1.0);
     registerIntOption_("bruker:ms1_centroid_min_hill_length", "<int>", 1,
-      "HillBased MS1: minimum number of IM scans a hill must span. Default 1 keeps single-IM-scan ions.",
+      "HillBased MS1: minimum number of IM scans a hill must span. Default 1 keeps single-IM-scan ions.", "MS1 min hill length",
       false, true);
     setMinInt_("bruker:ms1_centroid_min_hill_length", 1);
     registerIntOption_("bruker:ms2_centroid_min_hill_length", "<int>", 2,
       "HillBased MS2: minimum number of IM scans a hill must span. Default 2 is "
       "DIA-PASEF-tuned. DDA-PASEF users should override to 1 (most DDA fragments "
-      "are seen in only one IM scan; min=2 drops ~93% of DDA peaks).",
+      "are seen in only one IM scan; min=2 drops ~93% of DDA peaks).", "MS2 min hill length",
       false, true);
     setMinInt_("bruker:ms2_centroid_min_hill_length", 1);
     registerIntOption_("bruker:centroid_max_scan_gap", "<int>", 0,
-      "HillBased: max consecutive empty IM scans a hill may bridge (0 = strict).",
+      "HillBased: max consecutive empty IM scans a hill may bridge (0 = strict).", "Centroid max scan gap",
       false, true);
     setMinInt_("bruker:centroid_max_scan_gap", 0);
     registerStringOption_("bruker:isotopic_prefilter", "<toggle>", "false",
       "MS1 + DIA-MS2 isotopic-partner prefilter applied after aggregation (or after raw "
       "extraction), before the centroider. Drops peaks lacking an isotopic partner at "
       "m/z ± C13C12_MASSDIFF / q (q in {1..5}) within ± isotopic_prefilter_tol_ppm AND "
-      "|Δscan_id| <= 1. Not applied to DDA-MS2.",
+      "|Δscan_id| <= 1. Not applied to DDA-MS2.", "Isotopic prefilter",
       false, true);
     setValidStrings_("bruker:isotopic_prefilter", {"true", "false"});
     registerDoubleOption_("bruker:isotopic_prefilter_tol_ppm", "<float>", 50.0,
-      "ppm tolerance for isotopic-partner matching by the prefilter.",
+      "ppm tolerance for isotopic-partner matching by the prefilter.", "Isotopic prefilter tolerance ppm",
       false, true);
     setMinFloat_("bruker:isotopic_prefilter_tol_ppm", 0.0);
 
     registerStringOption_("bruker:expose_hill_bounds", "<toggle>", "false",
-      "HillBased: attach hill bounding-box arrays per centroided spectrum for visual QC.",
+      "HillBased: attach hill bounding-box arrays per centroided spectrum for visual QC.", "Expose hill bounds",
       false, true);
     setValidStrings_("bruker:expose_hill_bounds", {"true", "false"});
 #endif

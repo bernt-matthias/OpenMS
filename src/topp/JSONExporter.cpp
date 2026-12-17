@@ -56,9 +56,9 @@ class JSONExporter: public TOPPBase
   protected:
   void registerOptionsAndFlags_() override
   {
-    registerInputFile_("in", "<file>", "", "Input file");
+    registerInputFile_("in", "<file>", "", "Input file", "Input file");
     setValidFormats_("in", {"oms"});
-    registerOutputFile_("out", "<file>", "", "Output file");
+    registerOutputFile_("out", "<file>", "", "Output file", "Output file");
     setValidFormats_("out", {"json"});
   }
 

@@ -142,7 +142,7 @@ protected:
   {
     registerInputFileList_("in", "<files>", ListUtils::create<std::string>(""),
                            "Input files, one per run: mzML, Thermo .raw, Bruker timsTOF .d (directory or .d.zip) and "
-                           "SCIEX .wiff (with its .wiff.scan next to it), as supported by this build");
+                           "SCIEX .wiff (with its .wiff.scan next to it), as supported by this build", "Input file");
     // one initializer: pushing onto a one-element list trips a false -Warray-bounds of GCC 12/13 at -O3
     const StringList in_formats = {"mzML",
 #ifdef WITH_THERMO_RAW
@@ -156,26 +156,26 @@ protected:
 #endif
     };
     setValidFormats_("in", in_formats);
-    registerOutputFile_("out", "<file>", "", "Table with one row per run", false);
+    registerOutputFile_("out", "<file>", "", "Table with one row per run", "Output file", false);
     setValidFormats_("out", {"tsv"});
-    registerOutputFile_("out_windows", "<file>", "", "Table with one row per isolation window of each run", false);
+    registerOutputFile_("out_windows", "<file>", "", "Table with one row per isolation window of each run", "Isolation windows", false);
     setValidFormats_("out_windows", {"tsv"});
-    registerOutputFile_("out_mzqc", "<file>", "", "mzQC file with the run metrics", false);
+    registerOutputFile_("out_mzqc", "<file>", "", "mzQC file with the run metrics", "Output mzQC", false);
     setValidFormats_("out_mzqc", {"mzQC"});
 
     registerStringOption_("tic", "<choice>", "auto",
       "Total ion current of a spectrum. 'auto': the value in the file if present, otherwise the sum of intensities; "
       "'file': only the value in the file, spectra without it count with 0 (like the original DIAuditor); "
-      "'computed': always the sum of intensities.", false);
+      "'computed': always the sum of intensities.", "TIC", false);
     setValidStrings_("tic", {"auto", "file", "computed"});
     registerStringOption_("peak_count", "<choice>", "all",
       "Peaks counted per spectrum. 'all': all data points (like the original DIAuditor); 'nonzero': data points with "
-      "an intensity above zero (differs for profile data).", false);
+      "an intensity above zero (differs for profile data).", "Peak count", false);
     setValidStrings_("peak_count", {"all", "nonzero"});
     registerStringOption_("ion_mobility", "<choice>", "auto",
       "Ion mobility settings that separate isolation windows with the same m/z range. 'auto': the FAIMS compensation "
       "voltage and the ion mobility range of the window (diaPASEF frames); 'faims': only the FAIMS compensation voltage "
-      "(like the original DIAuditor); 'none': windows are defined by m/z alone.", false);
+      "(like the original DIAuditor); 'none': windows are defined by m/z alone.", "Ion mobility", false);
     setValidStrings_("ion_mobility", {"auto", "faims", "none"});
   }
 

@@ -83,11 +83,11 @@ public:
 protected:
   void registerOptionsAndFlags_() override
   {
-    registerInputFile_("in", "<file>", "", "Input file, in which the protein/peptide identifications must be tagged with 'file_origin'");
+    registerInputFile_("in", "<file>", "", "Input file, in which the protein/peptide identifications must be tagged with 'file_origin'", "Input file");
     setValidFormats_("in", ListUtils::create<std::string>("idXML,idparquet"));
-    registerOutputPrefix_("out", "<directory>", "", "Path to the output directory to write the ripped files to.", true, false);
-    registerFlag_("numeric_filenames", "Do not infer output filenames from spectra_data or file_origin but use the input filename with numeric suffixes.");
-    registerFlag_("split_ident_runs", "Split different identification runs into separate files.");
+    registerOutputPrefix_("out", "<directory>", "", "Path to the output directory to write the ripped files to.", "Output file", true, false);
+    registerFlag_("numeric_filenames", "Do not infer output filenames from spectra_data or file_origin but use the input filename with numeric suffixes.", "Numeric filenames");
+    registerFlag_("split_ident_runs", "Split different identification runs into separate files.", "Split ID runs");
   }
 
   ExitCodes main_(int, const char**) override

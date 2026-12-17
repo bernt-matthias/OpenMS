@@ -389,10 +389,11 @@ protected:
       @param[in] argument Argument description text for the help output
       @param[in] default_value Default argument
       @param[in] description Description of the parameter. Indentation of newline is done automatically.
+      @param[in] short_description A short (one to four words) label for the parameter.
       @param[in] required If the user has to provide a value i.e. if the value has to differ from the default (checked in get-method)
       @param[in] advanced If @em true, this parameter is advanced and by default hidden in the GUI and during --help.
     */
-    void registerStringOption_(const std::string& name, const std::string& argument, const std::string& default_value, const std::string& description, bool required = true, bool advanced = false);
+    void registerStringOption_(const std::string& name, const std::string& argument, const std::string& default_value, const std::string& description, const std::string& short_description, bool required = true, bool advanced = false);
 
     /**
       @brief Sets the valid strings for a string option or a whole string list
@@ -424,6 +425,7 @@ protected:
       @param[in] argument Argument description text for the help output
       @param[in] default_value Default argument
       @param[in] description Description of the parameter. Indentation of newline is done automatically.
+      @param[in] short_description A short (one to four words) label for the parameter.
       @param[in] required If the user has to provide a value i.e. if the value has to differ from the default (verified in getStringOption())
       @param[in] advanced If @em true, this parameter is advanced and by default hidden in the GUI and during --help.
       @param[in] tags A list of tags, extending/omitting automated checks on the input file (e.g. when its an executable)
@@ -431,7 +433,7 @@ protected:
                                   @em 'is_executable' - checks existence of the file first using its actual value, and upon failure also using the PATH environment (and common exe file endings on Windows, e.g. .exe and .bat).
                                   @em 'remote' - a remote location (http://, https://, ftp:// or s3://, see FileHandler::isRemote()) is accepted in place of a file: it is not checked for existence, and its format is taken from its name. For tools whose reader streams remote data (e.g. MzMLFile).
     */
-    void registerInputFile_(const std::string& name, const std::string& argument, const std::string& default_value, const std::string& description, bool required = true, bool advanced = false, const StringList& tags = StringList());
+    void registerInputFile_(const std::string& name, const std::string& argument, const std::string& default_value, const std::string& description, const std::string& short_description, bool required = true, bool advanced = false, const StringList& tags = StringList());
 
     /**
       @brief Registers an output file option.
@@ -443,10 +445,11 @@ protected:
       @param[in] argument Argument description text for the help output
       @param[in] default_value Default argument
       @param[in] description Description of the parameter. Indentation of newline is done automatically.
+      @param[in] short_description A short (one to four words) label for the parameter.
       @param[in] required If the user has to provide a value i.e. if the value has to differ from the default (checked in get-method)
       @param[in] advanced If @em true, this parameter is advanced and by default hidden in the GUI and during --help.
     */
-    void registerOutputFile_(const std::string& name, const std::string& argument, const std::string& default_value, const std::string& description, bool required = true, bool advanced = false);
+    void registerOutputFile_(const std::string& name, const std::string& argument, const std::string& default_value, const std::string& description, const std::string& short_description, bool required = true, bool advanced = false);
 
     /**
       @brief Registers an output file prefix used for tools with multiple file output.
@@ -465,10 +468,11 @@ protected:
       @param[in] argument Argument description text for the help output
       @param[in] default_value Default value (remember, no extension is specified here)
       @param[in] description Description of the parameter. Indentation of newline is done automatically.
+      @param[in] short_description A short (one to four words) label for the parameter.
       @param[in] required If the user has to provide a value i.e. if the value has to differ from the default (checked in get-method)
       @param[in] advanced If @em true, this parameter is advanced and by default hidden in the GUI and during --help.
     */
-    void registerOutputPrefix_(const std::string& name, const std::string& argument, const std::string& default_value, const std::string& description, bool required = true, bool advanced = false);
+    void registerOutputPrefix_(const std::string& name, const std::string& argument, const std::string& default_value, const std::string& description, const std::string& short_description, bool required = true, bool advanced = false);
 
     /**
       @brief Registers an output directory used for tools with multiple output files which are not an output file list, i.e. do not correspond to the number of input files.
@@ -479,10 +483,11 @@ protected:
       @param[in] argument Argument description text for the help output
       @param[in] default_value Default value
       @param[in] description Description of the parameter. Indentation of newline is done automatically.
+      @param[in] short_description A short (one to four words) label for the parameter.
       @param[in] required If the user has to provide a value i.e. if the value has to differ from the default (checked in get-method)
       @param[in] advanced If @em true, this parameter is advanced and by default hidden in the GUI and during --help.
     */
-    void registerOutputDir_(const std::string& name, const std::string& argument, const std::string& default_value, const std::string& description, bool required = true, bool advanced = false);
+    void registerOutputDir_(const std::string& name, const std::string& argument, const std::string& default_value, const std::string& description, const std::string& short_description, bool required = true, bool advanced = false);
 
     
     /**
@@ -507,10 +512,11 @@ protected:
       @param[in] argument Argument description text for the help output
       @param[in] default_value Default argument
       @param[in] description Description of the parameter. Indentation of newline is done automatically.
+      @param[in] short_description A short (one to four words) label for the parameter.
       @param[in] required If the user has to provide a value i.e. if the value has to differ from the default (checked in get-method)
       @param[in] advanced If @em true, this parameter is advanced and by default hidden in the GUI and during --help.
     */
-    void registerDoubleOption_(const std::string& name, const std::string& argument, double default_value, const std::string& description, bool required = true, bool advanced = false);
+    void registerDoubleOption_(const std::string& name, const std::string& argument, double default_value, const std::string& description, const std::string& short_description, bool required = true, bool advanced = false);
 
     /**
       @brief Sets the minimum value for the integer parameter(can be a list of integers,too) @p name.
@@ -544,11 +550,13 @@ protected:
       @param[in] argument Argument description text for the help output
       @param[in] default_value Default argument
       @param[in] description Description of the parameter. Indentation of newline is done automatically.
+      @param[in] short_description A short (one to four words) label for the parameter.
       @param[in] required If the user has to provide a value i.e. if the value has to differ from the default (checked in get-method)
       @param[in] advanced If @em true, this parameter is advanced and by default hidden in the GUI and during --help.
     */
     void registerIntOption_(const std::string& name, const std::string& argument,
                             Int default_value, const std::string& description,
+                            const std::string& short_description,
                             bool required = true, bool advanced = false);
 
     /**
@@ -558,11 +566,12 @@ protected:
       @param[in] argument Argument description text for the help output
       @param[in] default_value Default argument
       @param[in] description Description of the parameter. Indentation of newline is done automatically.
+      @param[in] short_description A short (one to four words) label for the parameter.
       @param[in] required If the user has to provide a value i.e. if the value has to differ from the default (checked in get-method)
       @param[in] advanced If @em true, this parameter is advanced and by default hidden in the GUI and during --help.
 
     */
-    void registerIntList_(const std::string& name, const std::string& argument, const IntList& default_value, const std::string& description, bool required = true, bool advanced = false);
+    void registerIntList_(const std::string& name, const std::string& argument, const IntList& default_value, const std::string& description, const std::string& short_description, bool required = true, bool advanced = false);
 
     /**
        @brief Registers a list of doubles option.
@@ -571,10 +580,11 @@ protected:
        @param[in] argument Argument description text for the help output
        @param[in] default_value Default argument
        @param[in] description Description of the parameter. Indentation of newline is done automatically.
+      @param[in] short_description A short (one to four words) label for the parameter.
        @param[in] required If the user has to provide a value i.e. if the value has to differ from the default (checked in get-method)
        @param[in] advanced If @em true, this parameter is advanced and by default hidden in the GUI and during --help.
      */
-    void registerDoubleList_(const std::string& name, const std::string& argument, const DoubleList& default_value, const std::string& description, bool required = true, bool advanced = false);
+    void registerDoubleList_(const std::string& name, const std::string& argument, const DoubleList& default_value, const std::string& description, const std::string& short_description, bool required = true, bool advanced = false);
 
     /**
        @brief Registers a list of strings option.
@@ -583,10 +593,11 @@ protected:
        @param[in] argument Argument description text for the help output
        @param[in] default_value Default argument
        @param[in] description Description of the parameter. Indentation of newline is done automatically.
+      @param[in] short_description A short (one to four words) label for the parameter.
        @param[in] required If the user has to provide a value i.e. if the value has to differ from the default (checked in get-method)
        @param[in] advanced If @em true, this parameter is advanced and by default hidden in the GUI and during --help.
      */
-    void registerStringList_(const std::string& name, const std::string& argument, const StringList& default_value, const std::string& description, bool required = true, bool advanced = false);
+    void registerStringList_(const std::string& name, const std::string& argument, const StringList& default_value, const std::string& description, const std::string& short_description, bool required = true, bool advanced = false);
 
     /**
        @brief Registers a list of input files option.
@@ -598,6 +609,7 @@ protected:
        @param[in] argument Argument description text for the help output
        @param[in] default_value Default argument
        @param[in] description Description of the parameter. Indentation of newline is done automatically.
+      @param[in] short_description A short (one to four words) label for the parameter.
        @param[in] required If the user has to provide a value i.e. if the value has to differ from the default (checked in get-method)
        @param[in] advanced If @em true, this parameter is advanced and by default hidden in the GUI and during --help.
        @param[in] tags A list of tags, extending/omitting automated checks on the input file (e.g. when its an executable)
@@ -605,7 +617,7 @@ protected:
                                    'is_executable' - checks existence of the file using the PATH environment (and common exe file endings on Windows, e.g. .exe and .bat).
                                    'remote' - a remote location (http://, https://, ftp:// or s3://, see FileHandler::isRemote()) is accepted in place of a file: it is not checked for existence, and its format is taken from its name. For tools whose reader streams remote data (e.g. MzMLFile).
        */
-    void registerInputFileList_(const std::string& name, const std::string& argument, const StringList& default_value, const std::string& description, bool required = true, bool advanced = false, const StringList& tags = StringList());
+    void registerInputFileList_(const std::string& name, const std::string& argument, const StringList& default_value, const std::string& description, const std::string& short_description, bool required = true, bool advanced = false, const StringList& tags = StringList());
 
     /**
        @brief Registers a list of output files option.
@@ -617,10 +629,11 @@ protected:
        @param[in] argument Argument description text for the help output
        @param[in] default_value Default argument
        @param[in] description Description of the parameter. Indentation of newline is done automatically.
+      @param[in] short_description A short (one to four words) label for the parameter.
        @param[in] required If the user has to provide a value i.e. if the value has to differ from the default (checked in get-method)
        @param[in] advanced If @em true, this parameter is advanced and by default hidden in the GUI and during --help.
      */
-    void registerOutputFileList_(const std::string& name, const std::string& argument, const StringList& default_value, const std::string& description, bool required = true, bool advanced = false);
+    void registerOutputFileList_(const std::string& name, const std::string& argument, const StringList& default_value, const std::string& description, const std::string& short_description, bool required = true, bool advanced = false);
 
     /**
       @brief Registers a flag
@@ -628,8 +641,13 @@ protected:
       On the command line a flag is given without a value ('-flag'). It may be followed by exactly one explicit
       'true' or 'false' ('-flag false'), e.g. to override a flag enabled in an INI file or by an earlier '-flag';
       any other token after a flag is an error.
+
+      @param[in] name Name of the flag in the command line and the INI file
+      @param[in] description Description of the parameter. Indentation of newline is done automatically.
+      @param[in] short_description A short (one to four words) label for the parameter.
+      @param[in] advanced If @em true, this parameter is advanced and by default hidden in the GUI and during --help.
     */
-    void registerFlag_(const std::string& name, const std::string& description, bool advanced = false);
+    void registerFlag_(const std::string& name, const std::string& description, const std::string& short_description, bool advanced = false);
 
     /**
       @brief Registers an allowed subsection in the INI file (usually from OpenMS algorithms).

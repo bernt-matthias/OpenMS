@@ -82,11 +82,11 @@ public:
 protected:
   void registerOptionsAndFlags_() override
   {
-    registerInputFile_("in", "<file>", "", "input file ");
+    registerInputFile_("in", "<file>", "", "input file ", "Input file");
     setValidFormats_("in", ListUtils::create<std::string>("featureXML"));
-    registerOutputFile_("out_cm", "<file>", "", "output consensus map", false);
-    registerOutputFile_("out_fm", "<file>", "", "output feature map", false);
-    registerOutputFile_("outpairs", "<file>", "", "output file", false);
+    registerOutputFile_("out_cm", "<file>", "", "output consensus map", "Output consensus", false);
+    registerOutputFile_("out_fm", "<file>", "", "output feature map", "Output feature map", false);
+    registerOutputFile_("outpairs", "<file>", "", "output file", "Output pairs", false);
     setValidFormats_("out_fm", ListUtils::create<std::string>("featureXML"));
     setValidFormats_("out_cm", ListUtils::create<std::string>("consensusXML"));
     setValidFormats_("outpairs", ListUtils::create<std::string>("consensusXML"));

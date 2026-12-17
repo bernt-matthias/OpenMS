@@ -50,9 +50,9 @@ protected:
   void registerOptionsAndFlags_() override
   {
     // Output CSV file
-    registerOutputFile_("enzymes_out", "<out>", "", "Currently supported enzymes as TSV", true, false);
+    registerOutputFile_("enzymes_out", "<out>", "", "Currently supported enzymes as TSV", "Enzyme output", true, false);
     setValidFormats_("enzymes_out", ListUtils::create<std::string>("tsv"));
-    registerOutputFile_("mods_out", "<out>", "", "Currently supported modifications as TSV", true, false);
+    registerOutputFile_("mods_out", "<out>", "", "Currently supported modifications as TSV", "Modification output", true, false);
     setValidFormats_("mods_out", ListUtils::create<std::string>("tsv"));
   }
 

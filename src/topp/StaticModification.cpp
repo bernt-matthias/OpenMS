@@ -73,17 +73,17 @@ public:
 protected:
   void registerOptionsAndFlags_() override
   {
-    registerInputFile_("in", "<file>", "", "Input: identification results");
+    registerInputFile_("in", "<file>", "", "Input: identification results", "Input file");
     setValidFormats_("in", { "idXML" });
-    registerOutputFile_("out", "<file>", "", "Output: identification results with modifications applied");
+    registerOutputFile_("out", "<file>", "", "Output: identification results with modifications applied", "Output file");
     setValidFormats_("out", { "idXML" });
 
-    registerStringList_("mods","<list>", StringList(), "List of manual modifications, specified using Unimod (www.unimod.org) terms, e.g. 'Carbamidomethyl (C)' or 'Oxidation (M)'.", false);
+    registerStringList_("mods","<list>", StringList(), "List of manual modifications, specified using Unimod (www.unimod.org) terms, e.g. 'Carbamidomethyl (C)' or 'Oxidation (M)'.", "Mods", false);
     vector<std::string> all_mods;
     ModificationsDB::getInstance()->getAllSearchModifications(all_mods);
     setValidStrings_("mods", all_mods);
 
-    registerStringOption_("presets", "<name>", "none", "Add predefined sets, as shortcut to manually specifying a lot of modifications.", false);
+    registerStringOption_("presets", "<name>", "none", "Add predefined sets, as shortcut to manually specifying a lot of modifications.", "Presets", false);
     setValidStrings_("presets", { "none", "N15" });
   }
 

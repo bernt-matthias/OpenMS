@@ -55,13 +55,13 @@ public:
 protected:
   void registerOptionsAndFlags_() override
   {
-    registerInputFile_("in", "<file>", "", "Input FASTA file, containing a protein database.");
+    registerInputFile_("in", "<file>", "", "Input FASTA file, containing a protein database.", "Input file");
     setValidFormats_("in", {"fasta"});
-    registerInputFile_("id", "<file>", "", "Input file containing identified peptides and proteins.");
+    registerInputFile_("id", "<file>", "", "Input file containing identified peptides and proteins.", "ID");
     setValidFormats_("id", {"idXML", "mzid"});
-    registerStringOption_("method", "<choice>", "whitelist", "Switch between white-/blacklisting of protein IDs", false);
+    registerStringOption_("method", "<choice>", "whitelist", "Switch between white-/blacklisting of protein IDs", "Filter mode", false);
     setValidStrings_("method", {"whitelist", "blacklist"});
-    registerOutputFile_("out", "<file>", "", "Output FASTA file where the reduced database will be written to.");
+    registerOutputFile_("out", "<file>", "", "Output FASTA file where the reduced database will be written to.", "Output file");
     setValidFormats_("out", {"fasta"});
   }
 

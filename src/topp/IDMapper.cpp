@@ -104,11 +104,11 @@ public:
 protected:
   void registerOptionsAndFlags_() override
   {
-    registerInputFile_("id", "<file>", "", "Protein/peptide identifications file");
+    registerInputFile_("id", "<file>", "", "Protein/peptide identifications file", "ID");
     setValidFormats_("id", ListUtils::create<std::string>("mzid,idXML"));
-    registerInputFile_("in", "<file>", "", "Feature map/consensus map file");
+    registerInputFile_("in", "<file>", "", "Feature map/consensus map file", "Input file");
     setValidFormats_("in", ListUtils::create<std::string>("featureXML,consensusXML"));
-    registerOutputFile_("out", "<file>", "", "Output file (the format depends on the input file format).");
+    registerOutputFile_("out", "<file>", "", "Output file (the format depends on the input file format).", "Output file");
     setValidFormats_("out", ListUtils::create<std::string>("featureXML,consensusXML"));
 
     addEmptyLine_();
@@ -116,41 +116,41 @@ protected:
     Param p = mapper.getParameters();
     registerDoubleOption_("rt_tolerance", "<value>", p.getValue("rt_tolerance"),
                           "RT tolerance (in seconds) for the matching of peptide identifications and (consensus) features.\nTolerance is understood as 'plus or minus x', so the matching range "
-                          "increases by twice the given value.",
+                          "increases by twice the given value.", "RT tolerance",
                           false);
     setMinFloat_("rt_tolerance", 0.0);
     registerDoubleOption_("mz_tolerance", "<value>", p.getValue("mz_tolerance"),
                           "m/z tolerance (in ppm or Da) for the matching of peptide identifications and (consensus) features.\nTolerance is understood as 'plus or minus x', so the matching range "
-                          "increases by twice the given value.",
+                          "increases by twice the given value.", "m/z tolerance",
                           false);
     setMinFloat_("mz_tolerance", 0.0);
-    registerStringOption_("mz_measure", "<choice>", p.getEntry("mz_measure").valid_strings[0], "Unit of 'mz_tolerance'.", false);
+    registerStringOption_("mz_measure", "<choice>", p.getEntry("mz_measure").valid_strings[0], "Unit of 'mz_tolerance'.", "Measured m/z", false);
     setValidStrings_("mz_measure", ListUtils::toStringList<std::string>(p.getEntry("mz_measure").valid_strings));
     registerStringOption_(
       "mz_reference", "<choice>", p.getEntry("mz_reference").valid_strings[1],
       "Source of m/z values for peptide identifications. If 'precursor', the precursor-m/z from the idXML is used. If 'peptide',\nmasses are computed from the sequences of peptide hits; in this "
-      "case, an identification matches if any of its hits matches.\n('peptide' should be used together with 'feature:use_centroid_mz' to avoid false-positive matches.)",
+      "case, an identification matches if any of its hits matches.\n('peptide' should be used together with 'feature:use_centroid_mz' to avoid false-positive matches.)", "m/z reference",
       false);
     setValidStrings_("mz_reference", ListUtils::toStringList<std::string>(p.getEntry("mz_reference").valid_strings));
-    registerFlag_("ignore_charge", "For feature/consensus maps: Assign an ID independently of whether its charge state matches that of the (consensus) feature.", true);
+    registerFlag_("ignore_charge", "For feature/consensus maps: Assign an ID independently of whether its charge state matches that of the (consensus) feature.", "Ignore charge", true);
 
     addEmptyLine_();
     registerTOPPSubsection_("feature", "Additional options for featureXML input");
-    registerStringOption_("feature:use_centroid_rt", "<choice>", "false", "Use the RT coordinates of the feature centroids for matching, instead of the RT ranges of the features/mass traces.", false);
+    registerStringOption_("feature:use_centroid_rt", "<choice>", "false", "Use the RT coordinates of the feature centroids for matching, instead of the RT ranges of the features/mass traces.", "Use centroid RT", false);
     setValidStrings_("feature:use_centroid_rt", ListUtils::create<std::string>("true,false"));
     registerStringOption_("feature:use_centroid_mz", "<choice>", "true",
                           "Use the m/z coordinates of the feature centroids for matching, instead of the m/z ranges of the features/mass traces.\n(If you choose 'peptide' as 'mz_reference', you "
-                          "should usually set this flag to avoid false-positive matches.)",
+                          "should usually set this flag to avoid false-positive matches.)", "Use centroid m/z",
                           false);
     setValidStrings_("feature:use_centroid_mz", ListUtils::create<std::string>("true,false"));
 
     addEmptyLine_();
     registerTOPPSubsection_("consensus", "Additional options for consensusXML input");
-    registerFlag_("consensus:use_subelements", "Match using RT and m/z of sub-features instead of consensus RT and m/z. A consensus feature matches if any of its sub-features matches.");
-    registerFlag_("consensus:annotate_ids_with_subelements", "Store the map index of the sub-feature in the peptide ID.", true);
+    registerFlag_("consensus:use_subelements", "Match using RT and m/z of sub-features instead of consensus RT and m/z. A consensus feature matches if any of its sub-features matches.", "Use subelements");
+    registerFlag_("consensus:annotate_ids_with_subelements", "Store the map index of the sub-feature in the peptide ID.", "Annotate IDs with subelements", true);
 
     registerTOPPSubsection_("spectra", "Additional options for mzML input");
-    registerInputFile_("spectra:in", "<file>", "", "MS run used to annotated unidentified spectra to features or consensus features.", false);
+    registerInputFile_("spectra:in", "<file>", "", "MS run used to annotated unidentified spectra to features or consensus features.", "Input file", false);
     setValidFormats_("spectra:in", ListUtils::create<std::string>("mzML"));
   }
 

@@ -43,11 +43,11 @@ class SearchEngineBaseTest
       // these flags are currently used in public functions of SEB
       
       // used in: getRawfileName()
-      registerInputFile_("in", "<file>", "", "Input file");
+      registerInputFile_("in", "<file>", "", "Input file", "Input file");
       setValidFormats_("in", { "mzML" } );
 
       // used in: getDBFilename()
-      registerInputFile_("database", "<file>", "", "FASTA file", true, false, {"skipexists"});
+      registerInputFile_("database", "<file>", "", "FASTA file", "Database", true, false, {"skipexists"});
       setValidFormats_("database", { "FASTA" } );
     }
 

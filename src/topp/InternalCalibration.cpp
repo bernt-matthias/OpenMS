@@ -144,65 +144,65 @@ protected:
   void registerOptionsAndFlags_() override
   {
     // data
-    registerInputFile_("in", "<file>", "", "Input peak file");
+    registerInputFile_("in", "<file>", "", "Input peak file", "Input file");
     setValidFormats_("in", {"mzML"});
-    registerOutputFile_("out", "<file>", "", "Output file ");
+    registerOutputFile_("out", "<file>", "", "Output file ", "Output file");
     setValidFormats_("out", {"mzML"});
-    registerInputFile_("rscript_executable", "<file>", "Rscript", "Path to the Rscript executable (default: 'Rscript').", false, false, {"is_executable"});
+    registerInputFile_("rscript_executable", "<file>", "Rscript", "Path to the Rscript executable (default: 'Rscript').", "Rscript executable", false, false, {"is_executable"});
         
     addEmptyLine_();
 
-    registerDoubleOption_("ppm_match_tolerance", "<delta m/z in [ppm]>", 25, "Finding calibrants in raw data uses this tolerance (for lock masses and ID's).", false);
+    registerDoubleOption_("ppm_match_tolerance", "<delta m/z in [ppm]>", 25, "Finding calibrants in raw data uses this tolerance (for lock masses and ID's).", "ppm match tolerance", false);
 
     // transformation
     registerTOPPSubsection_("cal", "Chose one of two optional input files ('id_in' or 'lock_in') to define the calibration masses/function");
-    registerInputFile_("cal:id_in", "<file>", "", "Identifications or features whose peptide ID's serve as calibration masses.", false);
+    registerInputFile_("cal:id_in", "<file>", "", "Identifications or features whose peptide ID's serve as calibration masses.", "ID input", false);
     setValidFormats_("cal:id_in", {"idXML", "featureXML"});
-    registerInputFile_("cal:lock_in", "<file>", "", "Input file containing reference m/z values (text file with each line as: m/z ms-level charge) which occur in all scans.", false);
+    registerInputFile_("cal:lock_in", "<file>", "", "Input file containing reference m/z values (text file with each line as: m/z ms-level charge) which occur in all scans.", "Lock input", false);
     setValidFormats_("cal:lock_in", {"csv"});
-    registerOutputFile_("cal:lock_out", "<file>", "", "Optional output file containing peaks from 'in' which were matched to reference m/z values. Useful to see which peaks were used for calibration.", false);
+    registerOutputFile_("cal:lock_out", "<file>", "", "Optional output file containing peaks from 'in' which were matched to reference m/z values. Useful to see which peaks were used for calibration.", "Lock output", false);
     setValidFormats_("cal:lock_out", {"mzML"});
-    registerOutputFile_("cal:lock_fail_out", "<file>", "", "Optional output file containing lock masses which were NOT found or accepted(!) in data from 'in'. Useful to see which peaks were used for calibration.", false);
+    registerOutputFile_("cal:lock_fail_out", "<file>", "", "Optional output file containing lock masses which were NOT found or accepted(!) in data from 'in'. Useful to see which peaks were used for calibration.", "Lock failure output", false);
     setValidFormats_("cal:lock_fail_out", {"mzML"});
-    registerFlag_("cal:lock_require_mono", "Require all lock masses to be monoisotopic, i.e. not the iso1, iso2 etc ('charge' column is used to determine the spacing). Peaks which are not mono-isotopic are not used.");
-    registerFlag_("cal:lock_require_iso", "Require all lock masses to have at least the +1 isotope. Peaks without isotope pattern are not used.");
+    registerFlag_("cal:lock_require_mono", "Require all lock masses to be monoisotopic, i.e. not the iso1, iso2 etc ('charge' column is used to determine the spacing). Peaks which are not mono-isotopic are not used.", "Require monoisotopic lock");
+    registerFlag_("cal:lock_require_iso", "Require all lock masses to have at least the +1 isotope. Peaks without isotope pattern are not used.", "Require isotope lock");
     registerStringOption_("cal:model_type",
                           "<model>",
                           MZTrafoModel::enumToName(MZTrafoModel::MODELTYPE::LINEAR_WEIGHTED),
-                          "Type of function to be fitted to the calibration points.",
+                          "Type of function to be fitted to the calibration points.", "Model type",
                           false);
     setValidStrings_("cal:model_type", MZTrafoModel::names_of_modeltype, static_cast<int>(MZTrafoModel::MODELTYPE::SIZE_OF_MODELTYPE));
 
     addEmptyLine_();
     
-    registerIntList_("ms_level", "i j ...", {1, 2, 3}, "Target MS levels to apply the transformation onto. Does not affect calibrant collection.", false);
+    registerIntList_("ms_level", "i j ...", {1, 2, 3}, "Target MS levels to apply the transformation onto. Does not affect calibrant collection.", "MS level", false);
     
-    registerDoubleOption_("RT_chunking", "<RT window in [sec]>", 300, "RT window (one-sided, i.e. left->center, or center->right) around an MS scan in which calibrants are collected to build a model. Set to -1 to use ALL calibrants for all scans, i.e. a global model.", false);
+    registerDoubleOption_("RT_chunking", "<RT window in [sec]>", 300, "RT window (one-sided, i.e. left->center, or center->right) around an MS scan in which calibrants are collected to build a model. Set to -1 to use ALL calibrants for all scans, i.e. a global model.", "RT chunking", false);
     
     registerTOPPSubsection_("RANSAC", "Robust outlier removal using RANSAC");
-    registerFlag_("RANSAC:enabled", "Apply RANSAC to calibration points to remove outliers before fitting a model.");
+    registerFlag_("RANSAC:enabled", "Apply RANSAC to calibration points to remove outliers before fitting a model.", "Enable RANSAC");
     // RANSAC:n is automatically taken from the input model (i.e. n=2 for linear, n=3 for quadratic)
-    //registerIntOption_("RANSAC:pc_n", "<# points>", 20, "Percentage (1-99) of initial model points from available data.", false);
+    //registerIntOption_("RANSAC:pc_n", "<# points>", 20, "Percentage (1-99) of initial model points from available data.", "PC number", false);
     //setMinInt_("RANSAC:pc_n", 1);
     //setMaxInt_("RANSAC:pc_n", 99);
-    registerDoubleOption_("RANSAC:threshold", "<threshold>", 10.0, "Threshold for accepting inliers (instrument precision (not accuracy!) as ppm^2 distance)", false);
-    registerIntOption_("RANSAC:pc_inliers", "<# inliers>", 30, "Minimum percentage (of available data) of inliers (<threshold away from model) to accept the model.", false);
+    registerDoubleOption_("RANSAC:threshold", "<threshold>", 10.0, "Threshold for accepting inliers (instrument precision (not accuracy!) as ppm^2 distance)", "RANSAC threshold", false);
+    registerIntOption_("RANSAC:pc_inliers", "<# inliers>", 30, "Minimum percentage (of available data) of inliers (<threshold away from model) to accept the model.", "PC inliers", false);
     setMinInt_("RANSAC:pc_inliers", 1);
     setMaxInt_("RANSAC:pc_inliers", 99);
-    registerIntOption_("RANSAC:iter", "<# iterations>", 70, "Maximal # iterations.", false);
+    registerIntOption_("RANSAC:iter", "<# iterations>", 70, "Maximal # iterations.", "RANSAC iterations", false);
     
     registerTOPPSubsection_("goodness", "Thresholds for accepting calibration success");
-    registerDoubleOption_("goodness:median", "<threshold>", 4.0, "The median ppm error of calibrated masses must be smaller than this threshold.", false);
-    registerDoubleOption_("goodness:MAD", "<threshold>", 2.0, "The median absolute deviation of the ppm error of calibrated masses must be smaller than this threshold.", false);
+    registerDoubleOption_("goodness:median", "<threshold>", 4.0, "The median ppm error of calibrated masses must be smaller than this threshold.", "Median threshold", false);
+    registerDoubleOption_("goodness:MAD", "<threshold>", 2.0, "The median absolute deviation of the ppm error of calibrated masses must be smaller than this threshold.", "MAD threshold", false);
 
     registerTOPPSubsection_("quality_control", "Tables and plots to verify calibration performance");
-    registerOutputFile_("quality_control:models", "<table>", "", "Table of model parameters for each spectrum.", false);
+    registerOutputFile_("quality_control:models", "<table>", "", "Table of model parameters for each spectrum.", "QC models", false);
     setValidFormats_("quality_control:models", {"csv"});
-    registerOutputFile_("quality_control:models_plot", "<image>", "", "Plot image of model parameters for each spectrum.", false);
+    registerOutputFile_("quality_control:models_plot", "<image>", "", "Plot image of model parameters for each spectrum.", "QC models plot", false);
     setValidFormats_("quality_control:models_plot", {"png"});
-    registerOutputFile_("quality_control:residuals", "<table>", "", "Table of pre- and post calibration errors.", false);
+    registerOutputFile_("quality_control:residuals", "<table>", "", "Table of pre- and post calibration errors.", "QC residuals", false);
     setValidFormats_("quality_control:residuals", {"csv"});
-    registerOutputFile_("quality_control:residuals_plot", "<image>", "", "Plot image of pre- and post calibration errors.", false);
+    registerOutputFile_("quality_control:residuals_plot", "<image>", "", "Plot image of pre- and post calibration errors.", "QC residual plots", false);
     setValidFormats_("quality_control:residuals_plot", {"png"});
   }
 

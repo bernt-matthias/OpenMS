@@ -101,33 +101,33 @@ public:
   /// Docu in base class
   void registerOptionsAndFlags_() override
   {
-    registerInputFile_("in", "<file>", "", "Input file (OpenSwath results)");
+    registerInputFile_("in", "<file>", "", "Input file (OpenSwath results)", "Input file");
     setValidFormats_("in", ListUtils::create<std::string>("featureXML"));
-    registerInputFile_("lib", "<file>", "", "Assay library");
+    registerInputFile_("lib", "<file>", "", "Assay library", "Library file");
     setValidFormats_("lib", ListUtils::create<std::string>("traML"));
     registerOutputFile_("out", "<file>", "", 
-                        "Output file (results with confidence scores)");
+                        "Output file (results with confidence scores)", "Output file");
     setValidFormats_("out", ListUtils::create<std::string>("featureXML"));
-    registerInputFile_("trafo", "<file>", "", "Retention time transformation",
+    registerInputFile_("trafo", "<file>", "", "Retention time transformation", "RT transform",
                        false);
     setValidFormats_("trafo", ListUtils::create<std::string>("trafoXML"));
     registerIntOption_("decoys", "<number>", 1000, "Number of decoy assays to "
                        "select from the library for every true assay (0 for "
-                       "\"all\")", false);
+                       "\"all\")", "Decoys", false);
     setMinInt_("decoys", 0);
     registerIntOption_("transitions", "<number>", 6, "Number of transitions "
                        "per feature to consider (highest intensities first; "
-                       "0 for \"all\")", false);
+                       "0 for \"all\")", "Transitions", false);
     setMinInt_("transitions", 0);
 
     registerTOPPSubsection_("GLM",
                             "Parameters of the binomial GLM");
     registerDoubleOption_("GLM:intercept", "<value>", 3.87333466, 
-                          "Intercept term", false, true);
+                          "Intercept term", "GLM intercept", false, true);
     registerDoubleOption_("GLM:delta_rt", "<value>", -0.02898629, "Coefficient "
-                          "of retention time difference", false, true);
+                          "of retention time difference", "Delta RT", false, true);
     registerDoubleOption_("GLM:dist_int", "<value>", -7.75880768,
-                          "Coefficient of intensity distance", false, true);
+                          "Coefficient of intensity distance", "Distance interval", false, true);
   }
 
   /// Docu in base class

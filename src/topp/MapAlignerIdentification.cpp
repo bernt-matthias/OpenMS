@@ -293,10 +293,10 @@ private:
     std::string formats = "featureXML,featureparquet,consensusXML,consensusparquet,idXML,idparquet,oms";
     TOPPMapAlignerBase::registerOptionsAndFlagsMapAligners_(formats, REF_FLEXIBLE);
     // TODO: potentially move to base class so every aligner has to support design
-    registerInputFile_("design", "<file>", "", "Input file containing the experimental design", false);
+    registerInputFile_("design", "<file>", "", "Input file containing the experimental design", "Design", false);
     setValidFormats_("design", ListUtils::create<std::string>("tsv"));
 
-    registerFlag_("store_original_rt", "Store the original retention times (before transformation) as meta data in the output?");
+    registerFlag_("store_original_rt", "Store the original retention times (before transformation) as meta data in the output?", "Store original RT");
 
     registerSubsection_("algorithm", "Algorithm parameters section");
     registerSubsection_("model", "Options to control the modeling of retention time transformations from data");

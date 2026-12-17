@@ -370,41 +370,41 @@ protected:
 
   void registerOptionsAndFlags_() override
   {
-    registerInputFile_("in", "<file>", "", "Input file");
+    registerInputFile_("in", "<file>", "", "Input file", "Input file");
     setValidFormats_("in", ListUtils::create<std::string>("featureXML,consensusXML,idXML"));
-    registerInputFile_("protein_groups", "<file>", "", "Protein inference results for the identification runs that were used to annotate the input (e.g. via the ProteinInference tool).\nInformation about indistinguishable proteins will be used for protein quantification.", false);
+    registerInputFile_("protein_groups", "<file>", "", "Protein inference results for the identification runs that were used to annotate the input (e.g. via the ProteinInference tool).\nInformation about indistinguishable proteins will be used for protein quantification.", "Protein groups", false);
     setValidFormats_("protein_groups", ListUtils::create<std::string>("idXML"));
 
-    registerInputFile_("design", "<file>", "", "input file containing the experimental design", false);
+    registerInputFile_("design", "<file>", "", "input file containing the experimental design", "Design", false);
     setValidFormats_("design", ListUtils::create<std::string>("tsv"));
 
     // output
-    registerOutputFile_("out", "<file>", "", "Output file for protein abundances", false);
+    registerOutputFile_("out", "<file>", "", "Output file for protein abundances", "Output file", false);
     setValidFormats_("out", ListUtils::create<std::string>("csv"));
 
-    registerOutputFile_("peptide_out", "<file>", "", "Output file for peptide abundances", false);
+    registerOutputFile_("peptide_out", "<file>", "", "Output file for peptide abundances", "Peptide output", false);
     setValidFormats_("peptide_out", ListUtils::create<std::string>("csv"));
 
-    registerOutputFile_("mztab", "<file>", "", "Output file (mzTab)", false);
+    registerOutputFile_("mztab", "<file>", "", "Output file (mzTab)", "mzTab", false);
     setValidFormats_("mztab", ListUtils::create<std::string>("mzTab"));
 
-    registerOutputDir_("out_qpx", "<directory>", "", "Output directory for QPX Parquet files (quantms.feature.parquet, quantms.psm.parquet, quantms.pg.parquet). Only supported for consensusXML input.\nQPX has a strict value contract; input that does not meet it is refused outright and no files are written. Maps produced by ProteomicsLFQ or IsobaricWorkflow satisfy it by construction, other pipelines may not. The contract is documented on the OpenMS::QPXValueValidation class, which enforces it.", false, false);
+    registerOutputDir_("out_qpx", "<directory>", "", "Output directory for QPX Parquet files (quantms.feature.parquet, quantms.psm.parquet, quantms.pg.parquet). Only supported for consensusXML input.\nQPX has a strict value contract; input that does not meet it is refused outright and no files are written. Maps produced by ProteomicsLFQ or IsobaricWorkflow satisfy it by construction, other pipelines may not. The contract is documented on the OpenMS::QPXValueValidation class, which enforces it.", "QPX output", false, false);
 
     // algorithm parameters:
     addEmptyLine_();
     Param temp = PeptideAndProteinQuant().getParameters();
     registerFullParam_(temp);
 
-    registerStringOption_("greedy_group_resolution", "<choice>", "false", "Pre-process identifications with greedy resolution of shared peptides based on the protein group probabilities. (Only works with an idXML file given as protein_groups parameter).", false);
+    registerStringOption_("greedy_group_resolution", "<choice>", "false", "Pre-process identifications with greedy resolution of shared peptides based on the protein group probabilities. (Only works with an idXML file given as protein_groups parameter).", "Greedy group resolution", false);
     setValidStrings_("greedy_group_resolution", ListUtils::create<std::string>("true,false"));
-    registerStringOption_("file_and_channel_level_output", "<choice>", "false", "Output protein abundances with detailed file+channel level headers (similar to detailed peptide output). When enabled, protein output will show abundance_filename_channel columns instead of assay columns.\nNote that peptide selection and aggregation are then applied per file, not per assay: 'top:N' requires N peptides in that single file (much stricter than the assay-level rule for fractionated data, where all cells of a quantified protein can end up 0), and the cells only decompose the assay-level value for 'top:N' 0 with 'top:aggregate' sum.", false);
+    registerStringOption_("file_and_channel_level_output", "<choice>", "false", "Output protein abundances with detailed file+channel level headers (similar to detailed peptide output). When enabled, protein output will show abundance_filename_channel columns instead of assay columns.\nNote that peptide selection and aggregation are then applied per file, not per assay: 'top:N' requires N peptides in that single file (much stricter than the assay-level rule for fractionated data, where all cells of a quantified protein can end up 0), and the cells only decompose the assay-level value for 'top:N' 0 with 'top:aggregate' sum.", "File and channel output", false);
     setValidStrings_("file_and_channel_level_output", {"true","false"});
 
     registerTOPPSubsection_("format", "Output formatting options");
-    registerStringOption_("format:separator", "<sep>", "", "Character(s) used to separate fields; by default, the 'tab' character is used", false);
-    registerStringOption_("format:quoting", "<method>", "double", "Method for quoting of strings: 'none' for no quoting, 'double' for quoting with doubling of embedded quotes,\n'escape' for quoting with backslash-escaping of embedded quotes", false);
+    registerStringOption_("format:separator", "<sep>", "", "Character(s) used to separate fields; by default, the 'tab' character is used", "Format separator", false);
+    registerStringOption_("format:quoting", "<method>", "double", "Method for quoting of strings: 'none' for no quoting, 'double' for quoting with doubling of embedded quotes,\n'escape' for quoting with backslash-escaping of embedded quotes", "Format quoting", false);
     setValidStrings_("format:quoting", ListUtils::create<std::string>("none,double,escape"));
-    registerStringOption_("format:replacement", "<x>", "_", "If 'quoting' is 'none', used to replace occurrences of the separator in strings before writing", false);
+    registerStringOption_("format:replacement", "<x>", "_", "If 'quoting' is 'none', used to replace occurrences of the separator in strings before writing", "Format replacement", false);
 
   }
 

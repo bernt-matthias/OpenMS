@@ -79,15 +79,15 @@ protected:
 
   void registerOptionsAndFlags_() override
   {
-    registerInputFile_("in", "<file>", "", "input centroided mzML file");
+    registerInputFile_("in", "<file>", "", "input centroided mzML file", "Input file");
     setValidFormats_("in", {"mzML",
 #ifdef WITH_THERMO_RAW
       "raw",
 #endif
     });
-    registerOutputFile_("out", "<file>", "", "output featureXML file with mass traces");
+    registerOutputFile_("out", "<file>", "", "output featureXML file with mass traces", "Output file");
     setValidFormats_("out", ListUtils::create<std::string>("featureXML,consensusXML"));
-    registerStringOption_("out_type", "<type>", "", "output file type -- default: determined from file extension or content", false);
+    registerStringOption_("out_type", "<type>", "", "output file type -- default: determined from file extension or content", "Output type", false);
     setValidStrings_("out_type", ListUtils::create<std::string>("featureXML,consensusXML"));
 
     addEmptyLine_();

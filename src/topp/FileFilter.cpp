@@ -401,121 +401,121 @@ protected:
     // parallel ion-mobility array). Use FileConverter to convert vendor data to mzML first.
     std::vector<std::string> formats = ListUtils::create<std::string>("mzML,featureXML,consensusXML");
 
-    registerInputFile_("in", "<file>", "", "Input file");
+    registerInputFile_("in", "<file>", "", "Input file", "Input file");
     setValidFormats_("in", formats);
 
-    registerStringOption_("in_type", "<type>", "", "Input file type -- default: determined from file extension or content", false);
+    registerStringOption_("in_type", "<type>", "", "Input file type -- default: determined from file extension or content", "Input type", false);
     setValidStrings_("in_type", formats);
 
-    registerOutputFile_("out", "<file>", "", "Output file");
+    registerOutputFile_("out", "<file>", "", "Output file", "Output file");
     setValidFormats_("out", formats);
 
-    registerStringOption_("out_type", "<type>", "", "Output file type -- default: determined from file extension or content", false);
+    registerStringOption_("out_type", "<type>", "", "Output file type -- default: determined from file extension or content", "Output type", false);
     setValidStrings_("out_type", formats);
 
-    registerStringOption_("rt", "[min]:[max]", ":", "Retention time range to extract [s]", false);
-    registerStringOption_("rt_block_mode", "<mode>", RT_BLOCK_MODE_NAMES[(int)RTBlockMode::AS_IS],std::string("RT filtering mode: '") + RT_BLOCK_MODE_NAMES[(int)RTBlockMode::AS_IS] + "' uses RT range as given in '-rt'; '" + RT_BLOCK_MODE_NAMES[(int)RTBlockMode::FULL_CYCLE_EXTEND] + "' extends RT range to keep complete spectrum blocks intact, '" + RT_BLOCK_MODE_NAMES[(int)RTBlockMode::FULL_CYCLE_SHRINK] + "' only keeps complete blocks within the given RT range", false);
+    registerStringOption_("rt", "[min]:[max]", ":", "Retention time range to extract [s]", "RT range", false);
+    registerStringOption_("rt_block_mode", "<mode>", RT_BLOCK_MODE_NAMES[(int)RTBlockMode::AS_IS],std::string("RT filtering mode: '") + RT_BLOCK_MODE_NAMES[(int)RTBlockMode::AS_IS] + "' uses RT range as given in '-rt'; '" + RT_BLOCK_MODE_NAMES[(int)RTBlockMode::FULL_CYCLE_EXTEND] + "' extends RT range to keep complete spectrum blocks intact, '" + RT_BLOCK_MODE_NAMES[(int)RTBlockMode::FULL_CYCLE_SHRINK] + "' only keeps complete blocks within the given RT range", "RT block mode", false);
     setValidStrings_("rt_block_mode", StringList(RT_BLOCK_MODE_NAMES.begin(), RT_BLOCK_MODE_NAMES.end()));
-    registerStringOption_("mz", "[min]:[max]", ":", "m/z range to extract (applies to ALL ms levels!)", false);
-    registerStringOption_("int", "[min]:[max]", ":", "Intensity range to extract", false);
+    registerStringOption_("mz", "[min]:[max]", ":", "m/z range to extract (applies to ALL ms levels!)", "m/z range", false);
+    registerStringOption_("int", "[min]:[max]", ":", "Intensity range to extract", "Intensity range", false);
 
-    registerFlag_("sort", "Sorts the output according to RT and m/z.");
+    registerFlag_("sort", "Sorts the output according to RT and m/z.", "Sort");
 
     registerTOPPSubsection_("peak_options", "Peak data options");
-    registerDoubleOption_("peak_options:sn", "<s/n ratio>", 0, "Write peaks with S/N > 'sn' values only", false);
-    registerIntList_("peak_options:rm_pc_charge", "i j ...", IntList(), "Remove MS(2) spectra with these precursor charges. All spectra without precursor are kept!", false);
-    registerStringOption_("peak_options:pc_mz_range", "[min]:[max]", ":", "MSn (n>=2) precursor filtering according to their m/z value. Do not use this flag in conjunction with 'mz', unless you want to actually remove peaks in spectra (see 'mz'). RT filtering is covered by 'rt' and compatible with this flag.", false);
-    registerDoubleList_("peak_options:pc_mz_list", "mz_1 mz_2 ...", DoubleList(), "List of m/z values. If a precursor window covers ANY of these values, the corresponding MS/MS spectrum will be kept.", false);
-    registerIntList_("peak_options:level", "i j ...", ListUtils::create<Int>("1,2,3"), "MS levels to extract", false);
-    registerFlag_("peak_options:sort_peaks", "Sorts the peaks according to m/z");
-    registerFlag_("peak_options:no_chromatograms", "No conversion to space-saving real chromatograms, e.g. from SRM scans");
-    registerFlag_("peak_options:remove_chromatograms", "Removes chromatograms stored in a file");
-    registerFlag_("peak_options:remove_empty", "Removes spectra and chromatograms without peaks.");
-    registerFlag_("peak_options:remove_metadataarrays", "Remove all binary data (e.g. ion mobility), except m/z and intensity.");
-    registerStringOption_("peak_options:mz_precision", "32 or 64", "64", "Store base64 encoded m/z data using 32 or 64 bit precision", false);
+    registerDoubleOption_("peak_options:sn", "<s/n ratio>", 0, "Write peaks with S/N > 'sn' values only", "S/N", false);
+    registerIntList_("peak_options:rm_pc_charge", "i j ...", IntList(), "Remove MS(2) spectra with these precursor charges. All spectra without precursor are kept!", "Remove precursor charge", false);
+    registerStringOption_("peak_options:pc_mz_range", "[min]:[max]", ":", "MSn (n>=2) precursor filtering according to their m/z value. Do not use this flag in conjunction with 'mz', unless you want to actually remove peaks in spectra (see 'mz'). RT filtering is covered by 'rt' and compatible with this flag.", "Precursor m/z range", false);
+    registerDoubleList_("peak_options:pc_mz_list", "mz_1 mz_2 ...", DoubleList(), "List of m/z values. If a precursor window covers ANY of these values, the corresponding MS/MS spectrum will be kept.", "Precursor m/z list", false);
+    registerIntList_("peak_options:level", "i j ...", ListUtils::create<Int>("1,2,3"), "MS levels to extract", "MS level", false);
+    registerFlag_("peak_options:sort_peaks", "Sorts the peaks according to m/z", "Sort peaks");
+    registerFlag_("peak_options:no_chromatograms", "No conversion to space-saving real chromatograms, e.g. from SRM scans", "No chromatograms");
+    registerFlag_("peak_options:remove_chromatograms", "Removes chromatograms stored in a file", "Remove chromatograms");
+    registerFlag_("peak_options:remove_empty", "Removes spectra and chromatograms without peaks.", "Remove empty");
+    registerFlag_("peak_options:remove_metadataarrays", "Remove all binary data (e.g. ion mobility), except m/z and intensity.", "Remove arrays");
+    registerStringOption_("peak_options:mz_precision", "32 or 64", "64", "Store base64 encoded m/z data using 32 or 64 bit precision", "m/z precision", false);
     setValidStrings_("peak_options:mz_precision", ListUtils::create<std::string>("32,64"));
-    registerStringOption_("peak_options:int_precision", "32 or 64", "32", "Store base64 encoded intensity data using 32 or 64 bit precision", false);
+    registerStringOption_("peak_options:int_precision", "32 or 64", "32", "Store base64 encoded intensity data using 32 or 64 bit precision", "Int precision", false);
     setValidStrings_("peak_options:int_precision", ListUtils::create<std::string>("32,64"));
-    registerStringOption_("peak_options:indexed_file", "true or false", "true", "Whether to add an index to the file when writing", false);
+    registerStringOption_("peak_options:indexed_file", "true or false", "true", "Whether to add an index to the file when writing", "Indexed file", false);
     setValidStrings_("peak_options:indexed_file", ListUtils::create<std::string>("true,false"));
 
-    registerStringOption_("peak_options:zlib_compression", "true or false", "false", "Whether to store data with zlib compression (lossless compression)", false);
+    registerStringOption_("peak_options:zlib_compression", "true or false", "false", "Whether to store data with zlib compression (lossless compression)", "Zlib compression", false);
     setValidStrings_("peak_options:zlib_compression", ListUtils::create<std::string>("true,false"));
-    registerStringOption_("peak_options:zstd_compression", "true or false", "false", "Whether to store data with Zstandard (zstd) compression instead of zlib (lossless compression; mzML only). Attention: not all external tools can read zstd-compressed mzML files yet.", false, true);
+    registerStringOption_("peak_options:zstd_compression", "true or false", "false", "Whether to store data with Zstandard (zstd) compression instead of zlib (lossless compression; mzML only). Attention: not all external tools can read zstd-compressed mzML files yet.", "Zstd compression", false, true);
     setValidStrings_("peak_options:zstd_compression", ListUtils::create<std::string>("true,false"));
 
     registerTOPPSubsection_("peak_options:numpress", "Numpress compression for peak data");
-    registerStringOption_("peak_options:numpress:masstime", "<compression_scheme>", "none", "Apply MS Numpress compression algorithms in m/z or rt dimension (recommended: linear)", false);
+    registerStringOption_("peak_options:numpress:masstime", "<compression_scheme>", "none", "Apply MS Numpress compression algorithms in m/z or rt dimension (recommended: linear)", "MSNumpress mass-time", false);
     setValidStrings_("peak_options:numpress:masstime", MSNumpressCoder::NamesOfNumpressCompression, (int)MSNumpressCoder::SIZE_OF_NUMPRESSCOMPRESSION);
-    registerDoubleOption_("peak_options:numpress:lossy_mass_accuracy", "<error>", -1.0, "Desired (absolute) m/z accuracy for lossy compression (e.g. use 0.0001 for a mass accuracy of 0.2 ppm at 500 m/z, default uses -1.0 for maximal accuracy).", false, true);
-    registerStringOption_("peak_options:numpress:intensity", "<compression_scheme>", "none", "Apply MS Numpress compression algorithms in intensity dimension (recommended: slof or pic)", false);
+    registerDoubleOption_("peak_options:numpress:lossy_mass_accuracy", "<error>", -1.0, "Desired (absolute) m/z accuracy for lossy compression (e.g. use 0.0001 for a mass accuracy of 0.2 ppm at 500 m/z, default uses -1.0 for maximal accuracy).", "Lossy mass accuracy", false, true);
+    registerStringOption_("peak_options:numpress:intensity", "<compression_scheme>", "none", "Apply MS Numpress compression algorithms in intensity dimension (recommended: slof or pic)", "Numpress intensity", false);
     setValidStrings_("peak_options:numpress:intensity", MSNumpressCoder::NamesOfNumpressCompression, (int)MSNumpressCoder::SIZE_OF_NUMPRESSCOMPRESSION);
-    registerStringOption_("peak_options:numpress:float_da", "<compression_scheme>", "none", "Apply MS Numpress compression algorithms for the float data arrays (recommended: slof or pic)", false);
+    registerStringOption_("peak_options:numpress:float_da", "<compression_scheme>", "none", "Apply MS Numpress compression algorithms for the float data arrays (recommended: slof or pic)", "MSNumpress float", false);
     setValidStrings_("peak_options:numpress:float_da", MSNumpressCoder::NamesOfNumpressCompression, (int)MSNumpressCoder::SIZE_OF_NUMPRESSCOMPRESSION);
 
     registerTOPPSubsection_("spectra", "Remove spectra or select spectra (removing all others) with certain properties");
-    registerFlag_("spectra:remove_zoom", "Remove zoom (enhanced resolution) scans");
+    registerFlag_("spectra:remove_zoom", "Remove zoom (enhanced resolution) scans", "Remove zoom");
 
-    registerStringOption_("spectra:remove_mode", "<mode>", "", "Remove scans by scan mode", false);
+    registerStringOption_("spectra:remove_mode", "<mode>", "", "Remove scans by scan mode", "Remove mode", false);
     setValidStrings_("spectra:remove_mode", InstrumentSettings::NamesOfScanMode, (int)static_cast<size_t>(InstrumentSettings::ScanMode::SIZE_OF_SCANMODE));
 
     addEmptyLine_();
-    registerStringOption_("spectra:remove_activation", "<activation>", "", "Remove MSn scans where any of its precursors features a certain activation method", false);
+    registerStringOption_("spectra:remove_activation", "<activation>", "", "Remove MSn scans where any of its precursors features a certain activation method", "Remove activation", false);
     setValidStrings_("spectra:remove_activation", Precursor::NamesOfActivationMethod, (int)Precursor::ActivationMethod::SIZE_OF_ACTIVATIONMETHOD);
 
-    registerStringOption_("spectra:remove_collision_energy", "[min]:[max]", ":", "Remove MSn scans with a collision energy in the given interval", false);
-    registerStringOption_("spectra:remove_isolation_window_width", "[min]:[max]", ":", "Remove MSn scans whose isolation window width is in the given interval", false);
+    registerStringOption_("spectra:remove_collision_energy", "[min]:[max]", ":", "Remove MSn scans with a collision energy in the given interval", "Remove collision energy", false);
+    registerStringOption_("spectra:remove_isolation_window_width", "[min]:[max]", ":", "Remove MSn scans whose isolation window width is in the given interval", "Remove isolation window width", false);
 
     addEmptyLine_();
-    registerFlag_("spectra:select_zoom", "Select zoom (enhanced resolution) scans");
-    registerStringOption_("spectra:select_mode", "<mode>", "", "Selects scans by scan mode\n", false);
+    registerFlag_("spectra:select_zoom", "Select zoom (enhanced resolution) scans", "Select zoom");
+    registerStringOption_("spectra:select_mode", "<mode>", "", "Selects scans by scan mode\n", "Select mode", false);
     setValidStrings_("spectra:select_mode", InstrumentSettings::NamesOfScanMode, (int)static_cast<size_t>(InstrumentSettings::ScanMode::SIZE_OF_SCANMODE));
-    registerStringOption_("spectra:select_activation", "<activation>", "", "Retain MSn scans where any of its precursors features a certain activation method", false);
+    registerStringOption_("spectra:select_activation", "<activation>", "", "Retain MSn scans where any of its precursors features a certain activation method", "Select activation", false);
     setValidStrings_("spectra:select_activation", Precursor::NamesOfActivationMethod, (int)Precursor::ActivationMethod::SIZE_OF_ACTIVATIONMETHOD);
-    registerStringOption_("spectra:select_collision_energy", "[min]:[max]", ":", "Select MSn scans with a collision energy in the given interval", false);
-    registerStringOption_("spectra:select_isolation_window_width", "[min]:[max]", ":", "Select MSn scans whose isolation window width is in the given interval", false);
+    registerStringOption_("spectra:select_collision_energy", "[min]:[max]", ":", "Select MSn scans with a collision energy in the given interval", "Select collision energy", false);
+    registerStringOption_("spectra:select_isolation_window_width", "[min]:[max]", ":", "Select MSn scans whose isolation window width is in the given interval", "Select isolation window width", false);
 
     addEmptyLine_();
-    registerStringOption_("spectra:select_polarity", "<polarity>", "", "Retain MSn scans with a certain scan polarity", false);
+    registerStringOption_("spectra:select_polarity", "<polarity>", "", "Retain MSn scans with a certain scan polarity", "Select polarity", false);
     setValidStrings_("spectra:select_polarity", IonSource::NamesOfPolarity, static_cast<int>(IonSource::Polarity::SIZE_OF_POLARITY));
 
     registerTOPPSubsection_("spectra:blackorwhitelist", "Black or white listing of of MS2 spectra by spectral similarity");
     registerInputFile_("spectra:blackorwhitelist:file", "<file>", "",   "Input file containing MS2 spectra that should be retained or removed from the mzML file!\n"
-                                                                        "Matching tolerances are taken from 'spectra:blackorwhitelist:similarity_threshold|rt|mz' options.\n", false);
+                                                                        "Matching tolerances are taken from 'spectra:blackorwhitelist:similarity_threshold|rt|mz' options.\n", "Blacklist file", false);
     setValidFormats_("spectra:blackorwhitelist:file", ListUtils::create<std::string>("mzML"));
-    registerDoubleOption_("spectra:blackorwhitelist:similarity_threshold", "<similarity>", -1, "Similarity threshold when matching MS2 spectra. (-1 = disabled).", false);
-    registerDoubleOption_("spectra:blackorwhitelist:rt", "tolerance", 0.01, "Retention tolerance [s] when matching precursor positions. (-1 = disabled)", false);
-    registerDoubleOption_("spectra:blackorwhitelist:mz", "tolerance", 0.01, "m/z tolerance [Th] when matching precursor positions. (-1 = disabled)", false);
-    registerStringOption_("spectra:blackorwhitelist:use_ppm_tolerance", "", "false", "If ppm tolerance should be used. Otherwise Da are used.", false, false);
-    registerStringOption_("spectra:blackorwhitelist:blacklist", "", "true", "True: remove matched MS2. False: retain matched MS2 spectra. Other levels are kept", false, false);
+    registerDoubleOption_("spectra:blackorwhitelist:similarity_threshold", "<similarity>", -1, "Similarity threshold when matching MS2 spectra. (-1 = disabled).", "MS2 similarity", false);
+    registerDoubleOption_("spectra:blackorwhitelist:rt", "tolerance", 0.01, "Retention tolerance [s] when matching precursor positions. (-1 = disabled)", "Blacklist RT", false);
+    registerDoubleOption_("spectra:blackorwhitelist:mz", "tolerance", 0.01, "m/z tolerance [Th] when matching precursor positions. (-1 = disabled)", "Blacklist m/z", false);
+    registerStringOption_("spectra:blackorwhitelist:use_ppm_tolerance", "", "false", "If ppm tolerance should be used. Otherwise Da are used.", "Use ppm tolerance", false, false);
+    registerStringOption_("spectra:blackorwhitelist:blacklist", "", "true", "True: remove matched MS2. False: retain matched MS2 spectra. Other levels are kept", "Spectral blacklist", false, false);
     setValidStrings_("spectra:blackorwhitelist:blacklist", ListUtils::create<std::string>("false,true"));
     setMinFloat_("spectra:blackorwhitelist:similarity_threshold", -1.0);
     setMaxFloat_("spectra:blackorwhitelist:similarity_threshold", 1.0);
 
-    registerStringOption_("spectra:replace_pc_charge", "in_charge:out_charge", ":", "Replaces in_charge with out_charge in all precursors.", false, false);
+    registerStringOption_("spectra:replace_pc_charge", "in_charge:out_charge", ":", "Replaces in_charge with out_charge in all precursors.", "Replace precursor charge", false, false);
     addEmptyLine_();
     registerTOPPSubsection_("feature", "Feature data options");
-    registerStringOption_("feature:q", "[min]:[max]", ":", "Overall quality range to extract [0:1]", false);
+    registerStringOption_("feature:q", "[min]:[max]", ":", "Overall quality range to extract [0:1]", "Quality range", false);
 
     addEmptyLine_();
     registerTOPPSubsection_("consensus", "Consensus feature data options");
-    registerIntList_("consensus:map", "i j ...", ListUtils::create<Int>(""), "Non-empty list of maps to be extracted from a consensus (indices are 0-based).", false);
-    registerFlag_("consensus:map_and", "Consensus features are kept only if they contain exactly one feature from each map (as given above in 'map')");
+    registerIntList_("consensus:map", "i j ...", ListUtils::create<Int>(""), "Non-empty list of maps to be extracted from a consensus (indices are 0-based).", "Consensus map", false);
+    registerFlag_("consensus:map_and", "Consensus features are kept only if they contain exactly one feature from each map (as given above in 'map')", "Map and");
 
     // black and white listing
     registerTOPPSubsection_("consensus:blackorwhitelist", "Black or white listing of of MS2 spectra by consensus features");
-    registerStringOption_("consensus:blackorwhitelist:blacklist", "", "true", "True: remove matched MS2. False: retain matched MS2 spectra. Other levels are kept", false, false);
+    registerStringOption_("consensus:blackorwhitelist:blacklist", "", "true", "True: remove matched MS2. False: retain matched MS2 spectra. Other levels are kept", "Consensus blacklist", false, false);
     setValidStrings_("consensus:blackorwhitelist:blacklist", ListUtils::create<std::string>("false,true"));
 
     registerInputFile_("consensus:blackorwhitelist:file", "<file>", "", "Input file containing consensus features whose corresponding MS2 spectra should be removed from the mzML file!\n"
                                                                         "Matching tolerances are taken from 'consensus:blackorwhitelist:rt' and 'consensus:blackorwhitelist:mz' options.\n"
-                                                                        "If consensus:blackorwhitelist:maps is specified, only these will be used.\n", false);
+                                                                        "If consensus:blackorwhitelist:maps is specified, only these will be used.\n", "Blacklist file", false);
     setValidFormats_("consensus:blackorwhitelist:file", ListUtils::create<std::string>("consensusXML"));
-    registerIntList_("consensus:blackorwhitelist:maps", "i j ...", ListUtils::create<Int>(""), "Maps used for black/white list filtering", false);
+    registerIntList_("consensus:blackorwhitelist:maps", "i j ...", ListUtils::create<Int>(""), "Maps used for black/white list filtering", "Maps", false);
 
-    registerDoubleOption_("consensus:blackorwhitelist:rt", "tolerance", 60.0, "Retention tolerance [s] for precursor to consensus feature position", false);
-    registerDoubleOption_("consensus:blackorwhitelist:mz", "tolerance", 0.01, "m/z tolerance [Th] for precursor to consensus feature position", false);
-    registerStringOption_("consensus:blackorwhitelist:use_ppm_tolerance", "", "false", "If ppm tolerance should be used. Otherwise Da are used.", false, false);
+    registerDoubleOption_("consensus:blackorwhitelist:rt", "tolerance", 60.0, "Retention tolerance [s] for precursor to consensus feature position", "Blacklist RT", false);
+    registerDoubleOption_("consensus:blackorwhitelist:mz", "tolerance", 0.01, "m/z tolerance [Th] for precursor to consensus feature position", "Blacklist m/z", false);
+    registerStringOption_("consensus:blackorwhitelist:use_ppm_tolerance", "", "false", "If ppm tolerance should be used. Otherwise Da are used.", "Use ppm tolerance", false, false);
 
     setValidStrings_("consensus:blackorwhitelist:use_ppm_tolerance", ListUtils::create<std::string>("false,true"));
 
@@ -524,33 +524,33 @@ protected:
 
     addEmptyLine_();
     registerTOPPSubsection_("f_and_c", "Feature & Consensus data options");
-    registerStringOption_("f_and_c:charge", "[min]:[max]", ":", "Charge range to extract", false);
-    registerStringOption_("f_and_c:size", "[min]:[max]", ":", "Size range to extract", false);
-    registerStringList_("f_and_c:remove_meta", "<name> 'lt|eq|gt' <value>", StringList(), "Expects a 3-tuple (=3 entries in the list), i.e. <name> 'lt|eq|gt' <value>; the first is the name of meta value, followed by the comparison operator (equal, less or greater) and the value to compare to. All comparisons are done after converting the given value to the corresponding data value type of the meta value (for lists, this simply compares length, not content!)!", false);
-    registerFlag_("f_and_c:remove_hull", "Remove hull from features.", false);
+    registerStringOption_("f_and_c:charge", "[min]:[max]", ":", "Charge range to extract", "Feature charge", false);
+    registerStringOption_("f_and_c:size", "[min]:[max]", ":", "Size range to extract", "Feature size", false);
+    registerStringList_("f_and_c:remove_meta", "<name> 'lt|eq|gt' <value>", StringList(), "Expects a 3-tuple (=3 entries in the list), i.e. <name> 'lt|eq|gt' <value>; the first is the name of meta value, followed by the comparison operator (equal, less or greater) and the value to compare to. All comparisons are done after converting the given value to the corresponding data value type of the meta value (for lists, this simply compares length, not content!)!", "Remove meta", false);
+    registerFlag_("f_and_c:remove_hull", "Remove hull from features.", "Remove hull", false);
 
     addEmptyLine_();
     // XXX: Change description
     registerTOPPSubsection_("id", "ID options. The Priority of the id-flags is: remove_annotated_features / remove_unannotated_features -> remove_clashes -> keep_best_score_id -> sequences_whitelist  / accessions_whitelist");
-    registerFlag_("id:remove_clashes", "Remove features with id clashes (different sequences mapped to one feature)", true);
-    registerFlag_("id:keep_best_score_id", "in case of multiple peptide identifications, keep only the id with best score");
-    registerStringList_("id:sequences_whitelist", "<sequence>", StringList(), "Keep only features containing whitelisted substrings, e.g. features containing LYSNLVER or the modification (Oxidation). To control comparison method used for whitelisting, see 'id:sequence_comparison_method'.", false);
-    registerStringOption_("id:sequence_comparison_method", "substring|exact", "substring", "Comparison method used to determine if a feature is whitelisted.", false, true);
-    registerStringList_("id:accessions_whitelist", "<accessions>", StringList(), "keep only features with white listed accessions, e.g. sp|P02662|CASA1_BOVIN", false);
+    registerFlag_("id:remove_clashes", "Remove features with id clashes (different sequences mapped to one feature)", "Remove clashes", true);
+    registerFlag_("id:keep_best_score_id", "in case of multiple peptide identifications, keep only the id with best score", "Keep best score ID");
+    registerStringList_("id:sequences_whitelist", "<sequence>", StringList(), "Keep only features containing whitelisted substrings, e.g. features containing LYSNLVER or the modification (Oxidation). To control comparison method used for whitelisting, see 'id:sequence_comparison_method'.", "Sequences whitelist", false);
+    registerStringOption_("id:sequence_comparison_method", "substring|exact", "substring", "Comparison method used to determine if a feature is whitelisted.", "Sequence comparison method", false, true);
+    registerStringList_("id:accessions_whitelist", "<accessions>", StringList(), "keep only features with white listed accessions, e.g. sp|P02662|CASA1_BOVIN", "Accessions whitelist", false);
     // XXX: Proper description of this parameter.
     setValidStrings_("id:sequence_comparison_method", ListUtils::create<std::string>("substring,exact"));
-    registerFlag_("id:remove_annotated_features", "Remove features with annotations");
-    registerFlag_("id:remove_unannotated_features", "Remove features without annotations");
-    registerFlag_("id:remove_unassigned_ids", "Remove unassigned peptide identifications");
+    registerFlag_("id:remove_annotated_features", "Remove features with annotations", "Remove annotated features");
+    registerFlag_("id:remove_unannotated_features", "Remove features without annotations", "Remove unannotated features");
+    registerFlag_("id:remove_unassigned_ids", "Remove unassigned peptide identifications", "Remove unassigned IDs");
     registerInputFile_("id:blacklist", "<file>", "", "Input file containing MS2 identifications whose corresponding MS2 spectra should be removed from the mzML file!\n"
                                                      "Matching tolerances are taken from 'id:rt' and 'id:mz' options.\n"
-                                                     "This tool will require all IDs to be matched to an MS2 spectrum, and quit with error otherwise. Use 'id:blacklist_imperfect' to allow for mismatches.", false);
+                                                     "This tool will require all IDs to be matched to an MS2 spectrum, and quit with error otherwise. Use 'id:blacklist_imperfect' to allow for mismatches.", "ID blacklist", false);
     setValidFormats_("id:blacklist", ListUtils::create<std::string>("idXML"));
-    registerDoubleOption_("id:rt", "tolerance", 0.1, "Retention tolerance [s] for precursor to id position", false);
-    registerDoubleOption_("id:mz", "tolerance", 0.001, "m/z tolerance [Th] for precursor to id position", false);
+    registerDoubleOption_("id:rt", "tolerance", 0.1, "Retention tolerance [s] for precursor to id position", "ID RT", false);
+    registerDoubleOption_("id:mz", "tolerance", 0.001, "m/z tolerance [Th] for precursor to id position", "ID m/z", false);
     setMinFloat_("id:rt", 0);
     setMinFloat_("id:mz", 0);
-    registerFlag_("id:blacklist_imperfect", "Allow for mismatching precursor positions (see 'id:blacklist')");
+    registerFlag_("id:blacklist_imperfect", "Allow for mismatching precursor positions (see 'id:blacklist')", "Blacklist imperfect");
 
 
     addEmptyLine_();

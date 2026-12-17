@@ -100,40 +100,40 @@ protected:
   void registerOptionsAndFlags_() override
   {
     // thirdparty executable 
-    registerInputFile_("executable", "<jar>", "novor.jar", "novor.jar", false, false, ListUtils::create<std::string>("skipexists"));
+    registerInputFile_("executable", "<jar>", "novor.jar", "novor.jar", "Executable", false, false, ListUtils::create<std::string>("skipexists"));
     // input, output and parameter file 
-    registerInputFile_("in", "<file>", "", "MzML Input file");
+    registerInputFile_("in", "<file>", "", "MzML Input file", "Input file");
     setValidFormats_("in", ListUtils::create<std::string>("mzML"));
-    registerOutputFile_("out", "<file>", "", "Novor idXML output");
+    registerOutputFile_("out", "<file>", "", "Novor idXML output", "Output file");
     setValidFormats_("out", ListUtils::create<std::string>("idXML"));
     // enzyme
-    registerStringOption_("enzyme", "<choice>", "Trypsin", "Digestion enzyme - currently only Trypsin is supported ", false);
+    registerStringOption_("enzyme", "<choice>", "Trypsin", "Digestion enzyme - currently only Trypsin is supported ", "Enzyme", false);
     setValidStrings_("enzyme", ListUtils::create<std::string>("Trypsin"));
     // instrument
-    registerStringOption_("fragmentation", "<choice>", "CID", "Fragmentation method", false);
+    registerStringOption_("fragmentation", "<choice>", "CID", "Fragmentation method", "Fragmentation", false);
     setValidStrings_("fragmentation", ListUtils::create<std::string>("CID,HCD"));
-    registerStringOption_("massAnalyzer", "<choice>" , "Trap", "MassAnalyzer e.g. (Oritrap CID-Trap, CID-FT, HCD-FT; QTof CID-TOF)", false);
+    registerStringOption_("massAnalyzer", "<choice>" , "Trap", "MassAnalyzer e.g. (Oritrap CID-Trap, CID-FT, HCD-FT; QTof CID-TOF)", "Mass analyzer", false);
     setValidStrings_("massAnalyzer", ListUtils::create<std::string>("Trap,TOF,FT"));
     // mass error tolerance
-    registerDoubleOption_("fragment_mass_tolerance", "<double>", 0.5, "Fragmentation error tolerance  (Da)", false);
-    registerDoubleOption_("precursor_mass_tolerance", "<double>" , 15.0, "Precursor error tolerance  (ppm or Da)", false);
-    registerStringOption_("precursor_error_units", "<choice>", "ppm", "Unit of precursor mass tolerance", false);
+    registerDoubleOption_("fragment_mass_tolerance", "<double>", 0.5, "Fragmentation error tolerance  (Da)", "Fragment mass tolerance", false);
+    registerDoubleOption_("precursor_mass_tolerance", "<double>" , 15.0, "Precursor error tolerance  (ppm or Da)", "Precursor mass tolerance", false);
+    registerStringOption_("precursor_error_units", "<choice>", "ppm", "Unit of precursor mass tolerance", "Precursor error units", false);
     setValidStrings_("precursor_error_units", ListUtils::create<std::string>("ppm,Da"));
     // post-translational-modification
-    registerStringList_("variable_modifications", "<mods>", vector<std::string>(), "Variable modifications", false);
+    registerStringList_("variable_modifications", "<mods>", vector<std::string>(), "Variable modifications", "Variable modifications", false);
     setValidStrings_("variable_modifications", ListUtils::create<std::string>("Acetyl (K),Acetyl (N-term),Amidated (C-term),Ammonia-loss (N-term C),Biotin (K),Biotin (N-term),Carbamidomethyl (C),Carbamyl (K),Carbamyl (N-term),Carboxymethyl (C),Deamidated (NQ),Dehydrated (N-term C),Dioxidation (M),Methyl (C-term),Methyl (DE),Oxidation (M),Oxidation (HW),Phospho (ST),Phospho (Y),Pyro-carbamidomethyl (N-term C),Pyro-Glu (E),Pyro-Glu (Q),Sodium (C-term),Sodium (DE),Sulfo (STY),Trimethyl (RK)"));
-    registerStringList_("fixed_modifications", "<mods>", vector<std::string>(), "Fixed modifications", false);
+    registerStringList_("fixed_modifications", "<mods>", vector<std::string>(), "Fixed modifications", "Fixed modifications", false);
     setValidStrings_("fixed_modifications", ListUtils::create<std::string>("Acetyl (K),Acetyl (N-term),Amidated (C-term),Ammonia-loss (N-term C),Biotin (K),Biotin (N-term),Carbamidomethyl (C),Carbamyl (K),Carbamyl (N-term),Carboxymethyl (C),Deamidated (NQ),Dehydrated (N-term C),Dioxidation (M),Methyl (C-term),Methyl (DE),Oxidation (M),Oxidation (HW),Phospho (ST),Phospho (Y),Pyro-carbamidomethyl (N-term C),Pyro-Glu (E),Pyro-Glu (Q),Sodium (C-term),Sodium (DE),Sulfo (STY),Trimethyl (RK)"));
    // forbidden residues
-   registerStringList_("forbiddenResidues", "<mods>", vector<std::string>(), "Forbidden Resiudes", false);
+   registerStringList_("forbiddenResidues", "<mods>", vector<std::string>(), "Forbidden Resiudes", "Forbidden residues", false);
    setValidStrings_("forbiddenResidues", ListUtils::create<std::string>("I,U"));
  
    // parameter novorFile will not be wrapped here
-   registerInputFile_("novorFile", "<file>", "", "File to introduce customized algorithm parameters for advanced users (otional .novor file)", false);
+   registerInputFile_("novorFile", "<file>", "", "File to introduce customized algorithm parameters for advanced users (otional .novor file)", "Novor file", false);
    setValidFormats_("novorFile", ListUtils::create<std::string>("novor"));
    
-   registerInputFile_("java_executable", "<file>", "java", "The Java executable. Usually Java is on the system PATH. If Java is not found, use this parameter to specify the full path to Java", false, false, ListUtils::create<std::string>("skipexists"));
-   registerIntOption_("java_memory", "<num>", 3500, "Maximum Java heap size (in MB)", false);
+   registerInputFile_("java_executable", "<file>", "java", "The Java executable. Usually Java is on the system PATH. If Java is not found, use this parameter to specify the full path to Java", "Java executable", false, false, ListUtils::create<std::string>("skipexists"));
+   registerIntOption_("java_memory", "<num>", 3500, "Maximum Java heap size (in MB)", "Java memory", false);
 
   }
 

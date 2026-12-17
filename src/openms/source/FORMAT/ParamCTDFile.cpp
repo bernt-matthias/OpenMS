@@ -176,6 +176,11 @@ namespace OpenMS
 
         os << " description=\"" << escapeXML(description) << "\"";
 
+        if (!param_it->short_description.empty())
+        {
+          os << " short_description=\"" << escapeXML(param_it->short_description) << "\"";
+        }
+
         if (tag_list.contains("required"))
         {
           os << R"( required="true")";

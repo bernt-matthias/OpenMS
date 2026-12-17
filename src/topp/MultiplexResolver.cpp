@@ -76,13 +76,13 @@ class TOPPMultiplexResolver :
 private:
   void registerOptionsAndFlags_() override
   {
-    registerInputFile_("in", "<file>", "", "Peptide multiplets with assigned sequence information");
+    registerInputFile_("in", "<file>", "", "Peptide multiplets with assigned sequence information", "Input file");
     setValidFormats_("in", ListUtils::create<std::string>("consensusXML"));
-    registerInputFile_("in_blacklist", "<file>", "", "Optional input containing spectral peaks blacklisted during feature detection. Needed for generation of dummy features. If it records which feature reserved each peak (FeatureFinderMultiplex -out_blacklist), 'algorithm:use_blacklist_owners' lets only peaks of other multiplets make a dummy feature not quantifiable; the multiplets then need the feature ids FeatureFinderMultiplex writes (-out_multiplets).", false);
+    registerInputFile_("in_blacklist", "<file>", "", "Optional input containing spectral peaks blacklisted during feature detection. Needed for generation of dummy features. If it records which feature reserved each peak (FeatureFinderMultiplex -out_blacklist), 'algorithm:use_blacklist_owners' lets only peaks of other multiplets make a dummy feature not quantifiable; the multiplets then need the feature ids FeatureFinderMultiplex writes (-out_multiplets).", "Blacklist input", false);
     setValidFormats_("in_blacklist", ListUtils::create<std::string>("mzML"));
-    registerOutputFile_("out", "<file>", "", "Complete peptide multiplets.");
+    registerOutputFile_("out", "<file>", "", "Complete peptide multiplets.", "Output file");
     setValidFormats_("out", ListUtils::create<std::string>("consensusXML"));
-    registerOutputFile_("out_conflicts", "<file>", "", "Optional output containing peptide multiplets without ID annotation or with conflicting quant/ID information.", false);
+    registerOutputFile_("out_conflicts", "<file>", "", "Optional output containing peptide multiplets without ID annotation or with conflicting quant/ID information.", "Conflicts output", false);
     setValidFormats_("out_conflicts", ListUtils::create<std::string>("consensusXML"));
 
     // sections 'algorithm' and 'labels', as defined by the algorithm

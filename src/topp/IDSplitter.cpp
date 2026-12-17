@@ -80,11 +80,11 @@ protected:
 
   void registerOptionsAndFlags_() override
   {
-    registerInputFile_("in", "<file>", "", "Input file (data annotated with identifications)");
+    registerInputFile_("in", "<file>", "", "Input file (data annotated with identifications)", "Input file");
     setValidFormats_("in", ListUtils::create<std::string>("featureXML,consensusXML"));
-    registerOutputFile_("out", "<file>", "", "Output file (data without identifications). Either 'out' or 'id_out' are required. They can be used together.", false);
+    registerOutputFile_("out", "<file>", "", "Output file (data without identifications). Either 'out' or 'id_out' are required. They can be used together.", "Output file", false);
     setValidFormats_("out", ListUtils::create<std::string>("featureXML,consensusXML"));
-    registerOutputFile_("id_out", "<file>", "", "Output file (identifications). Either 'out' or 'id_out' are required. They can be used together.", false);
+    registerOutputFile_("id_out", "<file>", "", "Output file (identifications). Either 'out' or 'id_out' are required. They can be used together.", "ID output", false);
     setValidFormats_("id_out", ListUtils::create<std::string>("idXML"));
   }
 

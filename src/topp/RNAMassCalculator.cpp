@@ -91,21 +91,21 @@ protected:
 
   void registerOptionsAndFlags_() override
   {
-    registerInputFile_("in", "<file>", "", "Input file with RNA sequences and optionally charge numbers (mutually exclusive to 'in_seq')", false);
+    registerInputFile_("in", "<file>", "", "Input file with RNA sequences and optionally charge numbers (mutually exclusive to 'in_seq')", "Input file", false);
     setValidFormats_("in", {"txt"});
 
-    registerStringList_("in_seq", "<sequences>", StringList(), "List of RNA sequences (mutually exclusive to 'in')", false, false);
+    registerStringList_("in_seq", "<sequences>", StringList(), "List of RNA sequences (mutually exclusive to 'in')", "RNA sequences", false, false);
 
-    registerOutputFile_("out", "<file>", "", "Output file; if empty, output is written to the screen", false);
+    registerOutputFile_("out", "<file>", "", "Output file; if empty, output is written to the screen", "Output file", false);
     setValidFormats_("out", {"txt"});
 
-    registerIntList_("charge", "<numbers>", {0}, "List of charge states; required if 'in_seq' is given", false);
-    registerStringOption_("format", "<choice>", "list", "Output format ('list': human-readable list, 'table': CSV-like table, 'mass_only': mass values only, 'mz_only': m/z values only, 'formula_only': sum formula only)\n", false);
+    registerIntList_("charge", "<numbers>", {0}, "List of charge states; required if 'in_seq' is given", "Charge", false);
+    registerStringOption_("format", "<choice>", "list", "Output format ('list': human-readable list, 'table': CSV-like table, 'mass_only': mass values only, 'mz_only': m/z values only, 'formula_only': sum formula only)\n", "Output format", false);
     setValidStrings_("format", {"list", "table", "mass_only", "mz_only", "formula_only"});
-    registerFlag_("average_mass", "Compute average (instead of monoisotopic) oligonucleotide masses");
-    registerStringOption_("fragment_type", "<choice>", "full", "For what type of sequence/fragment the mass should be computed\n", false);
+    registerFlag_("average_mass", "Compute average (instead of monoisotopic) oligonucleotide masses", "Average mass");
+    registerStringOption_("fragment_type", "<choice>", "full", "For what type of sequence/fragment the mass should be computed\n", "Fragment type", false);
     setValidStrings_("fragment_type", ListUtils::create<std::string>("full,internal,5-prime,3-prime,a-B-ion,a-ion,b-ion,c-ion,d-ion,w-ion,x-ion,y-ion,z-ion"));
-    registerStringOption_("separator", "<sep>", "", "Field separator for 'table' output format; by default, the 'tab' character is used", false);
+    registerStringOption_("separator", "<sep>", "", "Field separator for 'table' output format; by default, the 'tab' character is used", "Separator", false);
   }
 
   double computeMass_(const NASequence& seq, Int charge) const

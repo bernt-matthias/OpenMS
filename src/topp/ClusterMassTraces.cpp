@@ -73,19 +73,19 @@ class TOPPClusterMassTraces
 
   void registerOptionsAndFlags_() override
   {
-    registerInputFile_("in","<file>","","Mass traces");
+    registerInputFile_("in","<file>","","Mass traces", "Input file");
     setValidFormats_("in",ListUtils::create<std::string>("consensusXML"));
 
-    registerOutputFile_("out","<file>","","output file");
+    registerOutputFile_("out","<file>","","output file", "Output file");
     setValidFormats_("out",ListUtils::create<std::string>("mzML"));
 
-    registerDoubleOption_("min_pearson_correlation", "<double>", 0.7, "Minimal pearson correlation score", false);
-    registerIntOption_("min_peak_nr", "<number>", 1, "Minimal peak nr to output pseudo spectra", false);
-    registerIntOption_("max_lag", "<number>", 1, "Maximal lag", false);
-    registerDoubleOption_("max_rt_apex_difference", "<double>", 5.0, "Maximal difference of the apex in retention time", false);
-    registerDoubleOption_("max_intensity_cutoff", "<double>", 0.0, "Maximal intensity to be added to a spectrum", false);
+    registerDoubleOption_("min_pearson_correlation", "<double>", 0.7, "Minimal pearson correlation score", "Min Pearson correlation", false);
+    registerIntOption_("min_peak_nr", "<number>", 1, "Minimal peak nr to output pseudo spectra", "Min peak count", false);
+    registerIntOption_("max_lag", "<number>", 1, "Maximal lag", "Max lag", false);
+    registerDoubleOption_("max_rt_apex_difference", "<double>", 5.0, "Maximal difference of the apex in retention time", "Max RT apex difference", false);
+    registerDoubleOption_("max_intensity_cutoff", "<double>", 0.0, "Maximal intensity to be added to a spectrum", "Max intensity cutoff", false);
 
-    registerDoubleOption_("add_precursor", "<double>", 0.0, "Add a precursor mass", false);
+    registerDoubleOption_("add_precursor", "<double>", 0.0, "Add a precursor mass", "Add precursor", false);
   }
 
  public:

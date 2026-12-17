@@ -110,9 +110,9 @@ protected:
 
   void registerOptionsAndFlags_() override
   {
-    registerInputFile_("in", "<file>", "", "input file in mzML format.\n");
+    registerInputFile_("in", "<file>", "", "input file in mzML format.\n", "Input file");
     setValidFormats_("in", ListUtils::create<std::string>("mzML"));
-    registerOutputFile_("out", "<file>", "", "output file in idXML format.\n");
+    registerOutputFile_("out", "<file>", "", "output file in idXML format.\n", "Output file");
     setValidFormats_("out", ListUtils::create<std::string>("idXML"));
 
     registerSubsection_("Mascot_server", "Mascot server details");

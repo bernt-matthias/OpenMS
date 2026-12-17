@@ -86,21 +86,21 @@ protected:
       "mzpeak",
 #endif
     };
-    registerInputFile_("in", "<file>", "", "input file");
+    registerInputFile_("in", "<file>", "", "input file", "Input file");
     setValidFormats_("in", in_types);
-    registerStringOption_("in_type", "<type>", "", "input file type -- default: determined from file extension or content", false);
+    registerStringOption_("in_type", "<type>", "", "input file type -- default: determined from file extension or content", "Input type", false);
     setValidStrings_("in_type", in_types);
-    registerOutputFile_("out", "<file>", "", "Optional output file. If left out, the output is written to the command line.", false);
+    registerOutputFile_("out", "<file>", "", "Optional output file. If left out, the output is written to the command line.", "Output file", false);
     setValidFormats_("out", {"txt"});
-    registerOutputFile_("out_tsv", "<file>", "", "Second optional output file. Tab separated flat text file.", false, true);
+    registerOutputFile_("out_tsv", "<file>", "", "Second optional output file. Tab separated flat text file.", "TSV output", false, true);
     setValidFormats_("out_tsv", {"tsv"});
-    registerFlag_("m", "Show meta information about the whole experiment");
-    registerFlag_("p", "Shows data processing information");
-    registerFlag_("s", "Computes a five-number statistics of intensities, qualities, and widths");
-    registerFlag_("d", "Show detailed listing of all spectra and chromatograms (peak files only)");
-    registerFlag_("c", "Check for corrupt data in the file (peak files only)");
-    registerFlag_("v", "Validate the file only (for mzML, mzData, mzXML, featureXML, idXML, consensusXML, pepXML)");
-    registerFlag_("i", "Check whether a given mzML file contains valid indices (conforming to the indexedmzML standard)");
+    registerFlag_("m", "Show meta information about the whole experiment", "Show metadata");
+    registerFlag_("p", "Shows data processing information", "Processing info");
+    registerFlag_("s", "Computes a five-number statistics of intensities, qualities, and widths", "Intensity statistics");
+    registerFlag_("d", "Show detailed listing of all spectra and chromatograms (peak files only)", "Detailed listing");
+    registerFlag_("c", "Check for corrupt data in the file (peak files only)", "Corruption check");
+    registerFlag_("v", "Validate the file only (for mzML, mzData, mzXML, featureXML, idXML, consensusXML, pepXML)", "Validate only");
+    registerFlag_("i", "Check whether a given mzML file contains valid indices (conforming to the indexedmzML standard)", "Index check");
   }
 
   ExitCodes outputTo_(ostream& os, ostream& os_tsv)

@@ -62,13 +62,13 @@ public:
 protected:
   void registerOptionsAndFlags_() override
   {
-    registerInputFile_("in", "<file>", "", "input file ");
+    registerInputFile_("in", "<file>", "", "input file ", "Input file");
     setValidFormats_("in", ListUtils::create<std::string>("mzML"));
-    registerStringOption_("out", "<file>", "", "base name of DTA output files (RT, m/z and extension are appended)");
+    registerStringOption_("out", "<file>", "", "base name of DTA output files (RT, m/z and extension are appended)", "Output file");
     registerStringOption_("mz", "[min]:[max]", ":", "m/z range of precursor peaks to extract.\n"
-                                                    "This option is ignored for MS level 1", false);
-    registerStringOption_("rt", "[min]:[max]", ":", "retention time range of spectra to extract [s]", false);
-    registerStringOption_("level", "i[,j]...", "1,2,3", "MS levels to extract", false);
+                                                    "This option is ignored for MS level 1", "m/z range", false);
+    registerStringOption_("rt", "[min]:[max]", ":", "retention time range of spectra to extract [s]", "RT range", false);
+    registerStringOption_("level", "i[,j]...", "1,2,3", "MS levels to extract", "MS level", false);
   }
 
   ExitCodes main_(int, const char**) override

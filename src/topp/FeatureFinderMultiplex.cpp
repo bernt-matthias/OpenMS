@@ -139,24 +139,24 @@ public:
 
   void registerOptionsAndFlags_() override
   {
-    registerInputFile_("in", "<file>", "", "LC-MS dataset in either centroid or profile mode");
+    registerInputFile_("in", "<file>", "", "LC-MS dataset in either centroid or profile mode", "Input file");
     setValidFormats_("in", {"mzML",
 #ifdef WITH_THERMO_RAW
       "raw",
 #endif
     });
-    registerOutputFile_("out", "<file>", "", "Output file containing the individual peptide features.", false);
+    registerOutputFile_("out", "<file>", "", "Output file containing the individual peptide features.", "Output file", false);
     setValidFormats_("out", ListUtils::create<std::string>("featureXML"));
-    registerOutputFile_("out_multiplets", "<file>", "", "Optional output file containing all detected peptide groups (i.e. peptide pairs or triplets or singlets or ..). The m/z-RT positions correspond to the lightest peptide in each group.", false, true);
+    registerOutputFile_("out_multiplets", "<file>", "", "Optional output file containing all detected peptide groups (i.e. peptide pairs or triplets or singlets or ..). The m/z-RT positions correspond to the lightest peptide in each group.", "Multiplets output", false, true);
     setValidFormats_("out_multiplets", ListUtils::create<std::string>("consensusXML"));
-    registerOutputFile_("out_blacklist", "<file>", "", "Optional output file containing all peaks which have been associated with a peptide feature (and subsequently blacklisted), with the unique id of the feature that reserved each peak (integer data arrays 'owner_unique_id_high' and 'owner_unique_id_low', 0 if the feature was not reported).", false, true);
+    registerOutputFile_("out_blacklist", "<file>", "", "Optional output file containing all peaks which have been associated with a peptide feature (and subsequently blacklisted), with the unique id of the feature that reserved each peak (integer data arrays 'owner_unique_id_high' and 'owner_unique_id_low', 0 if the feature was not reported).", "Blacklist output", false, true);
     setValidFormats_("out_blacklist", ListUtils::create<std::string>("mzML"));
 
     addEmptyLine_();
     registerStringOption_("faims_merge_features", "<true/false>", "true",
       "For FAIMS data with multiple compensation voltages: Merge features representing the same analyte "
       "detected at different CV values into a single feature. Only features with DIFFERENT FAIMS CV values "
-      "are merged (same CV = different analytes). Has no effect on non-FAIMS data.", false);
+      "are merged (same CV = different analytes). Has no effect on non-FAIMS data.", "FAIMS merge features", false);
     setValidStrings_("faims_merge_features", {"true", "false"});
 
     registerFullParam_(FeatureFinderMultiplexAlgorithm().getDefaults());

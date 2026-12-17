@@ -140,17 +140,17 @@ protected:
 
   void registerOptionsAndFlags_() override
   {
-    registerInputFile_("in", "<file>", "", "Input file to convert.");
-    registerStringOption_("in_type", "<type>", "", "Input file type -- default: determined from file extension or content\n", false);
+    registerInputFile_("in", "<file>", "", "Input file to convert.", "Input file");
+    registerStringOption_("in_type", "<type>", "", "Input file type -- default: determined from file extension or content\n", "Input type", false);
     std::string formats("mzData,mzXML,mzML,cachedMzML,dta,dta2d,mgf,featureXML,consensusXML,ms2,fid,tsv,peplist,kroenik,edta");
     setValidFormats_("in", ListUtils::create<std::string>(formats));
     setValidStrings_("in_type", ListUtils::create<std::string>(formats));
     
-    registerStringOption_("read_method", "<method>", "regular", "Method to read the file", false);
+    registerStringOption_("read_method", "<method>", "regular", "Method to read the file", "Read method", false);
     std::string method("regular,indexed,indexed_parallel,streaming,cached,cached_parallel");
     setValidStrings_("read_method", ListUtils::create<std::string>(method));
 
-    registerStringOption_("loadData", "<method>", "true", "Whether to actually load and decode the binary data (or whether to skip decoding the binary data)", false);
+    registerStringOption_("loadData", "<method>", "true", "Whether to actually load and decode the binary data (or whether to skip decoding the binary data)", "Load data", false);
     std::string loadData("true,false");
     setValidStrings_("loadData", ListUtils::create<std::string>(loadData));
   }

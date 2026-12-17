@@ -91,47 +91,47 @@ protected:
 
   void registerOptionsAndFlags_() override
   {
-    registerInputFile_("in", "<directory>", "", "SIRIUS project directory");
+    registerInputFile_("in", "<directory>", "", "SIRIUS project directory", "Input file");
 
-    registerInputFile_("in_compoundinfo", "<file>", "", "Compound info table (.tsv file)");
+    registerInputFile_("in_compoundinfo", "<file>", "", "Compound info table (.tsv file)", "Input compound");
     setValidFormats_("in_compoundinfo", ListUtils::create<std::string>("tsv"));
 
-    registerOutputFile_("out", "<file>", "", "Assay library output file");
+    registerOutputFile_("out", "<file>", "", "Assay library output file", "Output file");
     setValidFormats_("out", ListUtils::create<std::string>("tsv,traML,pqp"));
 
-    registerDoubleOption_("ambiguity_resolution_mz_tolerance", "<num>", 10.0, "Mz tolerance for the resolution of identification ambiguity over multiple files", false);
-    registerStringOption_("ambiguity_resolution_mz_tolerance_unit", "<choice>", "ppm", "Unit of the ambiguity_resolution_mz_tolerance", false, true);
+    registerDoubleOption_("ambiguity_resolution_mz_tolerance", "<num>", 10.0, "Mz tolerance for the resolution of identification ambiguity over multiple files", "Ambiguity resolution m/z tolerance", false);
+    registerStringOption_("ambiguity_resolution_mz_tolerance_unit", "<choice>", "ppm", "Unit of the ambiguity_resolution_mz_tolerance", "Ambiguity resolution tolerance unit", false, true);
     setValidStrings_("ambiguity_resolution_mz_tolerance_unit", ListUtils::create<std::string>("ppm,Da"));
-    registerDoubleOption_("ambiguity_resolution_rt_tolerance", "<num>", 10.0, "RT tolerance in seconds for the resolution of identification ambiguity over multiple files", false);
-    registerDoubleOption_("total_occurrence_filter", "<num>", 0.1, "Filter compound based on total occurrence in analysed samples", false);
+    registerDoubleOption_("ambiguity_resolution_rt_tolerance", "<num>", 10.0, "RT tolerance in seconds for the resolution of identification ambiguity over multiple files", "Ambiguity resolution RT tolerance", false);
+    registerDoubleOption_("total_occurrence_filter", "<num>", 0.1, "Filter compound based on total occurrence in analysed samples", "Total occurrence filter", false);
     setMinFloat_("total_occurrence_filter", 0.0);
     setMaxFloat_("total_occurrence_filter", 1.0);
 
-    registerDoubleOption_("fragment_annotation_score_threshold", "<num>", 0.80, "Filters annotations based on the explained intensity of the peaks in a spectrum", false);
+    registerDoubleOption_("fragment_annotation_score_threshold", "<num>", 0.80, "Filters annotations based on the explained intensity of the peaks in a spectrum", "Fragment annotation score threshold", false);
     setMinFloat_("fragment_annotation_score_threshold", 0.0);
     setMaxFloat_("fragment_annotation_score_threshold", 1.0);
 
 
-    registerStringOption_("method", "<choice>", "highest_intensity", "Spectrum with the highest precursor intensity or a consensus spectrum is used for assay library construction (if no fragment annotation is used).",false);
+    registerStringOption_("method", "<choice>", "highest_intensity", "Spectrum with the highest precursor intensity or a consensus spectrum is used for assay library construction (if no fragment annotation is used).", "Library method",false);
     setValidStrings_("method", ListUtils::create<std::string>("highest_intensity,consensus_spectrum"));
 
-    registerFlag_("use_exact_mass", "Use exact mass for precursor and fragment annotations", false);
-    registerFlag_("exclude_ms2_precursor", "Excludes precursor in ms2 from transition list", false);
-    registerFlag_("use_known_unknowns", "Use features without identification information", false);
+    registerFlag_("use_exact_mass", "Use exact mass for precursor and fragment annotations", "Use exact mass", false);
+    registerFlag_("exclude_ms2_precursor", "Excludes precursor in ms2 from transition list", "Exclude MS2 precursor", false);
+    registerFlag_("use_known_unknowns", "Use features without identification information", "Use known unknowns", false);
 
     // transition extraction
-    registerIntOption_("min_transitions", "<int>", 3, "Minimal number of transitions", false);
-    registerIntOption_("max_transitions", "<int>", 6, "Maximal number of transitions", false);
-    registerDoubleOption_("transition_threshold", "<num>", 5, "Further transitions need at least x% of the maximum intensity (default 5%)", false);
-    registerDoubleOption_("min_fragment_mz", "<num>", 0.0, "Minimal m/z of a fragment ion choosen as a transition", false, true);
-    registerDoubleOption_("max_fragment_mz", "<num>", 2000.0, "Maximal m/z of a fragment ion choosen as a transition" , false, true);
+    registerIntOption_("min_transitions", "<int>", 3, "Minimal number of transitions", "Min transitions", false);
+    registerIntOption_("max_transitions", "<int>", 6, "Maximal number of transitions", "Max transitions", false);
+    registerDoubleOption_("transition_threshold", "<num>", 5, "Further transitions need at least x% of the maximum intensity (default 5%)", "Transition threshold", false);
+    registerDoubleOption_("min_fragment_mz", "<num>", 0.0, "Minimal m/z of a fragment ion choosen as a transition", "Min fragment m/z", false, true);
+    registerDoubleOption_("max_fragment_mz", "<num>", 2000.0, "Maximal m/z of a fragment ion choosen as a transition", "Max fragment m/z" , false, true);
     
     // decoys
-    registerFlag_("decoy_generation", "Decoys will be generated using the fragmentation tree re-rooting approach. This option does only work in combination with the fragment annotation via Sirius.", false);
-    registerStringOption_("decoy_generation_method", "<choice>", "original", "Uses different methods for decoy generation. Basis for the method is the fragmentation-tree re-rooting approach ('original'). This approach can be extended by using 'resolve_overlap', which will resolve overlapping target/decoy fragments by adding -CH2 mass to the overlapping decoy fragments. 'generate_missing_decoys' will add a -CH2 mass shift to the target fragments and use them as decoys if fragmentation-tree re-rooting failed. 'Both' combines the extended methods (resolve_overlap, generate_missing_decoys).",false);
+    registerFlag_("decoy_generation", "Decoys will be generated using the fragmentation tree re-rooting approach. This option does only work in combination with the fragment annotation via Sirius.", "Decoy generation", false);
+    registerStringOption_("decoy_generation_method", "<choice>", "original", "Uses different methods for decoy generation. Basis for the method is the fragmentation-tree re-rooting approach ('original'). This approach can be extended by using 'resolve_overlap', which will resolve overlapping target/decoy fragments by adding -CH2 mass to the overlapping decoy fragments. 'generate_missing_decoys' will add a -CH2 mass shift to the target fragments and use them as decoys if fragmentation-tree re-rooting failed. 'Both' combines the extended methods (resolve_overlap, generate_missing_decoys).", "Decoy generation method",false);
     setValidStrings_("decoy_generation_method", ListUtils::create<std::string>("original,resolve_overlap,generate_missing_decoys,both"));
-    registerDoubleOption_("decoy_resolution_mz_tolerance", "<num>", 10.0, "Mz tolerance for the resolution of overlapping m/z values for targets and decoys of one compound.", false);
-    registerStringOption_("decoy_resolution_mz_tolerance_unit", "<choice>", "ppm", "Unit of the decoy_resolution_mz_tolerance", false, true);
+    registerDoubleOption_("decoy_resolution_mz_tolerance", "<num>", 10.0, "Mz tolerance for the resolution of overlapping m/z values for targets and decoys of one compound.", "Decoy resolution m/z tolerance", false);
+    registerStringOption_("decoy_resolution_mz_tolerance_unit", "<choice>", "ppm", "Unit of the decoy_resolution_mz_tolerance", "Decoy resolution tolerance unit", false, true);
     setValidStrings_("decoy_resolution_mz_tolerance_unit", ListUtils::create<std::string>("ppm,Da"));
   }
 

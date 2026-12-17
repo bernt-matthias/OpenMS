@@ -136,7 +136,7 @@ protected:
   void registerOptionsAndFlags_() override
   {
 
-    registerInputFile_("in", "<file>", "", "Input file");
+    registerInputFile_("in", "<file>", "", "Input file", "Input file");
     setValidFormats_("in", { "mzML",
 #ifdef WITH_OPENTIMS
       "d",
@@ -145,150 +145,150 @@ protected:
       "raw",
 #endif
     });
-    registerOutputFile_("out", "<file>", "", "Output file (.idXML) or directory bundle (.idparquet) containing the search results.");
+    registerOutputFile_("out", "<file>", "", "Output file (.idXML) or directory bundle (.idparquet) containing the search results.", "Output file");
     setValidFormats_("out", { "idXML", "idparquet"} );
-    registerInputFile_("database", "<file>", "", "FASTA file", true, false, {"skipexists"});
+    registerInputFile_("database", "<file>", "", "FASTA file", "Database", true, false, {"skipexists"});
     setValidFormats_("database", { "FASTA" } );
     registerInputFile_("comet_executable", "<executable>",
       // choose the default value according to the platform where it will be executed
       "comet.exe", // this is the name on ALL platforms currently...
-      "The Comet executable. Provide a full or relative path, or make sure it can be found in your PATH environment.", true, false, {"is_executable"});
+      "The Comet executable. Provide a full or relative path, or make sure it can be found in your PATH environment.", "Comet executable", true, false, {"is_executable"});
 
     //
     // Optional parameters
     //
 
     //Files
-    registerOutputFile_("pin_out", "<file>", "", "Output file - for Percolator input", false);
+    registerOutputFile_("pin_out", "<file>", "", "Output file - for Percolator input", "Pin output", false);
     setValidFormats_("pin_out", ListUtils::create<std::string>("tsv"));
-    registerInputFile_("default_params_file", "<file>", "", "Default Comet params file. All parameters of this take precedence. A template file can be generated using 'comet.exe -p'", false, false, ListUtils::create<std::string>("skipexists"));
+    registerInputFile_("default_params_file", "<file>", "", "Default Comet params file. All parameters of this take precedence. A template file can be generated using 'comet.exe -p'", "Default parameters file", false, false, ListUtils::create<std::string>("skipexists"));
     setValidFormats_("default_params_file", ListUtils::create<std::string>("txt"));
 
     //Masses
-    registerDoubleOption_("precursor_mass_tolerance", "<tolerance>", 10.0, "Precursor monoisotopic mass tolerance (Comet parameter: peptide_mass_tolerance).  See also precursor_error_units to set the unit.",false);
-    registerStringOption_("precursor_error_units", "<choice>", "ppm", "Unit of precursor monoisotopic mass tolerance for parameter precursor_mass_tolerance (Comet parameter: peptide_mass_units)", false);
+    registerDoubleOption_("precursor_mass_tolerance", "<tolerance>", 10.0, "Precursor monoisotopic mass tolerance (Comet parameter: peptide_mass_tolerance).  See also precursor_error_units to set the unit.", "Precursor mass tolerance",false);
+    registerStringOption_("precursor_error_units", "<choice>", "ppm", "Unit of precursor monoisotopic mass tolerance for parameter precursor_mass_tolerance (Comet parameter: peptide_mass_units)", "Precursor error units", false);
     setValidStrings_("precursor_error_units", ListUtils::create<std::string>("amu,ppm,Da"));
-    //registerIntOption_("mass_type_parent", "<num>", 1, "0=average masses, 1=monoisotopic masses", false, true);
-    //registerIntOption_("mass_type_fragment", "<num>", 1, "0=average masses, 1=monoisotopic masses", false, true);
-    //registerIntOption_("precursor_tolerance_type", "<num>", 0, "0=average masses, 1=monoisotopic masses", false, false);
-    registerStringOption_(Constants::UserParam::ISOTOPE_ERROR, "<choice>", "off", "This parameter controls whether the peptide_mass_tolerance takes into account possible isotope errors in the precursor mass measurement. Use -8/-4/0/4/8 only for SILAC.", false, false);
+    //registerIntOption_("mass_type_parent", "<num>", 1, "0=average masses, 1=monoisotopic masses", "Parent mass type", false, true);
+    //registerIntOption_("mass_type_fragment", "<num>", 1, "0=average masses, 1=monoisotopic masses", "Fragment mass type", false, true);
+    //registerIntOption_("precursor_tolerance_type", "<num>", 0, "0=average masses, 1=monoisotopic masses", "Precursor tolerance type", false, false);
+    registerStringOption_(Constants::UserParam::ISOTOPE_ERROR, "<choice>", "off", "This parameter controls whether the peptide_mass_tolerance takes into account possible isotope errors in the precursor mass measurement. Use -8/-4/0/4/8 only for SILAC.", "Isotope error", false, false);
     setValidStrings_(Constants::UserParam::ISOTOPE_ERROR, ListUtils::create<std::string>("off,0/1,0/1/2,0/1/2/3,-8/-4/0/4/8,-1/0/1/2/3"));
 
     //Fragment Ions
     registerDoubleOption_("fragment_mass_tolerance", "<tolerance>", 0.01,
                           "This is half the bin size, which is used to segment the MS/MS spectrum. Thus, the value should be a bit higher than for other search engines, since the bin might not be centered around the peak apex (see 'fragment_bin_offset')."
-                          "CAUTION: Low tolerances have heavy impact on RAM usage (since Comet uses a lot of bins in this case). Consider using use_sparse_matrix and/or spectrum_batch_size.", false);
+                          "CAUTION: Low tolerances have heavy impact on RAM usage (since Comet uses a lot of bins in this case). Consider using use_sparse_matrix and/or spectrum_batch_size.", "Fragment mass tolerance", false);
     setMinFloat_("fragment_mass_tolerance", 0.0001);
     
-    registerStringOption_("fragment_error_units", "<unit>", "Da", "Fragment monoisotopic mass error units", false);
+    registerStringOption_("fragment_error_units", "<unit>", "Da", "Fragment monoisotopic mass error units", "Fragment error units", false);
     setValidStrings_("fragment_error_units", { "Da" }); // only Da allowed
     
-    registerDoubleOption_("fragment_bin_offset", "<fraction>", 0.0, "Offset of fragment bins. Recommended by Comet: low-res: 0.4, high-res: 0.0", false);
+    registerDoubleOption_("fragment_bin_offset", "<fraction>", 0.0, "Offset of fragment bins. Recommended by Comet: low-res: 0.4, high-res: 0.0", "Fragment bin offset", false);
     setMinFloat_("fragment_bin_offset", 0.0);
     setMaxFloat_("fragment_bin_offset", 1.0);
 
-    registerStringOption_("instrument", "<choice>", "high_res", "Comets theoretical_fragment_ions parameter: theoretical fragment ion peak representation, high-res: sum of intensities plus flanking bins, ion trap (low-res) ms/ms: sum of intensities of central M bin only", false);
+    registerStringOption_("instrument", "<choice>", "high_res", "Comets theoretical_fragment_ions parameter: theoretical fragment ion peak representation, high-res: sum of intensities plus flanking bins, ion trap (low-res) ms/ms: sum of intensities of central M bin only", "Instrument", false);
     setValidStrings_("instrument", ListUtils::create<std::string>("low_res,high_res"));
-    registerStringOption_("use_A_ions", "<num>", "false", "use A ions for PSM", false, true);
+    registerStringOption_("use_A_ions", "<num>", "false", "use A ions for PSM", "Use A ions", false, true);
     setValidStrings_("use_A_ions", ListUtils::create<std::string>("true,false"));
-    registerStringOption_("use_B_ions", "<num>", "true", "use B ions for PSM", false, true);
+    registerStringOption_("use_B_ions", "<num>", "true", "use B ions for PSM", "Use B ions", false, true);
     setValidStrings_("use_B_ions", ListUtils::create<std::string>("true,false"));
-    registerStringOption_("use_C_ions", "<num>", "false", "use C ions for PSM", false, true);
+    registerStringOption_("use_C_ions", "<num>", "false", "use C ions for PSM", "Use C ions", false, true);
     setValidStrings_("use_C_ions", ListUtils::create<std::string>("true,false"));
-    registerStringOption_("use_X_ions", "<num>", "false", "use X ions for PSM", false, true);
+    registerStringOption_("use_X_ions", "<num>", "false", "use X ions for PSM", "Use X ions", false, true);
     setValidStrings_("use_X_ions", ListUtils::create<std::string>("true,false"));
-    registerStringOption_("use_Y_ions", "<num>", "true", "use Y ions for PSM", false, true);
+    registerStringOption_("use_Y_ions", "<num>", "true", "use Y ions for PSM", "Use Y ions", false, true);
     setValidStrings_("use_Y_ions", ListUtils::create<std::string>("true,false"));
-    registerStringOption_("use_Z_ions", "<num>", "false", "use Z ions for PSM", false, true);
+    registerStringOption_("use_Z_ions", "<num>", "false", "use Z ions for PSM", "Use Z ions", false, true);
     setValidStrings_("use_Z_ions", ListUtils::create<std::string>("true,false"));
-    registerStringOption_("use_NL_ions", "<num>", "false", "use neutral loss (NH3, H2O) ions from b/y for PSM", false, true);
+    registerStringOption_("use_NL_ions", "<num>", "false", "use neutral loss (NH3, H2O) ions from b/y for PSM", "Use neutral loss ions", false, true);
     setValidStrings_("use_NL_ions", ListUtils::create<std::string>("true,false"));
 
     //Search Enzyme
     vector<std::string> all_enzymes;
     ProteaseDB::getInstance()->getAllCometNames(all_enzymes);
-    registerStringOption_("enzyme", "<cleavage site>", "Trypsin", "The enzyme used for peptide digestion.", false, false);
+    registerStringOption_("enzyme", "<cleavage site>", "Trypsin", "The enzyme used for peptide digestion.", "Enzyme", false, false);
     setValidStrings_("enzyme", all_enzymes);
-    registerStringOption_("second_enzyme", "<cleavage site>", "", "Additional enzyme used for peptide digestion.", false, true);
+    registerStringOption_("second_enzyme", "<cleavage site>", "", "Additional enzyme used for peptide digestion.", "Second enzyme", false, true);
     setValidStrings_("second_enzyme", all_enzymes);
 
-    registerStringOption_("num_enzyme_termini", "<choice>", "fully", "Specify the termini where the cleavage rule has to match", false, false);
+    registerStringOption_("num_enzyme_termini", "<choice>", "fully", "Specify the termini where the cleavage rule has to match", "Number of enzyme termini", false, false);
     setValidStrings_("num_enzyme_termini", { "semi", "fully", "C-term unspecific", "N-term unspecific" } );
-    registerIntOption_("missed_cleavages", "<num>", 1, "Number of possible cleavage sites missed by the enzyme. It has no effect if enzyme is unspecific cleavage.", false, false);
+    registerIntOption_("missed_cleavages", "<num>", 1, "Number of possible cleavage sites missed by the enzyme. It has no effect if enzyme is unspecific cleavage.", "Missed cleavages", false, false);
     setMinInt_("missed_cleavages", 0);
     setMaxInt_("missed_cleavages", 5);
 
-    registerIntOption_("min_peptide_length", "<num>", 5, "Minimum peptide length to consider.", false);
+    registerIntOption_("min_peptide_length", "<num>", 5, "Minimum peptide length to consider.", "Min peptide length", false);
     setMinInt_("min_peptide_length", 5);
     setMaxInt_("min_peptide_length", 63);
-    registerIntOption_("max_peptide_length", "<num>", 63, "Maximum peptide length to consider.", false);
+    registerIntOption_("max_peptide_length", "<num>", 63, "Maximum peptide length to consider.", "Max peptide length", false);
     setMinInt_("max_peptide_length", 5);
     setMaxInt_("max_peptide_length", 63);
 
     //Output
-    registerIntOption_("num_hits", "<num>", 1, "Number of peptide hits (PSMs) per spectrum in output file", false, false);
+    registerIntOption_("num_hits", "<num>", 1, "Number of peptide hits (PSMs) per spectrum in output file", "Hit count", false, false);
 
     //mzXML/mzML parameters
-    registerStringOption_("precursor_charge", "[min]:[max]", "0:0", "Precursor charge range to search (if spectrum is not annotated with a charge or if override_charge!=keep any known): 0:[num] == search all charges, 2:6 == from +2 to +6, 3:3 == +3", false, false);
-    registerStringOption_("override_charge", "<choice>", "keep known search unknown", "_keep any known_: keep any precursor charge state (from input), _ignore known_: ignore known precursor charge state and use precursor_charge parameter, _ignore outside range_: ignore precursor charges outside precursor_charge range, _keep known search unknown_: keep any known precursor charge state. For unknown charge states, search as singly charged if there is no signal above the precursor m/z or use the precursor_charge range", false, false);
+    registerStringOption_("precursor_charge", "[min]:[max]", "0:0", "Precursor charge range to search (if spectrum is not annotated with a charge or if override_charge!=keep any known): 0:[num] == search all charges, 2:6 == from +2 to +6, 3:3 == +3", "Precursor charge", false, false);
+    registerStringOption_("override_charge", "<choice>", "keep known search unknown", "_keep any known_: keep any precursor charge state (from input), _ignore known_: ignore known precursor charge state and use precursor_charge parameter, _ignore outside range_: ignore precursor charges outside precursor_charge range, _keep known search unknown_: keep any known precursor charge state. For unknown charge states, search as singly charged if there is no signal above the precursor m/z or use the precursor_charge range", "Override charge", false, false);
     setValidStrings_("override_charge", ListUtils::create<std::string>("keep any known,ignore known,ignore outside range,keep known search unknown"));
-    registerIntOption_("ms_level", "<num>", 2, "MS level to analyze, valid are levels 2 (default) or 3", false, false);
+    registerIntOption_("ms_level", "<num>", 2, "MS level to analyze, valid are levels 2 (default) or 3", "MS level", false, false);
     setMinInt_("ms_level", 2);
     setMaxInt_("ms_level", 3);
-    registerStringOption_("activation_method", "<method>", "ALL", "If not ALL, only searches spectra of the given method", false, false);
+    registerStringOption_("activation_method", "<method>", "ALL", "If not ALL, only searches spectra of the given method", "Activation method", false, false);
     setValidStrings_("activation_method", ListUtils::create<std::string>("ALL,CID,ECD,ETD,PQD,HCD,IRMPD"));
 
     //Misc. parameters
     //scan range
-    registerStringOption_("digest_mass_range", "[min]:[max]", "600:5000", "MH+ peptide mass range to analyze", false, true);
-    registerIntOption_("max_fragment_charge", "<posnum>", 3, "Set maximum fragment charge state to analyze as long as still lower than precursor charge - 1. (Allowed max 5)", false, false);
+    registerStringOption_("digest_mass_range", "[min]:[max]", "600:5000", "MH+ peptide mass range to analyze", "Digest mass range", false, true);
+    registerIntOption_("max_fragment_charge", "<posnum>", 3, "Set maximum fragment charge state to analyze as long as still lower than precursor charge - 1. (Allowed max 5)", "Max fragment charge", false, false);
     setMinInt_("max_fragment_charge", 1);
     setMaxInt_("max_fragment_charge", 5);
-    registerIntOption_("max_precursor_charge", "<posnum>", 5, "set maximum precursor charge state to analyze (allowed max 9)", false, true);
+    registerIntOption_("max_precursor_charge", "<posnum>", 5, "set maximum precursor charge state to analyze (allowed max 9)", "Max precursor charge", false, true);
     setMinInt_("max_precursor_charge", 1);
     setMaxInt_("max_precursor_charge", 9);
-    registerStringOption_("clip_nterm_methionine", "<bool>", "false", "If set to true, also considers the peptide sequence w/o N-term methionine separately and applies appropriate N-term mods to it", false, false);
+    registerStringOption_("clip_nterm_methionine", "<bool>", "false", "If set to true, also considers the peptide sequence w/o N-term methionine separately and applies appropriate N-term mods to it", "Clip N-term Met", false, false);
     setValidStrings_("clip_nterm_methionine", ListUtils::create<std::string>("true,false"));
-    registerIntOption_("spectrum_batch_size", "<posnum>", 20000, "max. number of spectra to search at a time; use 0 to search the entire scan range in one batch", false, true);
+    registerIntOption_("spectrum_batch_size", "<posnum>", 20000, "max. number of spectra to search at a time; use 0 to search the entire scan range in one batch", "Spectrum batch size", false, true);
     setMinInt_("spectrum_batch_size", 0);
-    registerDoubleList_("mass_offsets", "<doubleoffset1, doubleoffset2,...>", {0.0}, "One or more mass offsets to search (values subtracted from deconvoluted precursor mass). Has to include 0.0 if you want the default mass to be searched.", false, true);
+    registerDoubleList_("mass_offsets", "<doubleoffset1, doubleoffset2,...>", {0.0}, "One or more mass offsets to search (values subtracted from deconvoluted precursor mass). Has to include 0.0 if you want the default mass to be searched.", "Mass offsets", false, true);
 
     // spectral processing
-    registerIntOption_("minimum_peaks", "<posnum>", 10, "Required minimum number of peaks in spectrum to search (default 10)", false, true);
-    registerDoubleOption_("minimum_intensity", "<posfloat>", 0.0, "Minimum intensity value to read in", false, true);
+    registerIntOption_("minimum_peaks", "<posnum>", 10, "Required minimum number of peaks in spectrum to search (default 10)", "Min peaks", false, true);
+    registerDoubleOption_("minimum_intensity", "<posfloat>", 0.0, "Minimum intensity value to read in", "Min intensity", false, true);
     setMinFloat_("minimum_intensity", 0.0);
-    registerStringOption_("remove_precursor_peak", "<choice>", "no", "no = no removal, yes = remove all peaks around precursor m/z, charge_reduced = remove all charge reduced precursor peaks (for ETD/ECD). phosphate_loss = remove the HPO3 (-80) and H3PO4 (-98) precursor phosphate neutral loss peaks. See also remove_precursor_tolerance", false, true);
+    registerStringOption_("remove_precursor_peak", "<choice>", "no", "no = no removal, yes = remove all peaks around precursor m/z, charge_reduced = remove all charge reduced precursor peaks (for ETD/ECD). phosphate_loss = remove the HPO3 (-80) and H3PO4 (-98) precursor phosphate neutral loss peaks. See also remove_precursor_tolerance", "Remove precursor peak", false, true);
     setValidStrings_("remove_precursor_peak", ListUtils::create<std::string>("no,yes,charge_reduced,phosphate_loss"));
-    registerDoubleOption_("remove_precursor_tolerance", "<posfloat>", 1.5, "one-sided tolerance for precursor removal in Thompson", false, true);
-    registerStringOption_("clear_mz_range", "[minfloatmz]:[maxfloatmz]", "0:0", "for iTRAQ/TMT type data; will clear out all peaks in the specified m/z range, if not 0:0", false, true);
+    registerDoubleOption_("remove_precursor_tolerance", "<posfloat>", 1.5, "one-sided tolerance for precursor removal in Thompson", "Remove precursor tolerance", false, true);
+    registerStringOption_("clear_mz_range", "[minfloatmz]:[maxfloatmz]", "0:0", "for iTRAQ/TMT type data; will clear out all peaks in the specified m/z range, if not 0:0", "Clear m/z range", false, true);
 
     //Modifications
     vector<std::string> all_mods;
     ModificationsDB::getInstance()->getAllSearchModifications(all_mods);
-    registerStringList_("fixed_modifications", "<mods>", ListUtils::create<std::string>("Carbamidomethyl (C)", ','), "Fixed modifications, specified using Unimod (www.unimod.org) terms, e.g. 'Carbamidomethyl (C)' or 'Oxidation (M)'", false);
+    registerStringList_("fixed_modifications", "<mods>", ListUtils::create<std::string>("Carbamidomethyl (C)", ','), "Fixed modifications, specified using Unimod (www.unimod.org) terms, e.g. 'Carbamidomethyl (C)' or 'Oxidation (M)'", "Fixed modifications", false);
     setValidStrings_("fixed_modifications", all_mods);
-    registerStringList_("variable_modifications", "<mods>", ListUtils::create<std::string>("Oxidation (M)", ','), "Variable modifications, specified using Unimod (www.unimod.org) terms, e.g. 'Carbamidomethyl (C)' or 'Oxidation (M)'", false);
+    registerStringList_("variable_modifications", "<mods>", ListUtils::create<std::string>("Oxidation (M)", ','), "Variable modifications, specified using Unimod (www.unimod.org) terms, e.g. 'Carbamidomethyl (C)' or 'Oxidation (M)'", "Variable modifications", false);
     setValidStrings_("variable_modifications", all_mods);
 
     registerIntList_("binary_modifications", "<mods>", {}, 
         "List of modification group indices. Indices correspond to the binary modification index used by comet to group individually searched lists of variable modifications.\n" 
         "Note: if set, both variable_modifications and binary_modifications need to have the same number of entries as the N-th entry corresponds to the N-th variable_modification.\n"
         "      if left empty (default), all entries are internally set to 0 generating all permutations of modified and unmodified residues.\n"
-        "      For a detailed explanation please see the parameter description in the Comet help.",
+        "      For a detailed explanation please see the parameter description in the Comet help.", "Binary modifications",
         false);
 
-    registerIntOption_("max_variable_mods_in_peptide", "<num>", 5, "Set a maximum number of variable modifications per peptide", false, true);
-    registerStringOption_("require_variable_mod", "<bool>", "false", "If true, requires at least one variable modification per peptide", false, true);
+    registerIntOption_("max_variable_mods_in_peptide", "<num>", 5, "Set a maximum number of variable modifications per peptide", "Max variable mods/peptide", false, true);
+    registerStringOption_("require_variable_mod", "<bool>", "false", "If true, requires at least one variable modification per peptide", "Require var mod", false, true);
     setValidStrings_("require_variable_mod", ListUtils::create<std::string>("true,false"));
 
 #ifdef WITH_OPENTIMS
     registerTOPPSubsection_("bruker", "Options for reading Bruker TimsTOF .d files (requires WITH_OPENTIMS)");
     registerStringOption_("bruker:export_mode", "<mode>", "auto", "Export mode: 'auto' detects DDA/DIA acquisition type, "
-      "'spectrum' forces per-precursor spectra (DDA style).", false, true);
+      "'spectrum' forces per-precursor spectra (DDA style).", "Export mode", false, true);
     setValidStrings_("bruker:export_mode", {"auto", "spectrum"});
-    registerDoubleOption_("bruker:calibration_tolerance", "<float>", 0.0, "m/z recalibration tolerance (0 = library default)", false, true);
+    registerDoubleOption_("bruker:calibration_tolerance", "<float>", 0.0, "m/z recalibration tolerance (0 = library default)", "Calibration tolerance", false, true);
     setMinFloat_("bruker:calibration_tolerance", 0.0);
-    registerStringOption_("bruker:calibrate", "<toggle>", "false", "Enable m/z recalibration (may fail on some datasets)", false, true);
+    registerStringOption_("bruker:calibrate", "<toggle>", "false", "Enable m/z recalibration (may fail on some datasets)", "Calibrate", false, true);
     setValidStrings_("bruker:calibrate", {"true", "false"});
     registerIntOption_("bruker:calibration_state", "<id>", -1,
       "Calibration state of calibration.sqlite in the .d directory, a recalibration by timsControl (online lock mass) "
@@ -296,7 +296,7 @@ protected:
       "(as the Bruker SDK), 0 = the acquisition calibration, N > 0 = the state with CalibrationState Id N (the log lists "
       "the states of a run). Applies to the m/z and 1/K0 of the peaks, also of TSF data; the m/z of DDA-PASEF "
       "precursors follow it, except for an online lock mass state (their isolation windows and TSF precursors keep "
-      "their stored values).", false, true);
+      "their stored values).", "Calibration state", false, true);
     setMinInt_("bruker:calibration_state", -1);
 #endif
 

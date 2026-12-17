@@ -153,23 +153,23 @@ protected:
     static const bool is_advanced_option(true);
    
     //input 
-    registerInputFileList_("in", "<files>", StringList(), "Input file(s)", is_required);
+    registerInputFileList_("in", "<files>", StringList(), "Input file(s)", "Input file", is_required);
     setValidFormats_("in", ListUtils::create<std::string>("mzML,mgf"));
-    registerInputFileList_("id_in", "<files>", StringList(), "Optional idXML Input file(s) in the same order as mzML files - for Maracluster Cluster annotation", !is_required);
+    registerInputFileList_("id_in", "<files>", StringList(), "Optional idXML Input file(s) in the same order as mzML files - for Maracluster Cluster annotation", "ID input", !is_required);
     setValidFormats_("id_in", ListUtils::create<std::string>("idXML"));
 
     //output
-    registerOutputFile_("out", "<file>", "", "Output file in idXML format", !is_required);
+    registerOutputFile_("out", "<file>", "", "Output file in idXML format", "Output file", !is_required);
     setValidFormats_("out", ListUtils::create<std::string>("idXML"));
-    registerOutputFile_("consensus_out", "<file>", "", "Consensus spectra in mzML format", !is_required);
+    registerOutputFile_("consensus_out", "<file>", "", "Consensus spectra in mzML format", "Consensus output", !is_required);
     setValidFormats_("consensus_out", ListUtils::create<std::string>("mzML"));
-    registerStringOption_("output_directory", "<directory>", "", "Output directory for MaRaCluster original consensus output", false);
+    registerStringOption_("output_directory", "<directory>", "", "Output directory for MaRaCluster original consensus output", "Output directory", false);
 
 
     //pvalue cutoff
-    registerDoubleOption_("pcut", "<value>", -10.0, "log(p-value) cutoff, has to be < 0.0. Default: -10.0.", !is_required);
+    registerDoubleOption_("pcut", "<value>", -10.0, "log(p-value) cutoff, has to be < 0.0. Default: -10.0.", "p-value cutoff", !is_required);
     setMaxFloat_("pcut", 0.0);
-    registerIntOption_("min_cluster_size", "<value>", 1, "minimum number of spectra in a cluster for consensus spectra", !is_required);
+    registerIntOption_("min_cluster_size", "<value>", 1, "minimum number of spectra in a cluster for consensus spectra", "Min cluster size", !is_required);
 
     // minimal cluster size
     setMinInt_("min_cluster_size", 1);
@@ -180,15 +180,15 @@ protected:
         #ifdef OPENMS_WINDOWSPLATFORM
                        "maracluster.exe",
         #else
-                       "maracluster",
+                       "maracluster", "MaRaCluster",
         #endif
                        "The maracluster executable. Provide a full or relative path, or make sure it can be found in your PATH environment.", is_required, !is_advanced_option, {"is_executable"}
     );
 
     // Advanced parameters
-    registerIntOption_("verbose", "<level>", 2, "Set verbosity of output: 0=no processing info, 5=all.", !is_required, is_advanced_option);
-    registerDoubleOption_("precursor_tolerance", "<tolerance>", 20.0, "Precursor monoisotopic mass tolerance", !is_required, is_advanced_option);
-    registerStringOption_("precursor_tolerance_units", "<choice>", "ppm", "Unit of 'precursor_tolerance'.", !is_required, is_advanced_option);
+    registerIntOption_("verbose", "<level>", 2, "Set verbosity of output: 0=no processing info, 5=all.", "Verbose", !is_required, is_advanced_option);
+    registerDoubleOption_("precursor_tolerance", "<tolerance>", 20.0, "Precursor monoisotopic mass tolerance", "Precursor tolerance", !is_required, is_advanced_option);
+    registerStringOption_("precursor_tolerance_units", "<choice>", "ppm", "Unit of 'precursor_tolerance'.", "Precursor tolerance units", !is_required, is_advanced_option);
     setValidStrings_("precursor_tolerance_units", ListUtils::create<std::string>("ppm,Da"));
 
 

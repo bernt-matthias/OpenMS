@@ -109,13 +109,13 @@ protected:
 
   void registerOptionsAndFlags_() override
   {
-    registerInputFile_("in", "<file>", "", "Input OpenSWATH result file (.osw) or OSWPQ parquet archive/directory (.oswpq).");
+    registerInputFile_("in", "<file>", "", "Input OpenSWATH result file (.osw) or OSWPQ parquet archive/directory (.oswpq).", "Input file");
     setValidFormats_("in", {"osw", "oswpq"});
-    registerOutputFile_("out", "<file>", "", "Optional output path. If empty, the input is updated in place.", false);
+    registerOutputFile_("out", "<file>", "", "Optional output path. If empty, the input is updated in place.", "Output file", false);
     setValidFormats_("out", {"osw", "oswpq"});
 
     registerStringList_("level", "<levels>", StringList{"ms1ms2"},
-                        "One or more scoring levels to run sequentially. Use 'ms2 transition' or 'ms1ms2 transition' to derive peak-group and transition scores from an unscored input.",
+                        "One or more scoring levels to run sequentially. Use 'ms2 transition' or 'ms1ms2 transition' to derive peak-group and transition scores from an unscored input.", "Scoring levels",
                         false);
     setValidStrings_("level", validLevels_());
 

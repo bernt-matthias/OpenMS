@@ -75,13 +75,13 @@ protected:
 
   void registerOptionsAndFlags_() override
   {
-    registerInputFile_("in", "<file>", "", "Identification input of combined forward decoy search (reindex with PeptideIndexer first)", false);
+    registerInputFile_("in", "<file>", "", "Identification input of combined forward decoy search (reindex with PeptideIndexer first)", "Input file", false);
     setValidFormats_("in", ListUtils::create<std::string>("idXML"));
-    registerInputFile_("fwd_in", "<file>", "", "Identification input of forward run", false);
+    registerInputFile_("fwd_in", "<file>", "", "Identification input of forward run", "Forward input", false);
     setValidFormats_("fwd_in", ListUtils::create<std::string>("idXML"));
-    registerInputFile_("rev_in", "<file>", "", "Identification input of decoy run", false);
+    registerInputFile_("rev_in", "<file>", "", "Identification input of decoy run", "Reverse input", false);
     setValidFormats_("rev_in", ListUtils::create<std::string>("idXML"));
-    registerOutputFile_("out", "<file>", "", "Identification output with forward scores converted to probabilities");
+    registerOutputFile_("out", "<file>", "", "Identification output with forward scores converted to probabilities", "Output file");
     setValidFormats_("out", ListUtils::create<std::string>("idXML"));
 
     registerSubsection_("decoy_algorithm", "Algorithm parameter subsection");

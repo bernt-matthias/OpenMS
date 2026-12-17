@@ -431,6 +431,43 @@ START_SECTION([EXTRA] tabs in string values and string lists)
 }
 END_SECTION
 
+
+START_SECTION([EXTRA] short descriptions)
+{
+  Param p_short;
+  p_short.setValue("value", "x", "long description");
+  p_short.setShortDescription("value", "Short label");
+  p_short.setValue("list", std::vector<std::string>{"a"}, "list description");
+  p_short.setShortDescription("list", "List label");
+  ToolInfo info = {"a", "a", "a", "a", "a", std::vector<std::string>()};
+  std::string filename;
+  NEW_TMP_FILE(filename);
+  ParamCTDFile().store(filename, p_short, info);
+
+  TextFile tf;
+  tf.load(filename);
+  auto has_needle = [&](const std::string& needle)
+  {
+    for (const auto& line : tf)
+    {
+      if (StringUtils::hasSubstring(line, needle))
+      {
+        return true;
+      }
+    }
+    return false;
+  };
+  TEST_TRUE(has_needle("short_description=\"Short label\""))
+  TEST_TRUE(has_needle("short_description=\"List label\""))
+
+  Param loaded;
+  ParamXMLFile().load(filename, loaded);
+  TEST_EQUAL(loaded.getShortDescription("value"), "Short label")
+  TEST_EQUAL(loaded.getShortDescription("list"), "List label")
+  TEST_EQUAL(loaded.getDescription("value"), "long description")
+}
+END_SECTION
+
 END_TEST
 
 #ifdef __clang__

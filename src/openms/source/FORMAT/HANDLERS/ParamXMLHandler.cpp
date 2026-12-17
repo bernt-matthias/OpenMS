@@ -43,6 +43,10 @@ namespace OpenMS::Internal
         optionalAttributeAsString_(description, attributes, "description");
         StringUtils::substitute(description, "#br#", "\n");
 
+        //parse short description, if present
+        std::string short_description;
+        optionalAttributeAsString_(short_description, attributes, "short_description");
+
         //tags
         std::string tags_string;
         optionalAttributeAsString_(tags_string, attributes, "tags");
@@ -97,6 +101,11 @@ namespace OpenMS::Internal
         else
         {
           warning(LOAD,std::string("Ignoring entry '") + name + "' because of unknown type '" + type + "'");
+        }
+
+        if (!short_description.empty() && param_.exists(name))
+        {
+          param_.setShortDescription(name, short_description);
         }
 
         //restrictions
@@ -224,7 +233,10 @@ namespace OpenMS::Internal
         list_.description = "";
         optionalAttributeAsString_(list_.description, attributes, "description");
         StringUtils::substitute(list_.description, "#br#", "\n");
-        
+
+        list_.short_description = "";
+        optionalAttributeAsString_(list_.short_description, attributes, "short_description");
+
         //advanced
         std::string advanced_string;
         optionalAttributeAsString_(advanced_string, attributes, "advanced");
@@ -378,6 +390,10 @@ namespace OpenMS::Internal
         else
         {
           warning(LOAD,std::string("Ignoring list entry '") + list_.name + "' because of unknown type '" + list_.type + "'");
+        }
+        if (!list_.short_description.empty() && param_.exists(list_.name))
+        {
+          param_.setShortDescription(list_.name, list_.short_description);
         }
         list_.stringlist.clear();
         list_.intlist.clear();

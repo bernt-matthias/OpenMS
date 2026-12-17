@@ -142,30 +142,30 @@ protected:
   void registerOptionsAndFlags_() override
   {
     StringList valid_in = ListUtils::create<std::string>("mzData,mzXML,mzML,dta,dta2d,mgf,featureXML,consensusXML,fid,traML,fasta");
-    registerInputFileList_("in", "<files>", StringList(), "Input files separated by blank");
+    registerInputFileList_("in", "<files>", StringList(), "Input files separated by blank", "Input file");
     setValidFormats_("in", valid_in);
-    registerStringOption_("in_type", "<type>", "", "Input file type (default: determined from file extension or content)", false);
+    registerStringOption_("in_type", "<type>", "", "Input file type (default: determined from file extension or content)", "Input type", false);
     setValidStrings_("in_type", valid_in);
-    registerOutputFile_("out", "<file>", "", "Output file");
+    registerOutputFile_("out", "<file>", "", "Output file", "Output file");
     setValidFormats_("out", ListUtils::create<std::string>("mzML,featureXML,consensusXML,traML,fasta"));
 
-    registerFlag_("annotate_file_origin", "Store the original filename in each feature using meta value \"file_origin\" (for featureXML and consensusXML only).");
+    registerFlag_("annotate_file_origin", "Store the original filename in each feature using meta value \"file_origin\" (for featureXML and consensusXML only).", "Annotate file origin");
     registerStringOption_("append_method", "<choice>", "append_rows", "(ConsensusXML-only) Append quantitative information about features row-wise or column-wise.\n"
     "- 'append_rows' is usually used when the inputs come from the same MS run (e.g. caused by manual splitting or multiple algorithms on the same file)\n"
-    "- 'append_cols' when you want to combine consensusXMLs from e.g. different fractions to be summarized in ProteinQuantifier or jointly exported with MzTabExporter."
+    "- 'append_cols' when you want to combine consensusXMLs from e.g. different fractions to be summarized in ProteinQuantifier or jointly exported with MzTabExporter.", "Append method"
     , false);
     setValidStrings_("append_method", ListUtils::create<std::string>("append_rows,append_cols"));
     
     registerTOPPSubsection_("rt_concat", "Options for concatenating files in the retention time (RT) dimension. The RT ranges of inputs are adjusted so they don't overlap in the merged file (traML input not supported)");
-    registerDoubleOption_("rt_concat:gap", "<sec>", 0.0, "The amount of gap (in seconds) to insert between the RT ranges of different input files. RT concatenation is enabled if a value > 0 is set.", false);
-    registerOutputFileList_("rt_concat:trafo_out", "<files>", vector<std::string>(), "Output of retention time transformations that were applied to the input files to produce non-overlapping RT ranges. If used, one output file per input file is required.", false);
+    registerDoubleOption_("rt_concat:gap", "<sec>", 0.0, "The amount of gap (in seconds) to insert between the RT ranges of different input files. RT concatenation is enabled if a value > 0 is set.", "Concat gap", false);
+    registerOutputFileList_("rt_concat:trafo_out", "<files>", vector<std::string>(), "Output of retention time transformations that were applied to the input files to produce non-overlapping RT ranges. If used, one output file per input file is required.", "Transform output", false);
     setValidFormats_("rt_concat:trafo_out", ListUtils::create<std::string>("trafoXML"));
 
     registerTOPPSubsection_("raw", "Options for raw data input/output (primarily for DTA files)");
-    registerFlag_("raw:rt_auto", "Assign retention times automatically (integers starting at 1)");
-    registerDoubleList_("raw:rt_custom", "<rts>", DoubleList(), "List of custom retention times that are assigned to the files. The number of given retention times must be equal to the number of input files.", false);
-    registerFlag_("raw:rt_filename", "Try to guess the retention time of a file based on the filename. This option is useful for merging DTA files, where filenames should contain the string 'rt' directly followed by a floating point number, e.g. 'my_spectrum_rt2795.15.dta'");
-    registerIntOption_("raw:ms_level", "<num>", 0, "If 1 or higher, this number is assigned to spectra as the MS level. This option is useful for DTA files which do not contain MS level information.", false);
+    registerFlag_("raw:rt_auto", "Assign retention times automatically (integers starting at 1)", "Automatic RT");
+    registerDoubleList_("raw:rt_custom", "<rts>", DoubleList(), "List of custom retention times that are assigned to the files. The number of given retention times must be equal to the number of input files.", "Custom RT", false);
+    registerFlag_("raw:rt_filename", "Try to guess the retention time of a file based on the filename. This option is useful for merging DTA files, where filenames should contain the string 'rt' directly followed by a floating point number, e.g. 'my_spectrum_rt2795.15.dta'", "RT from filename");
+    registerIntOption_("raw:ms_level", "<num>", 0, "If 1 or higher, this number is assigned to spectra as the MS level. This option is useful for DTA files which do not contain MS level information.", "MS level", false);
   }
 
   template <class MapType>

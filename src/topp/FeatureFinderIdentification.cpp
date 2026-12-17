@@ -143,7 +143,7 @@ public:
 protected:
   void registerOptionsAndFlags_() override
   {
-    registerInputFile_("in", "<file>", "", "Input file: LC-MS raw data");
+    registerInputFile_("in", "<file>", "", "Input file: LC-MS raw data", "Input file");
     setValidFormats_("in", {"mzML",
 #ifdef WITH_OPENTIMS
       "d",
@@ -152,18 +152,18 @@ protected:
       "raw",
 #endif
     });
-    registerInputFile_("id", "<file>", "", "Input file: Peptide identifications derived directly from 'in'");
+    registerInputFile_("id", "<file>", "", "Input file: Peptide identifications derived directly from 'in'", "ID");
     setValidFormats_("id", {"idXML", "idparquet"});
-    registerOutputFile_("out", "<file>", "", "Output file: Features");
+    registerOutputFile_("out", "<file>", "", "Output file: Features", "Output file");
     setValidFormats_("out", {"featureXML", "featureparquet"});
-    registerOutputFile_("lib_out", "<file>", "", "Output file: Assay library", false);
+    registerOutputFile_("lib_out", "<file>", "", "Output file: Assay library", "Library output", false);
     setValidFormats_("lib_out", {"traML"});
-    registerOutputFile_("chrom_out", "<file>", "", "Output file: Chromatograms", false);
+    registerOutputFile_("chrom_out", "<file>", "", "Output file: Chromatograms", "Chromatogram output", false);
     setValidFormats_("chrom_out", {"mzML"});
-    registerOutputFile_("candidates_out", "<file>", "", "Output file: Feature candidates (before filtering and model fitting)", false);
+    registerOutputFile_("candidates_out", "<file>", "", "Output file: Feature candidates (before filtering and model fitting)", "Candidates output", false);
     setValidFormats_("candidates_out", {"featureXML", "featureparquet"});
     registerInputFile_("candidates_in", "<file>", "",
-                       "Input file: Feature candidates from a previous run. If set, only feature filtering and elution model fitting are carried out, if enabled. Many parameters are ignored.",
+                       "Input file: Feature candidates from a previous run. If set, only feature filtering and elution model fitting are carried out, if enabled. Many parameters are ignored.", "Candidates input",
                        false, true);
     setValidFormats_("candidates_in", {"featureXML", "featureparquet"});
 

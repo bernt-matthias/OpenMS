@@ -88,7 +88,7 @@ protected:
   void registerModelOptions_(const std::string &default_model)
   {
     registerTOPPSubsection_("model", "Options to control the modeling of retention time transformations from data");
-    registerStringOption_("model:type", "<name>", default_model, "Type of model", false, true);
+    registerStringOption_("model:type", "<name>", default_model, "Type of model", "Model type", false, true);
     StringList model_types;
     TransformationDescription::getModelTypes(model_types);
     if (!ListUtils::contains(model_types, default_model))
@@ -96,40 +96,40 @@ protected:
       model_types.insert(model_types.begin(), default_model);
     }
     setValidStrings_("model:type", model_types);
-    registerFlag_("model:symmetric_regression", "Only for 'linear' model: Perform linear regression on 'y - x' vs. 'y + x', instead of on 'y' vs. 'x'.", true);
+    registerFlag_("model:symmetric_regression", "Only for 'linear' model: Perform linear regression on 'y - x' vs. 'y + x', instead of on 'y' vs. 'x'.", "Symmetric regression", true);
   }
 
   void registerOptionsAndFlags_() override
   {
     registerInputFile_("in", "<file>", "",
-                       "input file containing the chromatograms." /* , false */);
+                       "input file containing the chromatograms." /*, "Input file" , false */);
     setValidFormats_("in", ListUtils::create<std::string>("mzML"));
 
-    registerInputFile_("tr", "<file>", "", "transition file");
+    registerInputFile_("tr", "<file>", "", "transition file", "Transition");
     setValidFormats_("tr", ListUtils::create<std::string>("traML"));
 
     registerInputFile_("rt_norm", "<file>", "",
-                       "RT normalization file (how to map the RTs of this run to the ones stored in the library)",
+                       "RT normalization file (how to map the RTs of this run to the ones stored in the library)", "RT normalization",
                        false);
     setValidFormats_("rt_norm", ListUtils::create<std::string>("trafoXML"));
 
-    registerOutputFile_("out", "<file>", "", "output file");
+    registerOutputFile_("out", "<file>", "", "output file", "Output file");
     setValidFormats_("out", ListUtils::create<std::string>("featureXML"));
 
     registerFlag_("no-strict",
-                  "run in non-strict mode and allow some chromatograms to not be mapped.");
+                  "run in non-strict mode and allow some chromatograms to not be mapped.", "Non-strict mode");
 
     addEmptyLine_();
     registerInputFileList_("swath_files", "<files>", StringList(),
                            "[applies only if you have full MS2 spectra maps] "
                            "Swath files that were used to extract the transitions. "
-                           "If present, SWATH specific scoring will be used.",
+                           "If present, SWATH specific scoring will be used.", "SWATH files",
                            false);
     setValidFormats_("swath_files", ListUtils::create<std::string>("mzML"));
 
     registerDoubleOption_("min_upper_edge_dist", "<double>", 0.0,
                           "[applies only if you have full MS2 spectra maps] "
-                          "Minimal distance to the edge to still consider a precursor, in Thomson (only in SWATH)",
+                          "Minimal distance to the edge to still consider a precursor, in Thomson (only in SWATH)", "Min upper edge distance",
                           false);
 
     registerModelOptions_("linear");

@@ -76,14 +76,14 @@ public:
 protected:
   void registerOptionsAndFlags_() override
   {
-    registerInputFile_("in", "<file>", "", "input raw data file ");
+    registerInputFile_("in", "<file>", "", "input raw data file ", "Input file");
     setValidFormats_("in", ListUtils::create<std::string>("mzML"));
-    registerOutputFile_("out", "<file>", "", "output raw data file ");
+    registerOutputFile_("out", "<file>", "", "output raw data file ", "Output file");
     setValidFormats_("out", ListUtils::create<std::string>("mzML"));
-    registerDoubleOption_("struc_elem_length", "<size>", 3, "Length of the structuring element (should be wider than maximal peak width - see documentation).", false);
-    registerStringOption_("struc_elem_unit", "<unit>", "Thomson", "Unit of 'struc_elem_length' parameter.", false);
+    registerDoubleOption_("struc_elem_length", "<size>", 3, "Length of the structuring element (should be wider than maximal peak width - see documentation).", "Structuring element length", false);
+    registerStringOption_("struc_elem_unit", "<unit>", "Thomson", "Unit of 'struc_elem_length' parameter.", "Structuring element unit", false);
     setValidStrings_("struc_elem_unit", ListUtils::create<std::string>("Thomson,DataPoints"));
-    registerStringOption_("method", "<string>", "tophat", "The name of the morphological filter to be applied. If you are unsure, use the default.", false);
+    registerStringOption_("method", "<string>", "tophat", "The name of the morphological filter to be applied. If you are unsure, use the default.", "Baseline filter", false);
     setValidStrings_("method", ListUtils::create<std::string>("identity,erosion,dilation,opening,closing,gradient,tophat,bothat,erosion_simple,dilation_simple"));
   }
 

@@ -179,6 +179,11 @@ namespace OpenMS
         //StringUtils::substitute(d, ">","&gt;");
         os << " description=\"" << writeXMLEscapeASCII(d) << "\"";
 
+        if (!it->short_description.empty())
+        {
+          os << " short_description=\"" << writeXMLEscapeASCII(it->short_description) << "\"";
+        }
+
         // required
         if (tag_list.contains("required"))
         {

@@ -386,36 +386,36 @@ protected:
     static const bool is_advanced_option(true);
     static const bool force_openms_format(true);
         
-    registerInputFileList_("in", "<files>", StringList(), "Input file(s)", !is_required);
+    registerInputFileList_("in", "<files>", StringList(), "Input file(s)", "Input file", !is_required);
     setValidFormats_("in", ListUtils::create<std::string>("mzid,idXML,idparquet"));
-    registerInputFileList_("in_decoy", "<files>", StringList(), "Input decoy file(s) in case of separate searches", !is_required);
+    registerInputFileList_("in_decoy", "<files>", StringList(), "Input decoy file(s) in case of separate searches", "Decoy input", !is_required);
     setValidFormats_("in_decoy", ListUtils::create<std::string>("mzid,idXML,idparquet"));
-    registerInputFile_("in_osw", "<file>", "", "Input file in OSW format", !is_required);
+    registerInputFile_("in_osw", "<file>", "", "Input file in OSW format", "OSW input", !is_required);
     setValidFormats_("in_osw", ListUtils::create<std::string>("OSW"));
-    registerOutputFile_("out", "<file>", "", "Output file");
+    registerOutputFile_("out", "<file>", "", "Output file", "Output file");
     setValidFormats_("out", ListUtils::create<std::string>("idXML,mzid,osw,idparquet"));
-    registerOutputFile_("out_pin", "<file>", "", "Write pin file (e.g., for debugging)", !is_required, is_advanced_option);
+    registerOutputFile_("out_pin", "<file>", "", "Write pin file (e.g., for debugging)", "Pin output", !is_required, is_advanced_option);
     setValidFormats_("out_pin", ListUtils::create<std::string>("tsv"), !force_openms_format);
 
-    registerOutputFile_("out_pout_target", "<file>", "", "Write pout file (e.g., for debugging)", !is_required, is_advanced_option);
+    registerOutputFile_("out_pout_target", "<file>", "", "Write pout file (e.g., for debugging)", "Output target p-out", !is_required, is_advanced_option);
     setValidFormats_("out_pout_target", ListUtils::create<std::string>("tab"), !force_openms_format);
-    registerOutputFile_("out_pout_decoy", "<file>", "", "Write pout file (e.g., for debugging)", !is_required, is_advanced_option);
+    registerOutputFile_("out_pout_decoy", "<file>", "", "Write pout file (e.g., for debugging)", "Output decoy p-out", !is_required, is_advanced_option);
     setValidFormats_("out_pout_decoy", ListUtils::create<std::string>("tab"), !force_openms_format);
-    registerOutputFile_("out_pout_target_proteins", "<file>", "", "Write pout file (e.g., for debugging)", !is_required, is_advanced_option);
+    registerOutputFile_("out_pout_target_proteins", "<file>", "", "Write pout file (e.g., for debugging)", "Output target protein p-out", !is_required, is_advanced_option);
     setValidFormats_("out_pout_target_proteins", ListUtils::create<std::string>("tab"), !force_openms_format);
-    registerOutputFile_("out_pout_decoy_proteins", "<file>", "", "Write pout file (e.g., for debugging)", !is_required, is_advanced_option);
+    registerOutputFile_("out_pout_decoy_proteins", "<file>", "", "Write pout file (e.g., for debugging)", "Output decoy protein p-out", !is_required, is_advanced_option);
     setValidFormats_("out_pout_decoy_proteins", ListUtils::create<std::string>("tab"), !force_openms_format);
 
-    registerStringOption_("out_type", "<type>", "", "Output file type -- default: determined from file extension or content.", false);
+    registerStringOption_("out_type", "<type>", "", "Output file type -- default: determined from file extension or content.", "Output type", false);
     setValidStrings_("out_type", ListUtils::create<std::string>("mzid,idXML,osw,idparquet"));
     std::string enzs = "no_enzyme,elastase,pepsin,proteinasek,thermolysin,chymotrypsin,lys-n,lys-c,arg-c,asp-n,glu-c,trypsin,trypsinp";
-    registerStringOption_("enzyme", "<enzyme>", "trypsin", "Type of enzyme: "+enzs , !is_required);
+    registerStringOption_("enzyme", "<enzyme>", "trypsin", "Type of enzyme: "+enzs, "Enzyme" , !is_required);
     setValidStrings_("enzyme", ListUtils::create<std::string>(enzs));
     registerStringOption_("use_subprocess", "<choice>", "false",
         "Run the external 'percolator' binary instead of the in-process OpenMS::Percolator library. "
         "The in-process backend covers idXML/mzid/idparquet input with PSM-level FDRs; "
         "OSW input, protein- or peptide-level FDRs, -doc, -init_weights and the options only the binary implements "
-        "(-out_pout_*, -quick_validation, -static, -test_each_iteration, -override) run the binary automatically.", false);
+        "(-out_pout_*, -quick_validation, -static, -test_each_iteration, -override) run the binary automatically.", "Subprocess", false);
     setValidStrings_("use_subprocess", {"true","false"});
 
     registerInputFile_("percolator_executable", "<executable>",
@@ -423,72 +423,72 @@ protected:
         #ifdef OPENMS_WINDOWSPLATFORM
                        "percolator.exe",
         #else
-                       "percolator",
+                       "percolator", "Percolator",
         #endif
                        "The Percolator executable. Required only when it is run: with -use_subprocess true, "
                        "OSW input, protein- or peptide-level FDRs, -doc, -init_weights or an option only the "
                        "executable implements (see -use_subprocess). The in-process backend doesn't need it.",
                        !is_required, !is_advanced_option, {"is_executable"}
     );
-    registerFlag_("peptide_level_fdrs", "Calculate peptide-level FDRs instead of PSM-level FDRs.");
-    registerFlag_("protein_level_fdrs", "Use the picked protein-level FDR to infer protein probabilities. Use the -fasta option and -decoy_pattern to set the Fasta file and decoy pattern.");
+    registerFlag_("peptide_level_fdrs", "Calculate peptide-level FDRs instead of PSM-level FDRs.", "Peptide-level FDRs");
+    registerFlag_("protein_level_fdrs", "Use the picked protein-level FDR to infer protein probabilities. Use the -fasta option and -decoy_pattern to set the Fasta file and decoy pattern.", "Protein-level FDRs");
     
-    registerStringOption_("osw_level", "<osw_level>", "ms2", "OSW: the data level selected for scoring.", !is_required);
+    registerStringOption_("osw_level", "<osw_level>", "ms2", "OSW: the data level selected for scoring.", "OSW level", !is_required);
     setValidStrings_("osw_level", StringList(OSWFile::names_of_oswlevel.begin(), OSWFile::names_of_oswlevel.end()));
     
-    registerStringOption_("score_type", "<type>", "q-value", "Type of the peptide main score", false);
+    registerStringOption_("score_type", "<type>", "q-value", "Type of the peptide main score", "Score type", false);
     setValidStrings_("score_type", ListUtils::create<std::string>("q-value,pep,svm"));
 
     //Advanced parameters
-    registerFlag_("generic_feature_set", "Use only generic (i.e. not search engine specific) features. Generating search engine specific features for common search engines by PSMFeatureExtractor will typically boost the identification rate significantly.", is_advanced_option);
-    registerIntOption_("subset_max_train", "<number>", 0, "Only train an SVM on a subset of <x> PSMs, and use the resulting score vector to evaluate the other PSMs. Recommended when analyzing huge numbers (>1 million) of PSMs. When set to 0, all PSMs are used for training as normal.", !is_required, is_advanced_option);
-    registerDoubleOption_("cpos", "<value>", 0.0, "Cpos, penalty for mistakes made on positive examples. Set by cross validation if not specified.", !is_required, is_advanced_option);
-    registerDoubleOption_("cneg", "<value>", 0.0, "Cneg, penalty for mistakes made on negative examples. Set by cross validation if not specified.", !is_required, is_advanced_option);
-    registerDoubleOption_("testFDR", "<value>", 0.01, "False discovery rate threshold for evaluating best cross validation result and the reported end result.", !is_required, is_advanced_option);
-    registerDoubleOption_("trainFDR", "<value>", 0.01, "False discovery rate threshold to define positive examples in training. Set to testFDR if 0.", !is_required, is_advanced_option);
-    registerIntOption_("maxiter", "<number>", 10, "Maximal number of iterations", !is_required, is_advanced_option);
-    registerIntOption_("nested_xval_bins", "<number>", 1, "Number of nested cross-validation bins in the 3 splits.", !is_required, is_advanced_option);
-    registerFlag_("quick_validation", "Quicker execution by reduced internal cross-validation.", is_advanced_option);
-    registerOutputFile_("weights", "<file>", "", "Output final weights to the given file (the models of the cross-validation folds, in the format of the percolator executable's -w; both backends)", !is_required, is_advanced_option);
+    registerFlag_("generic_feature_set", "Use only generic (i.e. not search engine specific) features. Generating search engine specific features for common search engines by PSMFeatureExtractor will typically boost the identification rate significantly.", "Generic feature set", is_advanced_option);
+    registerIntOption_("subset_max_train", "<number>", 0, "Only train an SVM on a subset of <x> PSMs, and use the resulting score vector to evaluate the other PSMs. Recommended when analyzing huge numbers (>1 million) of PSMs. When set to 0, all PSMs are used for training as normal.", "Max train subset", !is_required, is_advanced_option);
+    registerDoubleOption_("cpos", "<value>", 0.0, "Cpos, penalty for mistakes made on positive examples. Set by cross validation if not specified.", "Positive penalty", !is_required, is_advanced_option);
+    registerDoubleOption_("cneg", "<value>", 0.0, "Cneg, penalty for mistakes made on negative examples. Set by cross validation if not specified.", "Negative penalty", !is_required, is_advanced_option);
+    registerDoubleOption_("testFDR", "<value>", 0.01, "False discovery rate threshold for evaluating best cross validation result and the reported end result.", "Test FDR", !is_required, is_advanced_option);
+    registerDoubleOption_("trainFDR", "<value>", 0.01, "False discovery rate threshold to define positive examples in training. Set to testFDR if 0.", "Train FDR", !is_required, is_advanced_option);
+    registerIntOption_("maxiter", "<number>", 10, "Maximal number of iterations", "Max iterations", !is_required, is_advanced_option);
+    registerIntOption_("nested_xval_bins", "<number>", 1, "Number of nested cross-validation bins in the 3 splits.", "Nested cross-val bins", !is_required, is_advanced_option);
+    registerFlag_("quick_validation", "Quicker execution by reduced internal cross-validation.", "Quick validation", is_advanced_option);
+    registerOutputFile_("weights", "<file>", "", "Output final weights to the given file (the models of the cross-validation folds, in the format of the percolator executable's -w; both backends)", "Weights", !is_required, is_advanced_option);
     setValidFormats_("weights", ListUtils::create<std::string>("tsv"), !force_openms_format);
 
-    registerInputFile_("init_weights", "<file>", "", "Read initial weights to the given file", !is_required, is_advanced_option);
+    registerInputFile_("init_weights", "<file>", "", "Read initial weights to the given file", "Init weights", !is_required, is_advanced_option);
     setValidFormats_("init_weights", ListUtils::create<std::string>("tsv"), !force_openms_format);
-    registerFlag_("static", "Use static model (requires init-weights parameter to be set)", is_advanced_option);
+    registerFlag_("static", "Use static model (requires init-weights parameter to be set)", "Static model", is_advanced_option);
 
-    registerStringOption_("default_direction", "<featurename>", "", "The most informative feature given as the feature name, can be negated to indicate that a lower value is better.", !is_required, is_advanced_option);
-    registerIntOption_("verbose", "<level>", 2, "Set verbosity of output: 0=no processing info, 5=all.", !is_required, is_advanced_option);
-    registerFlag_("unitnorm", "Use unit normalization [0-1] instead of standard deviation normalization", is_advanced_option);
-    registerFlag_("test_each_iteration", "Measure performance on test set each iteration", is_advanced_option);
-    registerFlag_("override", "Override error check and do not fall back on default score vector in case of suspect score vector", is_advanced_option);
-    registerIntOption_("seed", "<value>", 1, "Setting seed of the random number generator.", !is_required, is_advanced_option);
-    registerIntOption_("doc", "<value>", 0, "Include description of correct features", !is_required, is_advanced_option);
-    registerFlag_("klammer", "Retention time features calculated as in Klammer et al. Only available if -doc is set", is_advanced_option);
-    registerInputFile_("fasta", "<file>", "", "Provide the fasta file as the argument to this flag, which will be used for protein grouping based on an in-silico digest (only valid if option -protein_level_fdrs is active).", !is_required, is_advanced_option);
+    registerStringOption_("default_direction", "<featurename>", "", "The most informative feature given as the feature name, can be negated to indicate that a lower value is better.", "Default direction", !is_required, is_advanced_option);
+    registerIntOption_("verbose", "<level>", 2, "Set verbosity of output: 0=no processing info, 5=all.", "Verbose", !is_required, is_advanced_option);
+    registerFlag_("unitnorm", "Use unit normalization [0-1] instead of standard deviation normalization", "Unit normalization", is_advanced_option);
+    registerFlag_("test_each_iteration", "Measure performance on test set each iteration", "Test each iteration", is_advanced_option);
+    registerFlag_("override", "Override error check and do not fall back on default score vector in case of suspect score vector", "Override", is_advanced_option);
+    registerIntOption_("seed", "<value>", 1, "Setting seed of the random number generator.", "Seed", !is_required, is_advanced_option);
+    registerIntOption_("doc", "<value>", 0, "Include description of correct features", "Feature description", !is_required, is_advanced_option);
+    registerFlag_("klammer", "Retention time features calculated as in Klammer et al. Only available if -doc is set", "Klammer method", is_advanced_option);
+    registerInputFile_("fasta", "<file>", "", "Provide the fasta file as the argument to this flag, which will be used for protein grouping based on an in-silico digest (only valid if option -protein_level_fdrs is active).", "FASTA", !is_required, is_advanced_option);
     setValidFormats_("fasta", ListUtils::create<std::string>("FASTA"));
-    registerStringOption_("decoy_pattern", "<value>", "random", "Define the text pattern to identify the decoy proteins and/or PSMs, set this up if the label that identifies the decoys in the database is not the default (Only valid if option -protein_level_fdrs is active).", !is_required, is_advanced_option);
-    registerFlag_("post_processing_tdc", "Use target-decoy competition to assign q-values and PEPs.", is_advanced_option);
-    registerFlag_("train_best_positive", "Enforce that, for each spectrum, at most one PSM is included in the positive set during each training iteration. If the user only provides one PSM per spectrum, this filter will have no effect.", is_advanced_option);
-    registerStringOption_("classic_training", "<choice>", "true", "In-process backend: 'true' (default): the training schedule of Percolator 3.09 and earlier, e.g. the percolator executable that comes with OpenMS (all -maxiter iterations, every (Cpos, Cneg) pair in every iteration; the SVMs are solved with the in-process default solver, Newton, which starts from the weights of the iteration before). 'false': train as Percolator trains since (each SVM starts from its weights of the previous iteration, the (Cpos, Cneg) pair of each fold is fixed after three iterations, the training stops once it gains less than 0.1%); faster, the results differ within the spread of the training. The percolator executable trains as its version does.", !is_required, is_advanced_option);
+    registerStringOption_("decoy_pattern", "<value>", "random", "Define the text pattern to identify the decoy proteins and/or PSMs, set this up if the label that identifies the decoys in the database is not the default (Only valid if option -protein_level_fdrs is active).", "Decoy pattern", !is_required, is_advanced_option);
+    registerFlag_("post_processing_tdc", "Use target-decoy competition to assign q-values and PEPs.", "Post-processing TDC", is_advanced_option);
+    registerFlag_("train_best_positive", "Enforce that, for each spectrum, at most one PSM is included in the positive set during each training iteration. If the user only provides one PSM per spectrum, this filter will have no effect.", "Train best positive", is_advanced_option);
+    registerStringOption_("classic_training", "<choice>", "true", "In-process backend: 'true' (default): the training schedule of Percolator 3.09 and earlier, e.g. the percolator executable that comes with OpenMS (all -maxiter iterations, every (Cpos, Cneg) pair in every iteration; the SVMs are solved with the in-process default solver, Newton, which starts from the weights of the iteration before). 'false': train as Percolator trains since (each SVM starts from its weights of the previous iteration, the (Cpos, Cneg) pair of each fold is fixed after three iterations, the training stops once it gains less than 0.1%); faster, the results differ within the spread of the training. The percolator executable trains as its version does.", "Classic training", !is_required, is_advanced_option);
     setValidStrings_("classic_training", {"true", "false"});
 
     //OSW/IPF parameters
-    registerDoubleOption_("ipf_max_peakgroup_pep", "<value>", 0.7, "OSW/IPF: Assess transitions only for candidate peak groups until maximum posterior error probability.", !is_required, is_advanced_option);
-    registerDoubleOption_("ipf_max_transition_isotope_overlap", "<value>", 0.5, "OSW/IPF: Maximum isotope overlap to consider transitions in IPF.", !is_required, is_advanced_option);
-    registerDoubleOption_("ipf_min_transition_sn", "<value>", 0, "OSW/IPF: Minimum log signal-to-noise level to consider transitions in IPF. Set -1 to disable this filter.", !is_required, is_advanced_option);
+    registerDoubleOption_("ipf_max_peakgroup_pep", "<value>", 0.7, "OSW/IPF: Assess transitions only for candidate peak groups until maximum posterior error probability.", "Max IPF peak-group PEP", !is_required, is_advanced_option);
+    registerDoubleOption_("ipf_max_transition_isotope_overlap", "<value>", 0.5, "OSW/IPF: Maximum isotope overlap to consider transitions in IPF.", "Max transition isotope overlap", !is_required, is_advanced_option);
+    registerDoubleOption_("ipf_min_transition_sn", "<value>", 0, "OSW/IPF: Minimum log signal-to-noise level to consider transitions in IPF. Set -1 to disable this filter.", "IPF min transition S/N", !is_required, is_advanced_option);
 
     //Post-filter parameters
     registerTOPPSubsection_("score", "Post-filter parameters applied to Percolator output");
     registerDoubleOption_("score:fdr", "<value>",
       1.0,
       "FDR cutoff applied to the Percolator q-value before writing output. "
-      "PSMs with q-value > cutoff are dropped. 1.0 disables the filter.",
+      "PSMs with q-value > cutoff are dropped. 1.0 disables the filter.", "FDR score",
       false, false);
     setMinFloat_("score:fdr", 0.0);
     setMaxFloat_("score:fdr", 1.0);
 
     registerFlag_("best_per_spectrum_only",
-      "After applying score:fdr, retain only the best-scoring PSM per spectrum (default: keep all hits, matching legacy PercolatorAdapter behaviour).",
+      "After applying score:fdr, retain only the best-scoring PSM per spectrum (default: keep all hits, matching legacy PercolatorAdapter behaviour).", "Best per spectrum only",
       false);
   }
   

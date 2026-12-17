@@ -68,12 +68,12 @@ public:
 protected:
   void registerOptionsAndFlags_() override
   {
-    registerInputFile_("in", "<file>", "", "Input mzML file.");
+    registerInputFile_("in", "<file>", "", "Input mzML file.", "Input file");
     setValidFormats_("in", ListUtils::create<std::string>("mzML"));
-    registerOutputFile_("out", "<file>", "", "Output mzML file with merged spectra.");
+    registerOutputFile_("out", "<file>", "", "Output mzML file with merged spectra.", "Output file");
     setValidFormats_("out", ListUtils::create<std::string>("mzML"));
 
-    registerStringOption_("merging_method", "<method>", "average_gaussian", "Method of merging which should be used.", false);
+    registerStringOption_("merging_method", "<method>", "average_gaussian", "Method of merging which should be used.", "Merging method", false);
     setValidStrings_("merging_method", ListUtils::create<std::string>("average_gaussian,average_tophat,precursor_method,block_method"));
 
     registerSubsection_("algorithm", "Algorithm section for merging spectra");

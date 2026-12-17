@@ -242,8 +242,8 @@ protected:
 
   void registerOptionsAndFlags_() override
   {
-    registerInputFile_("in", "<file>", "", "Input file to convert.");
-    registerStringOption_("in_type", "<type>", "", "Input file type -- default: determined from file extension or content\n", false, false); // optional and not advanced (for workflow engines to show this param)
+    registerInputFile_("in", "<file>", "", "Input file to convert.", "Input file");
+    registerStringOption_("in_type", "<type>", "", "Input file type -- default: determined from file extension or content\n", "Input type", false, false); // optional and not advanced (for workflow engines to show this param)
     vector<std::string> input_formats = {"mzML", "mzXML", "mgf", "msp", "raw", "cachedMzML", "mzData", "dta", "dta2d", "featureXML", "consensusXML", "featureparquet", "consensusparquet", "ms2", "fid",
 #ifdef WITH_OPENTIMS
     "d",
@@ -258,7 +258,7 @@ protected:
     setValidFormats_("in", input_formats);
     setValidStrings_("in_type", input_formats);
 
-    registerStringOption_("UID_postprocessing", "<method>", "ensure", "unique ID post-processing for output data.\n'none' keeps current IDs even if invalid.\n'ensure' keeps current IDs but reassigns invalid ones.\n'reassign' assigns new unique IDs.", false, true);
+    registerStringOption_("UID_postprocessing", "<method>", "ensure", "unique ID post-processing for output data.\n'none' keeps current IDs even if invalid.\n'ensure' keeps current IDs but reassigns invalid ones.\n'reassign' assigns new unique IDs.", "UID postprocessing", false, true);
     std::string method("none,ensure,reassign");
     setValidStrings_("UID_postprocessing", ListUtils::create<std::string>(method));
 
@@ -267,31 +267,31 @@ protected:
     "mzpeak",
 #endif
     };
-    registerOutputFile_("out", "<file>", "", "Output file");
+    registerOutputFile_("out", "<file>", "", "Output file", "Output file");
     setValidFormats_("out", output_formats);
-    registerStringOption_("out_type", "<type>", "", "Output file type -- default: determined from file extension or content\nNote: that not all conversion paths work or make sense.", false, false); // optional and not advanced (for workflow engines to show this param)
+    registerStringOption_("out_type", "<type>", "", "Output file type -- default: determined from file extension or content\nNote: that not all conversion paths work or make sense.", "Output type", false, false); // optional and not advanced (for workflow engines to show this param)
     setValidStrings_("out_type", output_formats);
-    registerFlag_("TIC_DTA2D", "Export the TIC instead of the entire experiment in mzML/mzData/mzXML -> DTA2D conversions.", true);
-    registerFlag_("MGF_compact", "Use a more compact format when writing MGF (no zero-intensity peaks, limited number of decimal places)", true);
-    registerFlag_("force_MaxQuant_compatibility", "[mzXML output only] Make sure that MaxQuant can read the mzXML and set the msManufacturer to 'Thermo Scientific'.", true);
-    registerFlag_("force_TPP_compatibility", "[mzML output only] Make sure that TPP parsers can read the mzML and the precursor ion m/z in the file (otherwise it will be set to zero by the TPP).", true);
-    registerFlag_("convert_to_chromatograms", "[mzML output only] Assumes that the provided spectra represent data in SRM mode or targeted MS1 mode and converts them to chromatogram data.", true);
+    registerFlag_("TIC_DTA2D", "Export the TIC instead of the entire experiment in mzML/mzData/mzXML -> DTA2D conversions.", "DTA2D TIC export", true);
+    registerFlag_("MGF_compact", "Use a more compact format when writing MGF (no zero-intensity peaks, limited number of decimal places)", "Compact MGF", true);
+    registerFlag_("force_MaxQuant_compatibility", "[mzXML output only] Make sure that MaxQuant can read the mzXML and set the msManufacturer to 'Thermo Scientific'.", "Force MaxQuant compatibility", true);
+    registerFlag_("force_TPP_compatibility", "[mzML output only] Make sure that TPP parsers can read the mzML and the precursor ion m/z in the file (otherwise it will be set to zero by the TPP).", "Force TPP compatibility", true);
+    registerFlag_("convert_to_chromatograms", "[mzML output only] Assumes that the provided spectra represent data in SRM mode or targeted MS1 mode and converts them to chromatogram data.", "Convert to chromatograms", true);
     registerFlag_("raw_checksum", "[Thermo raw input, in-process reader only] Record the SHA-1 checksum of the raw file as source file provenance. "
-      "This reads the whole raw file once more, which adds about 5-15% to the conversion time.", true);
+      "This reads the whole raw file once more, which adds about 5-15% to the conversion time.", "RAW checksum", true);
 
-    registerStringOption_("write_scan_index", "<toggle>", "true", "Append an index when writing mzML or mzXML files. Some external tools might rely on it.", false, true);
+    registerStringOption_("write_scan_index", "<toggle>", "true", "Append an index when writing mzML or mzXML files. Some external tools might rely on it.", "Write scan index", false, true);
     setValidStrings_("write_scan_index", ListUtils::create<std::string>("true,false"));
-    registerFlag_("lossy_compression", "Use numpress compression to achieve optimally small file size using linear compression for m/z domain and slof for intensity and float data arrays (attention: may cause small loss of precision; only for mzML data).", true);
-    registerFlag_("zstd_compression", "[mzML output only] Compress binary data arrays with Zstandard (zstd) instead of zlib (lossless; can be combined with 'lossy_compression'). Attention: not all external tools can read zstd-compressed mzML files yet.", true);
-    registerDoubleOption_("lossy_mass_accuracy", "<error>", -1.0, "Desired (absolute) m/z accuracy for lossy compression (e.g. use 0.0001 for a mass accuracy of 0.2 ppm at 500 m/z, default uses -1.0 for maximal accuracy).", false, true);
+    registerFlag_("lossy_compression", "Use numpress compression to achieve optimally small file size using linear compression for m/z domain and slof for intensity and float data arrays (attention: may cause small loss of precision; only for mzML data).", "Lossy compression", true);
+    registerFlag_("zstd_compression", "[mzML output only] Compress binary data arrays with Zstandard (zstd) instead of zlib (lossless; can be combined with 'lossy_compression'). Attention: not all external tools can read zstd-compressed mzML files yet.", "Zstd compression", true);
+    registerDoubleOption_("lossy_mass_accuracy", "<error>", -1.0, "Desired (absolute) m/z accuracy for lossy compression (e.g. use 0.0001 for a mass accuracy of 0.2 ppm at 500 m/z, default uses -1.0 for maximal accuracy).", "Lossy mass accuracy", false, true);
 
-    registerFlag_("process_lowmemory", "Whether to process the file on the fly without loading the whole file into memory first (only for conversions of mzXML/mzML/Bruker .d/SCIEX .wiff to mzML, mzML/Bruker .d/SCIEX .wiff to cachedMzML and, with RawToMzML:reader inprocess, Thermo RAW to mzML or cachedMzML).\nNote: this flag will prevent conversion from spectra to chromatograms.", true);
+    registerFlag_("process_lowmemory", "Whether to process the file on the fly without loading the whole file into memory first (only for conversions of mzXML/mzML/Bruker .d/SCIEX .wiff to mzML, mzML/Bruker .d/SCIEX .wiff to cachedMzML and, with RawToMzML:reader inprocess, Thermo RAW to mzML or cachedMzML).\nNote: this flag will prevent conversion from spectra to chromatograms.", "Process lowmemory", true);
     
 #ifdef WITH_OPENTIMS
     registerTOPPSubsection_("bruker", "Options for reading Bruker TimsTOF .d files (requires WITH_OPENTIMS)");
-    registerDoubleOption_("bruker:calibration_tolerance", "<float>", 0.0, "m/z recalibration tolerance (0 = library default)", false, true);
+    registerDoubleOption_("bruker:calibration_tolerance", "<float>", 0.0, "m/z recalibration tolerance (0 = library default)", "Calibration tolerance", false, true);
     setMinFloat_("bruker:calibration_tolerance", 0.0);
-    registerStringOption_("bruker:calibrate", "<toggle>", "false", "Enable m/z recalibration (may fail on some datasets)", false, true);
+    registerStringOption_("bruker:calibrate", "<toggle>", "false", "Enable m/z recalibration (may fail on some datasets)", "Calibrate", false, true);
     setValidStrings_("bruker:calibrate", {"true", "false"});
     registerIntOption_("bruker:calibration_state", "<id>", -1,
       "Calibration state of calibration.sqlite in the .d directory, a recalibration by timsControl (online lock mass) "
@@ -299,53 +299,53 @@ protected:
       "(as the Bruker SDK), 0 = the acquisition calibration, N > 0 = the state with CalibrationState Id N (the log lists "
       "the states of a run). Applies to the m/z and 1/K0 of the peaks, also of TSF data; the m/z of DDA-PASEF "
       "precursors follow it, except for an online lock mass state (their isolation windows and TSF precursors keep "
-      "their stored values).", false, true);
+      "their stored values).", "Calibration state", false, true);
     setMinInt_("bruker:calibration_state", -1);
     registerStringOption_("bruker:load_ms1", "<toggle>", "true",
       "Load MS1 spectra. Disable for MS2-only workflows (peptide database search) "
-      "where MS1 surveys are not needed — substantially cuts memory and time. Affects all export modes.", false, true);
+      "where MS1 surveys are not needed — substantially cuts memory and time. Affects all export modes.", "Load MS1", false, true);
     setValidStrings_("bruker:load_ms1", {"true", "false"});
     registerStringOption_("bruker:load_ms2", "<toggle>", "true",
       "Load MS2 spectra. Disable for MS1-only workflows (feature detection, quantification): "
-      "the MS2 frames are then not read. Affects all export modes.", false, true);
+      "the MS2 frames are then not read. Affects all export modes.", "Load MS2", false, true);
     setValidStrings_("bruker:load_ms2", {"true", "false"});
     registerStringOption_("bruker:export_mode", "<mode>", "auto", "Export mode: 'auto' detects DDA/DIA acquisition type, "
-      "'spectrum' forces per-precursor MS2 spectra (DDA-style), 'frame' returns raw 4D frames without signal processing.", false, true);
+      "'spectrum' forces per-precursor MS2 spectra (DDA-style), 'frame' returns raw 4D frames without signal processing.", "Export mode", false, true);
     setValidStrings_("bruker:export_mode", {"auto", "spectrum", "frame"});
     registerDoubleOption_("bruker:ms1_centroid_mz_ppm", "<float>", 10.0,
       "MS1 m/z linking tolerance in ppm. HillBased default 10 ppm is tuned for "
       "detector-centroided TIMS-PASEF MS1: real ions drift up to ~10 ppm in m/z "
       "between consecutive IM scans, so 5 ppm under-links — empirically only ~4% "
       "of MS1 hills end up multi-scan at 5 ppm vs ~9% at 10 ppm. Greedy2D also "
-      "uses this and additionally requires ms1_centroid_im_pct > 0.",
+      "uses this and additionally requires ms1_centroid_im_pct > 0.", "MS1 centroid m/z ppm",
       false, true);
     setMinFloat_("bruker:ms1_centroid_mz_ppm", 0.0);
     registerDoubleOption_("bruker:ms1_centroid_im_pct", "<float>", 0.0,
       "MS1 frame IM-centroiding ion mobility tolerance in percent. Both this and ms1_centroid_mz_ppm "
-      "must be > 0 to enable. Suggested value: 3.0.", false, true);
+      "must be > 0 to enable. Suggested value: 3.0.", "MS1 centroid IM percentile", false, true);
     setMinFloat_("bruker:ms1_centroid_im_pct", 0.0);
     registerIntOption_("bruker:dia_ms2_n_neighbors", "<int>", 0,
       "DIA MS2 frame aggregation: number of adjacent frames on each side to sum per SWATH window. "
       "0 = disabled (raw per-frame export), 1 = 3-frame sum, 2 = 5-frame sum. "
       "This switches the entire DIA-MS2 export pipeline (sum + denoise) and applies regardless of "
       "ms2_centroid_algo. For the DIA-PASEF hill recipe, set to 2 together with "
-      "ms2_centroid_algo=hillbased + ms2_centroid_min_hill_length=2.",
+      "ms2_centroid_algo=hillbased + ms2_centroid_min_hill_length=2.", "DIA MS2 neighbor count",
       false, true);
     setMinInt_("bruker:dia_ms2_n_neighbors", 0);
     registerIntOption_("bruker:dia_ms2_min_support", "<int>", 1,
       "DIA MS2 denoising: minimum occupied neighbor cells in a 3x3 (m/z x IM) grid to keep a point "
       "(center cell excluded from count). Applied after frame aggregation. Only effective when dia_ms2_n_neighbors > 0. "
-      "Set to 0 to disable denoising (useful for pure centroiding without noise filtering).", false, true);
+      "Set to 0 to disable denoising (useful for pure centroiding without noise filtering).", "DIA MS2 min support", false, true);
     setMinInt_("bruker:dia_ms2_min_support", 0);
     registerStringOption_("bruker:dia_ms2_centroid", "<toggle>", "false",
       "Apply 2D Gaussian smoothing + local maxima peak picking to the denoised DIA MS2 grid. "
-      "Produces IM_CENTROIDED spectra with sub-bin (m/z, IM) precision. Only effective when dia_ms2_n_neighbors > 0.", false, true);
+      "Produces IM_CENTROIDED spectra with sub-bin (m/z, IM) precision. Only effective when dia_ms2_n_neighbors > 0.", "DIA MS2 centroid", false, true);
     setValidStrings_("bruker:dia_ms2_centroid", {"true", "false"});
 
     registerIntOption_("bruker:ms1_n_neighbors", "<int>", 0,
       "MS1 frame aggregation: number of adjacent MS1 frames on each side to sum. "
       "0 = disabled (raw export), 1 = 3-frame sum, 2 = 5-frame sum. "
-      "Applies to both DIA and DDA; ignored in FRAME export mode.", false, true);
+      "Applies to both DIA and DDA; ignored in FRAME export mode.", "MS1 neighbor count", false, true);
     setMinInt_("bruker:ms1_n_neighbors", 0);
     setMaxInt_("bruker:ms1_n_neighbors", 50);
 
@@ -353,21 +353,21 @@ protected:
       "MS1 denoising: minimum occupied neighbor cells in a 3x3 (m/z x IM) grid to keep a point. "
       "Applied after aggregation. 0 = disabled, 8 = all 8 neighbors required (strictest). "
       "Only effective when ms1_n_neighbors > 0. Appropriate for dense survey runs; disable for "
-      "rare-species discovery.", false, true);
+      "rare-species discovery.", "MS1 min support", false, true);
     setMinInt_("bruker:ms1_min_support", 0);
     setMaxInt_("bruker:ms1_min_support", 8);
 
     registerDoubleOption_("bruker:ms1_max_rt_distance_sec", "<float>", 0.0,
       "Cap the RT distance (seconds) between a neighbor MS1 frame and the center frame during "
       "aggregation. 0.0 = no cap. Recommended for DDA (e.g. 5.0) where MS1 frame cadence is "
-      "irregular. The center frame is always included regardless of this cap.", false, true);
+      "irregular. The center frame is always included regardless of this cap.", "MS1 max RT distance", false, true);
     setMinFloat_("bruker:ms1_max_rt_distance_sec", 0.0);
 
     registerIntOption_("bruker:ms1_centroid_max_peaks", "<int>", 100000,
       "Cap on the number of centroided peaks retained per MS1 spectrum. Top-intensity peaks "
       "are kept; low-intensity tail is dropped if the limit is hit (a warning is logged in that "
       "case). Only effective when MS1 centroiding is enabled via ms1_centroid_mz_ppm/pct. Raise "
-      "for aggregated MS1 (ms1_n_neighbors > 0) on dense surveys; lower to trim long-tail noise.",
+      "for aggregated MS1 (ms1_n_neighbors > 0) on dense surveys; lower to trim long-tail noise.", "MS1 max centroid peaks",
       false, true);
     setMinInt_("bruker:ms1_centroid_max_peaks", 1);
 
@@ -377,7 +377,7 @@ protected:
       "'greedy2d' = legacy 2D (m/z, IM) box clustering using ms1_centroid_mz_ppm/pct. "
       "'hillbased' = IM-axis hill detection using ms1_centroid_mz_ppm + centroid_valley_factor + "
       "ms1_centroid_min_hill_length (modeled on Biosaur2). When 'off', the legacy combination "
-      "ms1_centroid_mz_ppm > 0 + ms1_centroid_im_pct > 0 implies 'greedy2d' (back-compat).",
+      "ms1_centroid_mz_ppm > 0 + ms1_centroid_im_pct > 0 implies 'greedy2d' (back-compat).", "MS1 centroid algorithm",
       false, true);
     setValidStrings_("bruker:ms1_centroid_algo", {"off", "greedy2d", "hillbased"});
 
@@ -387,27 +387,27 @@ protected:
       "smoothing + local maxima (requires dia_ms2_n_neighbors > 0; DDA: same as 'off'). "
       "'hillbased' = IM-axis hill detection — works on both DDA-MS2 and DIA-MS2, including "
       "DIA at dia_ms2_n_neighbors=0 (per-frame hill linking, no cross-RT summing). "
-      "Takes precedence over the legacy dia_ms2_centroid boolean.",
+      "Takes precedence over the legacy dia_ms2_centroid boolean.", "MS2 centroid algorithm",
       false, true);
     setValidStrings_("bruker:ms2_centroid_algo", {"off", "greedy2d", "hillbased"});
 
     registerDoubleOption_("bruker:ms2_centroid_mz_ppm", "<float>", 20.0,
       "HillBased DIA-/DDA-MS2 m/z linking tolerance in ppm. Required (>0) when "
-      "ms2_centroid_algo=hillbased. Default 20.0 is DIA-PASEF-tuned for fragments.",
+      "ms2_centroid_algo=hillbased. Default 20.0 is DIA-PASEF-tuned for fragments.", "MS2 centroid m/z ppm",
       false, true);
     setMinFloat_("bruker:ms2_centroid_mz_ppm", 0.0);
 
     registerDoubleOption_("bruker:centroid_valley_factor", "<float>", 1.3,
       "HillBased: hill valley factor (hvf). A hill is split at a valley only if both "
       "(left_max/valley) and (right_max/valley) exceed this value. Smaller = more aggressive "
-      "splitting. Default 1.3 matches Biosaur2.",
+      "splitting. Default 1.3 matches Biosaur2.", "Centroid valley factor",
       false, true);
     setMinFloat_("bruker:centroid_valley_factor", 1.0);
 
     registerIntOption_("bruker:ms1_centroid_min_hill_length", "<int>", 1,
       "HillBased MS1: minimum number of IM scans a hill must span. Default 1 keeps single-"
       "IM-scan ions (common on detector-centroided TIMS-PASEF MS1: ~75% of peaks have no "
-      "same-m/z partner in the previous IM scan within 100 ppm).",
+      "same-m/z partner in the previous IM scan within 100 ppm).", "MS1 min hill length",
       false, true);
     setMinInt_("bruker:ms1_centroid_min_hill_length", 1);
 
@@ -416,7 +416,7 @@ protected:
       "DIA-PASEF-tuned: rejects single-scan singletons (~67% of unfiltered hill output) "
       "and brings volume close to the legacy Gaussian-smooth + local-maxima path. "
       "DDA-PASEF users should override to 1 (narrow precursor IM range → most fragments "
-      "seen in only one IM scan, min=2 drops ~93% of DDA fragment peaks).",
+      "seen in only one IM scan, min=2 drops ~93% of DDA fragment peaks).", "MS2 min hill length",
       false, true);
     setMinInt_("bruker:ms2_centroid_min_hill_length", 1);
 
@@ -425,7 +425,7 @@ protected:
       "while linking. 0 = strict consecutive-scan linking (Biosaur2 default). 1 = a single "
       "empty scan at the hill's m/z is tolerated; useful on detector-centroided TIMS-PASEF "
       "where ions occasionally fail to register in one IM scan. Hill length still counts "
-      "only the scans where the ion was actually observed, not the bridged gap.",
+      "only the scans where the ion was actually observed, not the bridged gap.", "Centroid max scan gap",
       false, true);
     setMinInt_("bruker:centroid_max_scan_gap", 0);
 
@@ -436,14 +436,14 @@ protected:
       "± bruker:isotopic_prefilter_tol_ppm AND |Δscan_id| <= 1. Cleans up isolated "
       "detector-noise singletons; preserves both the monoisotopic peak and the "
       "isotopologue (mutual evidence). Pure existence check — no intensity/averagine model. "
-      "Not applied to DDA-MS2 (no per-peak IM array). Off by default.",
+      "Not applied to DDA-MS2 (no per-peak IM array). Off by default.", "Isotopic prefilter",
       false, true);
     setValidStrings_("bruker:isotopic_prefilter", {"true", "false"});
     registerDoubleOption_("bruker:isotopic_prefilter_tol_ppm", "<float>", 50.0,
       "ppm tolerance for isotopic-partner matching by the prefilter. Mass-relative, so the "
       "absolute Da window scales with m/z (50 ppm ≈ 0.01 Da at m/z 200, 0.05 Da at m/z 1000). "
       "Broad by design so per-scan calibration jitter doesn't drop real partners. Only effective "
-      "when bruker:isotopic_prefilter is true.",
+      "when bruker:isotopic_prefilter is true.", "Isotopic prefilter tolerance ppm",
       false, true);
     setMinFloat_("bruker:isotopic_prefilter_tol_ppm", 0.0);
 
@@ -452,18 +452,18 @@ protected:
       "('im lower bound', 'im upper bound', 'm/z lower bound', 'm/z upper bound') giving "
       "each centroid's source-hill bounding box. Useful for visual QC of centroiding "
       "(e.g. with tools/scripts/plot_pasef_frames.py --show-hill-bounds). Bloats centroided "
-      "mzML by roughly +25%. No effect on DDA-MS2 hill (scalar drift_time schema).",
+      "mzML by roughly +25%. No effect on DDA-MS2 hill (scalar drift_time schema).", "Expose hill bounds",
       false, true);
     setValidStrings_("bruker:expose_hill_bounds", {"true", "false"});
 #endif
 
     registerTOPPSubsection_("RawToMzML", "Options for converting Thermo raw files");
-    registerInputFile_("RawToMzML:NET_executable", "<executable>", "", "The .NET framework executable. Only required on linux and mac (external reader only).", false, true, {"is_executable"});
-    registerInputFile_("RawToMzML:ThermoRaw_executable", "<file>", THERMO_RAW_PARSER_DEFAULT, "The ThermoRawFileParser executable (external reader only).", false, true, {"is_executable"});
+    registerInputFile_("RawToMzML:NET_executable", "<executable>", "", "The .NET framework executable. Only required on linux and mac (external reader only).", "NET executable", false, true, {"is_executable"});
+    registerInputFile_("RawToMzML:ThermoRaw_executable", "<file>", THERMO_RAW_PARSER_DEFAULT, "The ThermoRawFileParser executable (external reader only).", "ThermoRaw executable", false, true, {"is_executable"});
     setValidFormats_("RawToMzML:ThermoRaw_executable", {"exe"});
-    registerFlag_("RawToMzML:no_peak_picking", "Disables vendor peak picking for raw files.", true);
-    registerFlag_("RawToMzML:no_zlib_compression", "Disables zlib compression for raw file conversion. Enables compatibility with some tools that do not support compressed input files, e.g. X!Tandem (external reader only).", true);
-    registerFlag_("RawToMzML:include_noise", "Include vendor sampled noise m/z, noise intensity and baseline arrays in mzML output when available. These preserve noise measurements, not calculated per-peak signal-to-noise ratios.", true);
+    registerFlag_("RawToMzML:no_peak_picking", "Disables vendor peak picking for raw files.", "No peak picking", true);
+    registerFlag_("RawToMzML:no_zlib_compression", "Disables zlib compression for raw file conversion. Enables compatibility with some tools that do not support compressed input files, e.g. X!Tandem (external reader only).", "No zlib compression", true);
+    registerFlag_("RawToMzML:include_noise", "Include vendor sampled noise m/z, noise intensity and baseline arrays in mzML output when available. These preserve noise measurements, not calculated per-peak signal-to-noise ratios.", "Include noise", true);
     // Packages always contain the in-process reader (WITH_THERMO_RAW is ON on every supported
     // platform), which needs a .NET 8 runtime. 'external' needs ThermoRawFileParser.exe on the PATH
     // and, on linux and mac, mono, which the packages there do not provide, so linux and mac default
@@ -477,7 +477,7 @@ protected:
 #endif
     registerStringOption_("RawToMzML:reader", "<mode>", default_raw_reader,
       "Reader for Thermo .raw files. 'external' uses ThermoRawFileParser (external .NET process, mzML output only; the default on windows); "
-      "'inprocess' uses the built-in ThermoRawFile (in-process, supports any output format; requires WITH_THERMO_RAW build and a .NET 8 runtime; the default on linux and mac).",
+      "'inprocess' uses the built-in ThermoRawFile (in-process, supports any output format; requires WITH_THERMO_RAW build and a .NET 8 runtime; the default on linux and mac).", "Raw reader",
       false, true);
     std::vector<std::string> raw_reader_modes = {"external"};
 #ifdef WITH_THERMO_RAW
@@ -487,10 +487,10 @@ protected:
     
   // OpenSwath / chromatogram options: allow passing a transition library to map extracted ion chromatograms to their matching metadata in the transition list
   registerTOPPSubsection_("OpenSwathWorkflow", "Options for loading OpenSWATH transition libraries used for chromatogram metadata");
-  registerInputFile_("OpenSwathWorkflow:tr", "<file>", "", "Transition library (PQP, TSV, or TraML) providing precursor/transition metadata. Required when converting sqMass to CHROMPARQUET (.xic); XICs without associated metadata are not meaningful.", false, true);
+  registerInputFile_("OpenSwathWorkflow:tr", "<file>", "", "Transition library (PQP, TSV, or TraML) providing precursor/transition metadata. Required when converting sqMass to CHROMPARQUET (.xic); XICs without associated metadata are not meaningful.", "Transition", false, true);
   setValidFormats_("OpenSwathWorkflow:tr", {"pqp", "tsv", "traml", "osw"});
-  registerStringOption_("OpenSwathWorkflow:tr_type", "<type>", "", "Type hint for the transition file (pqp, tsv, traml). If not provided, the type is inferred from the file extension.", false, true);
-  registerFlag_("OpenSwathWorkflow:legacy_traml_id", "When loading PQP libraries: use legacy TraML IDs (TRAML_ID) instead of numeric IDs.", true);
+  registerStringOption_("OpenSwathWorkflow:tr_type", "<type>", "", "Type hint for the transition file (pqp, tsv, traml). If not provided, the type is inferred from the file extension.", "Transition type", false, true);
+  registerFlag_("OpenSwathWorkflow:legacy_traml_id", "When loading PQP libraries: use legacy TraML IDs (TRAML_ID) instead of numeric IDs.", "Legacy TraML ID", true);
   }
 
   // Note: subsection defaults are not overridden here; TransitionTSVFile parameters

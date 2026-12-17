@@ -78,23 +78,23 @@ protected:
     StringList formats = ListUtils::create<std::string>("xml,idXML,mzid,xquest.xml");
 
     // File input
-    registerInputFile_(TOPPXFDR::param_in_, "<file>", "", "Crosslink Identifications in either xquest.xml, idXML, or mzIdentML format (as produced by OpenPepXL)", false);
+    registerInputFile_(TOPPXFDR::param_in_, "<file>", "", "Crosslink Identifications in either xquest.xml, idXML, or mzIdentML format (as produced by OpenPepXL)", "Input file", false);
     setValidFormats_(TOPPXFDR::param_in_, formats);
 
     // File input type (if omitted, guessed from the file extension) @TODO this can be removed in the future
-    registerStringOption_(TOPPXFDR::param_in_type_, "<in_type>", "", "Type of input file provided with -in. If omitted, the file type is guessed from the file extension.", false, false);
+    registerStringOption_(TOPPXFDR::param_in_type_, "<in_type>", "", "Type of input file provided with -in. If omitted, the file type is guessed from the file extension.", "Input type", false, false);
     setValidStrings_(TOPPXFDR::param_in_type_, formats);
 
     // idXML output
-    registerOutputFile_(TOPPXFDR::param_out_idXML_, "<idXML_file>", "", "Output as idXML file", false, false);
+    registerOutputFile_(TOPPXFDR::param_out_idXML_, "<idXML_file>", "", "Output as idXML file", "ID XML output", false, false);
     setValidFormats_(TOPPXFDR::param_out_idXML_, ListUtils::create<std::string>("idXML"));
 
     // mzIdentML output
-    registerOutputFile_(TOPPXFDR::param_out_mzid_, "<mzIdentML_file>", "", "Output as mzIdentML file", false, false);
+    registerOutputFile_(TOPPXFDR::param_out_mzid_, "<mzIdentML_file>", "", "Output as mzIdentML file", "mzIdentML output", false, false);
     setValidFormats_(TOPPXFDR::param_out_mzid_, ListUtils::create<std::string>("mzid"));
 
     // xquest.xml output
-    registerOutputFile_(TOPPXFDR::param_out_xquest_, "<xQuestXML_file>", "", "Output as xquest.xml file", false, false);
+    registerOutputFile_(TOPPXFDR::param_out_xquest_, "<xQuestXML_file>", "", "Output as xquest.xml file", "XQuest output", false, false);
     setValidFormats_(TOPPXFDR::param_out_xquest_, ListUtils::create<std::string>("xquest.xml"));
 
     registerFullParam_(XFDRAlgorithm().getDefaults());

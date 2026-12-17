@@ -76,8 +76,8 @@ public:
 protected:
   void registerOptionsAndFlags_() override
   {
-    registerInputFile_("in", "<path>", "", "Input file (featureXML, consensusXML) or Parquet directory");
-    registerOutputFile_("out", "<path>", "", "Output directory (for Parquet export) or file (for XML import)", true);
+    registerInputFile_("in", "<path>", "", "Input file (featureXML, consensusXML) or Parquet directory", "Input file");
+    registerOutputFile_("out", "<path>", "", "Output directory (for Parquet export) or file (for XML import)", "Output file", true);
   }
 
   ExitCodes main_(int, const char**) override

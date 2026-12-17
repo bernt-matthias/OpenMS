@@ -151,12 +151,12 @@ protected:
 
   void registerOptionsAndFlags_() override
   {
-    registerInputFile_("in", "<file>", "", "input profile data file ");
+    registerInputFile_("in", "<file>", "", "input profile data file ", "Input file");
     setValidFormats_("in", ListUtils::create<std::string>("mzML"));
-    registerOutputFile_("out", "<file>", "", "output peak file ");
+    registerOutputFile_("out", "<file>", "", "output peak file ", "Output file");
     setValidFormats_("out", ListUtils::create<std::string>("mzML"));
 
-    registerStringOption_("processOption", "<name>", "inmemory", "Whether to load all data and process them in-memory or whether to process the data on the fly (lowmemory) without loading the whole file into memory first", false, true);
+    registerStringOption_("processOption", "<name>", "inmemory", "Whether to load all data and process them in-memory or whether to process the data on the fly (lowmemory) without loading the whole file into memory first", "Process option", false, true);
     setValidStrings_("processOption", ListUtils::create<std::string>("inmemory,lowmemory"));
 
     registerSubsection_("algorithm", "Algorithm parameters section");

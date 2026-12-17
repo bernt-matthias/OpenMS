@@ -67,21 +67,21 @@ protected:
 
   void registerOptionsAndFlags_() override
   {
-    registerInputFile_("in", "<file>", "", "input file ");
+    registerInputFile_("in", "<file>", "", "input file ", "Input file");
     setValidFormats_("in", {"mzML"});
     
-    registerOutputFile_("out", "<file>", "", "output file in mzML format");
+    registerOutputFile_("out", "<file>", "", "output file in mzML format", "Output file");
     setValidFormats_("out", {"mzML"});
 
     registerDoubleOption_("sampling_rate", "<rate>", 0.1,
-                          "New sampling rate in m/z dimension (in Th unless ppm flag is set)", false);
+                          "New sampling rate in m/z dimension (in Th unless ppm flag is set)", "Sampling rate", false);
     setMinFloat_("sampling_rate", 0.0);
 
-    registerFlag_("ppm", "sampling_rate is given in ppm");
-    registerFlag_("align_sampling", "Ensures that sampling is performed equally across the map (same raster is used for all spectra)");
+    registerFlag_("ppm", "sampling_rate is given in ppm", "ppm");
+    registerFlag_("align_sampling", "Ensures that sampling is performed equally across the map (same raster is used for all spectra)", "Align sampling");
 
     registerDoubleOption_("min_int_cutoff", "<min intensity>", -1.0,
-                          "Intensity cutoff for peaks to be stored in output spectrum (only peaks above this cutoff will be stored, -1 means store all data)", false);
+                          "Intensity cutoff for peaks to be stored in output spectrum (only peaks above this cutoff will be stored, -1 means store all data)", "Min intensity cutoff", false);
 
   }
 

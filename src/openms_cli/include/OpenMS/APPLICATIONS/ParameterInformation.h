@@ -51,6 +51,8 @@ namespace OpenMS
     ParamValue default_value;
     /// description of the parameter
     std::string description;
+    /// short description/label of the parameter (one to four words)
+    std::string short_description;
     /// argument in the description
     std::string argument;
     /// flag that indicates if this parameter is required i.e. it must differ from the default value
@@ -70,7 +72,7 @@ namespace OpenMS
     //@}
 
     /// Constructor that takes all members in declaration order
-    ParameterInformation(const std::string& n, ParameterTypes t, const std::string& arg, const ParamValue& def, const std::string& desc, bool req, bool adv, const StringList& tag_values = StringList());
+    ParameterInformation(const std::string& n, ParameterTypes t, const std::string& arg, const ParamValue& def, const std::string& desc, const std::string& short_desc, bool req, bool adv, const StringList& tag_values = StringList());
 
     ParameterInformation();
 

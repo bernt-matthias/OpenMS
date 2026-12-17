@@ -1113,7 +1113,7 @@ protected:
 #ifdef WITH_MZPEAK
                                              ", mzPeak"
 #endif
-                                             ".");
+                                             ".", "Input file");
     // .raw is always accepted: without native Thermo RAW support, it is converted with ThermoRawFileParser
     setValidFormats_("in", {"mzML", "raw",
 #ifdef WITH_OPENTIMS
@@ -1123,92 +1123,92 @@ protected:
       "mzpeak",
 #endif
     });
-    registerInputFile_("NET_executable", "<executable>", "", "The .NET framework executable. Only required on linux and mac.", false, true, ListUtils::create<std::string>("skipexists"));
-    registerInputFile_("ThermoRaw_executable", "<file>", "ThermoRawFileParser.exe", "The ThermoRawFileParser executable.", false, true, ListUtils::create<std::string>("skipexists"));
+    registerInputFile_("NET_executable", "<executable>", "", "The .NET framework executable. Only required on linux and mac.", "NET executable", false, true, ListUtils::create<std::string>("skipexists"));
+    registerInputFile_("ThermoRaw_executable", "<file>", "ThermoRawFileParser.exe", "The ThermoRawFileParser executable.", "ThermoRaw executable", false, true, ListUtils::create<std::string>("skipexists"));
 
-    registerInputFile_("database", "<file>", "", "The protein database used for identification.");
+    registerInputFile_("database", "<file>", "", "The protein database used for identification.", "Database");
     setValidFormats_("database", ListUtils::create<std::string>("fasta"));
 
-    registerOutputFile_("out", "<file>", "", "output file ");
+    registerOutputFile_("out", "<file>", "", "output file ", "Output file");
     setValidFormats_("out", ListUtils::create<std::string>("idXML"));
 
-    registerOutputFile_("out_tsv", "<file>", "", "tsv output file", false);
+    registerOutputFile_("out_tsv", "<file>", "", "tsv output file", "TSV output", false);
     setValidFormats_("out_tsv", ListUtils::create<std::string>("tsv"));
 
-    registerOutputFile_("out_xls", "<file>", "", "XL output file with group q-values calculated at the XL PSM-level. Generated for the highest FDR threshold in report:xlFDR.", false);
+    registerOutputFile_("out_xls", "<file>", "", "XL output file with group q-values calculated at the XL PSM-level. Generated for the highest FDR threshold in report:xlFDR.", "Output XLS", false);
     setValidFormats_("out_xls", ListUtils::create<std::string>("idXML"));
 
-    registerOutputDir_("out_qpx", "<dir>", "", "Output directory for the QPX mz view of the MS2 spectra of the PSMs of -out (filtered peaks, see -qpx_peak_top): writes <dir>/runs/<basename>.mz.parquet, basename the name of -in without folder and extension (e.g. 'run' for run.mzML or run.raw, and for a Bruker run.d folder 'run'). Only the mz view is written (no psm, pg, run or other QPX views). An earlier <basename>.mz.parquet in <dir>/runs/ is replaced. See the tool documentation.", false);
-    registerDoubleOption_("qpx_peak_window", "<Th>", 100.0, "-out_qpx: the m/z window of the peak filter of the mz view.", false, true);
+    registerOutputDir_("out_qpx", "<dir>", "", "Output directory for the QPX mz view of the MS2 spectra of the PSMs of -out (filtered peaks, see -qpx_peak_top): writes <dir>/runs/<basename>.mz.parquet, basename the name of -in without folder and extension (e.g. 'run' for run.mzML or run.raw, and for a Bruker run.d folder 'run'). Only the mz view is written (no psm, pg, run or other QPX views). An earlier <basename>.mz.parquet in <dir>/runs/ is replaced. See the tool documentation.", "QPX output", false);
+    registerDoubleOption_("qpx_peak_window", "<Th>", 100.0, "-out_qpx: the m/z window of the peak filter of the mz view.", "QPX peak window", false, true);
     setMinFloat_("qpx_peak_window", 1.0);
-    registerIntOption_("qpx_peak_top", "<n>", 100, "-out_qpx: the most intense peaks kept per -qpx_peak_window (with every annotated peak); 0 keeps all peaks.", false, true);
+    registerIntOption_("qpx_peak_top", "<n>", 100, "-out_qpx: the most intense peaks kept per -qpx_peak_window (with every annotated peak); 0 keeps all peaks.", "QPX peak top", false, true);
     setMinInt_("qpx_peak_top", 0);
 
-    registerStringOption_("output_folder", "<folder>", "", "Store intermediate files (and final result) also in this output folder. Convenient for workflow users because these files are otherwise only stored in tmp folders.", false, false);
+    registerStringOption_("output_folder", "<folder>", "", "Store intermediate files (and final result) also in this output folder. Convenient for workflow users because these files are otherwise only stored in tmp folders.", "Output folder", false, false);
 
     registerTOPPSubsection_("precursor", "Precursor (Parent Ion) Options");
-    registerDoubleOption_("precursor:mass_tolerance", "<tolerance>", 6.0, "Precursor mass tolerance (+/- around precursor m/z).", false);
+    registerDoubleOption_("precursor:mass_tolerance", "<tolerance>", 6.0, "Precursor mass tolerance (+/- around precursor m/z).", "Mass tolerance", false);
 
     StringList precursor_mass_tolerance_unit_valid_strings;
     precursor_mass_tolerance_unit_valid_strings.emplace_back("ppm");
     precursor_mass_tolerance_unit_valid_strings.emplace_back("Da");
 
-    registerStringOption_("precursor:mass_tolerance_unit", "<unit>", "ppm", "Unit of precursor mass tolerance.", false, false);
+    registerStringOption_("precursor:mass_tolerance_unit", "<unit>", "ppm", "Unit of precursor mass tolerance.", "Mass tolerance unit", false, false);
     setValidStrings_("precursor:mass_tolerance_unit", precursor_mass_tolerance_unit_valid_strings);
 
-    registerIntOption_("precursor:min_charge", "<num>", 2, "Minimum precursor charge to be considered.", false, false);
-    registerIntOption_("precursor:max_charge", "<num>", 5, "Maximum precursor charge to be considered.", false, false);
+    registerIntOption_("precursor:min_charge", "<num>", 2, "Minimum precursor charge to be considered.", "Min precursor charge", false, false);
+    registerIntOption_("precursor:max_charge", "<num>", 5, "Maximum precursor charge to be considered.", "Max precursor charge", false, false);
 
     // consider one before annotated monoisotopic peak and the annotated one
     IntList isotopes = {0};
-    registerIntList_("precursor:isotopes", "<num>", isotopes, "Corrects for mono-isotopic peak misassignments. (E.g.: 1 = prec. may be misassigned to first isotopic peak).", false, false);
+    registerIntList_("precursor:isotopes", "<num>", isotopes, "Corrects for mono-isotopic peak misassignments. (E.g.: 1 = prec. may be misassigned to first isotopic peak).", "Precursor isotopes", false, false);
 
     registerTOPPSubsection_("fragment", "Fragments (Product Ion) Options");
-    registerDoubleOption_("fragment:mass_tolerance", "<tolerance>", 20.0, "Fragment mass tolerance (+/- around fragment m/z).", false);
+    registerDoubleOption_("fragment:mass_tolerance", "<tolerance>", 20.0, "Fragment mass tolerance (+/- around fragment m/z).", "Fragment tolerance", false);
 
     StringList fragment_mass_tolerance_unit_valid_strings;
     fragment_mass_tolerance_unit_valid_strings.emplace_back("ppm");
     fragment_mass_tolerance_unit_valid_strings.emplace_back("Da");
 
-    registerStringOption_("fragment:mass_tolerance_unit", "<unit>", "ppm", "Unit of fragment mass tolerance.", false, false);
+    registerStringOption_("fragment:mass_tolerance_unit", "<unit>", "ppm", "Unit of fragment mass tolerance.", "Fragment tolerance unit", false, false);
     setValidStrings_("fragment:mass_tolerance_unit", fragment_mass_tolerance_unit_valid_strings);
 
     registerTOPPSubsection_("modifications", "Modifications Options");
     vector<std::string> all_mods;
     ModificationsDB::getInstance()->getAllSearchModifications(all_mods);
-    registerStringList_("modifications:fixed", "<mods>", ListUtils::create<std::string>(""), "Fixed modifications, specified using UniMod (www.unimod.org) terms, e.g. 'Carbamidomethyl (C)'.", false);
+    registerStringList_("modifications:fixed", "<mods>", ListUtils::create<std::string>(""), "Fixed modifications, specified using UniMod (www.unimod.org) terms, e.g. 'Carbamidomethyl (C)'.", "Fixed modifications", false);
     setValidStrings_("modifications:fixed", all_mods);
-    registerStringList_("modifications:variable", "<mods>", ListUtils::create<std::string>("Oxidation (M)"), "Variable modifications, specified using UniMod (www.unimod.org) terms, e.g. 'Oxidation (M)'", false);
+    registerStringList_("modifications:variable", "<mods>", ListUtils::create<std::string>("Oxidation (M)"), "Variable modifications, specified using UniMod (www.unimod.org) terms, e.g. 'Oxidation (M)'", "Variable modifications", false);
     setValidStrings_("modifications:variable", all_mods);
-    registerIntOption_("modifications:variable_max_per_peptide", "<num>", 2, "Maximum number of residues carrying a variable modification per candidate peptide.", false, false);
+    registerIntOption_("modifications:variable_max_per_peptide", "<num>", 2, "Maximum number of residues carrying a variable modification per candidate peptide.", "Max variable mods/peptide", false, false);
 
     registerTOPPSubsection_("peptide", "Peptide Options");
-    registerIntOption_("peptide:min_size", "<num>", 6, "Minimum size a peptide must have after digestion to be considered in the search.", false, true);
-    registerIntOption_("peptide:max_size", "<num>", 1e6, "Maximum size a peptide may have after digestion to be considered in the search.", false, true);
-    registerIntOption_("peptide:missed_cleavages", "<num>", 2, "Number of missed cleavages.", false, false);
+    registerIntOption_("peptide:min_size", "<num>", 6, "Minimum size a peptide must have after digestion to be considered in the search.", "Min peptide size", false, true);
+    registerIntOption_("peptide:max_size", "<num>", 1e6, "Maximum size a peptide may have after digestion to be considered in the search.", "Max peptide size", false, true);
+    registerIntOption_("peptide:missed_cleavages", "<num>", 2, "Number of missed cleavages.", "Missed cleavages", false, false);
 
     StringList all_enzymes;
     ProteaseDB::getInstance()->getAllNames(all_enzymes);
-    registerStringOption_("peptide:enzyme", "<cleavage site>", "Trypsin/P", "The enzyme used for peptide digestion.", false);
+    registerStringOption_("peptide:enzyme", "<cleavage site>", "Trypsin/P", "The enzyme used for peptide digestion.", "Peptide enzyme", false);
     setValidStrings_("peptide:enzyme", all_enzymes);
     registerStringOption_("peptide:clip_nterm_methionine", "<bool>", "true",
       "Also search protein N-terminal peptides after removal of their initial methionine (the form with the methionine is still searched). "
       "Generated decoys keep the initial methionine, so that targets and decoys gain the same peptides. "
-      "Set false for the previous search space.", false, false);
+      "Set false for the previous search space.", "Clip N-term Met", false, false);
     setValidStrings_("peptide:clip_nterm_methionine", {"true", "false"});
 
     registerTOPPSubsection_("report", "Reporting Options");
-    registerIntOption_("report:top_hits", "<num>", 1, "Maximum number of top scoring hits per spectrum that are reported.", false, true);
-    registerDoubleOption_("report:peptideFDR", "<num>", 0.01, "Maximum q-value of non-cross-linked peptides. (0 = disabled).", false, true);
-    registerDoubleList_("report:xlFDR", "<num>", { 0.01, 0.1, 1.0 }, "Maximum q-value of cross-linked peptides at the PSM-level. (0 or 1 = disabled). If multiple values are provided, multiple output files will be created.", false, true);
-    registerDoubleList_("report:xl_peptidelevel_FDR", "<num>", { 1.00, 1.0, 1.0 }, "Maximum q-value of cross-linked peptides at the peptide-level. (0 or 1 = disabled). Needs to have same size as PSM-level FDR. Filtering is applied together with the correpsonding value in the report:xlFDR list.", false, true);
+    registerIntOption_("report:top_hits", "<num>", 1, "Maximum number of top scoring hits per spectrum that are reported.", "Top hits", false, true);
+    registerDoubleOption_("report:peptideFDR", "<num>", 0.01, "Maximum q-value of non-cross-linked peptides. (0 = disabled).", "Peptide FDR", false, true);
+    registerDoubleList_("report:xlFDR", "<num>", { 0.01, 0.1, 1.0 }, "Maximum q-value of cross-linked peptides at the PSM-level. (0 or 1 = disabled). If multiple values are provided, multiple output files will be created.", "XL FDR", false, true);
+    registerDoubleList_("report:xl_peptidelevel_FDR", "<num>", { 1.00, 1.0, 1.0 }, "Maximum q-value of cross-linked peptides at the peptide-level. (0 or 1 = disabled). Needs to have same size as PSM-level FDR. Filtering is applied together with the correpsonding value in the report:xlFDR list.", "XL peptide-level FDR", false, true);
     registerStringOption_("report:xl_fdr_groups", "<mode>", "auto",
       "Separate FDR group for short cross-links (at most " + std::to_string(NuXLFDR::SHORT_XL_MAX_LENGTH) + " residues, nucleic acid adduct of at least "
       + std::to_string(NuXLFDR::SHORT_XL_MIN_NA_LENGTH) + " nucleotides). They carry little sequence-specific fragment evidence next to their adduct, "
       "so with one FDR over all cross-links far more of the short ones are false. In their own group, the FDR of the short and of the "
       "other cross-links is each held at report:xlFDR (annotated as NuXL:fdr_group). 'auto': only if the short cross-links have at least "
       + std::to_string(NuXLFDR::AUTO_MIN_DECOYS) + " decoys at " + std::to_string(static_cast<int>(NuXLFDR::AUTO_FDR * 100)) + "% FDR over all "
-      "cross-links, enough to estimate their own FDR. 'on': whenever the short and the other cross-links both have decoys. 'off': one FDR over all cross-links.", false, false);
+      "cross-links, enough to estimate their own FDR. 'on': whenever the short and the other cross-links both have decoys. 'off': one FDR over all cross-links.", "XL FDR groups", false, false);
     setValidStrings_("report:xl_fdr_groups", {"auto", "on", "off"});
 
     registerTOPPSubsection_("isobaric", "Isobaric (TMT, iTRAQ) quantification of the PSMs");
@@ -1220,22 +1220,22 @@ protected:
       "modifications: usually both fixed (e.g. 'TMT6plex (K)' and 'TMT6plex (N-term)' for TMT 6/10/11-plex); the label on lysine "
       "variable where a cross-link can occupy the lysine amine (each labelled lysine then counts against "
       "'modifications:variable_max_per_peptide'). "
-      "'none': no quantification.", false, false);
+      "'none': no quantification.", "Type", false, false);
     setValidStrings_("isobaric:type", {"none", "tmt6plex", "tmt10plex", "tmt11plex", "tmt16plex", "tmt18plex", "tmt32plex", "tmt35plex", "itraq4plex", "itraq8plex"});
     registerStringOption_("isobaric:isotope_correction", "<bool>", "true",
-      "Correct the reporter ion intensities for the isotopic impurities of the labels, with the default correction matrix of the method.", false, false);
+      "Correct the reporter ion intensities for the isotopic impurities of the labels, with the default correction matrix of the method.", "Isotope correction", false, false);
     setValidStrings_("isobaric:isotope_correction", {"true", "false"});
     registerDoubleOption_("isobaric:reporter_mass_shift", "<Th>", 0.002,
-      "Maximal m/z deviation of a reporter ion from its theoretical m/z (at most 0.003 for TMT 10-plex and 11-plex).", false, true);
+      "Maximal m/z deviation of a reporter ion from its theoretical m/z (at most 0.003 for TMT 10-plex and 11-plex).", "Reporter mass shift", false, true);
     setMinFloat_("isobaric:reporter_mass_shift", 0.0001);
     setMaxFloat_("isobaric:reporter_mass_shift", 0.5);
     registerDoubleOption_("isobaric:min_reporter_intensity", "<num>", 0.0,
-      "Reporter ions below this intensity are ignored.", false, true);
+      "Reporter ions below this intensity are ignored.", "Min reporter intensity", false, true);
     setMinFloat_("isobaric:min_reporter_intensity", 0.0);
     registerStringOption_("isobaric:sn_subtract_baseline", "<bool>", "true",
       "Signal-to-noise ratio of a reporter ion ('isobaric_sn_<channel>', for spectra with the noise sampled by the instrument, e.g. Thermo "
       "Orbitrap): subtract the baseline sampled by the instrument from the reporter intensity before dividing by the noise, "
-      "(I - B) / N, as Thermo defines it ('false': I / N).", false, true);
+      "(I - B) / N, as Thermo defines it ('false': I / N).", "S/N subtract baseline", false, true);
     setValidStrings_("isobaric:sn_subtract_baseline", {"true", "false"});
 
     registerTOPPSubsection_("lfq", "Label-free (MS1) quantification of the PSMs");
@@ -1245,18 +1245,18 @@ protected:
       "identifications. Each PSM mapped to its precursor's feature gets the feature's intensity as 'lfq_intensity', the precursor as "
       "'lfq_precursor' (the same for adducts of one sum formula) and the feature's number in the run as 'lfq_feature' (PSMs with "
       "the same one share one measured intensity: count it once when summing). The intensities are "
-      "neither normalized nor summarized, and identifications are not transferred between runs. Not for Bruker timsTOF input (.d).", false, false);
+      "neither normalized nor summarized, and identifications are not transferred between runs. Not for Bruker timsTOF input (.d).", "Enable LFQ", false, false);
     setValidStrings_("lfq:enabled", {"true", "false"});
     registerDoubleOption_("lfq:mz_window", "<ppm or Th>", 10.0,
-      "m/z window of the chromatogram extraction (ppm if 1 or greater, else Th).", false, true);
+      "m/z window of the chromatogram extraction (ppm if 1 or greater, else Th).", "m/z window", false, true);
     setMinFloat_("lfq:mz_window", 0.0);
     registerDoubleOption_("lfq:peak_width", "<sec>", 60.0,
-      "Expected elution peak width in seconds (smoothing; also the retention time window of the extraction).", false, true);
+      "Expected elution peak width in seconds (smoothing; also the retention time window of the extraction).", "Peak width", false, true);
     setMinFloat_("lfq:peak_width", 0.0);
     registerDoubleOption_("lfq:mapping_tolerance", "<sec or fraction>", 0.0,
-      "Retention time tolerance (plus/minus) for mapping identifications to features: seconds if 1 or greater, else a fraction of the feature's width.", false, true);
+      "Retention time tolerance (plus/minus) for mapping identifications to features: seconds if 1 or greater, else a fraction of the feature's width.", "Mapping tolerance", false, true);
     setMinFloat_("lfq:mapping_tolerance", 0.0);
-    registerIntOption_("lfq:n_isotopes", "<num>", 2, "Isotopes per precursor assay.", false, true);
+    registerIntOption_("lfq:n_isotopes", "<num>", 2, "Isotopes per precursor assay.", "N isotopes", false, true);
     setMinInt_("lfq:n_isotopes", 2); // FeatureFinderIdentification's minimum
 
     registerInputFile_("percolator_executable", "<executable>", 
@@ -1264,7 +1264,7 @@ protected:
         #ifdef OPENMS_WINDOWSPLATFORM
                        "percolator.exe",
         #else
-                       "percolator",
+                       "percolator", "Percolator",
         #endif
                        "Percolator executable of the installation e.g. 'percolator.exe', for '-percolator_backend executable'. Empty: no score recalibration (as '-percolator_backend none').", false, false, ListUtils::create<std::string>("skipexists"));
     registerStringOption_("percolator_backend", "<choice>", "builtin",
@@ -1272,15 +1272,15 @@ protected:
                           "'builtin': the Percolator built into OpenMS (no installation needed). "
                           "'executable': the percolator executable of -percolator_executable; "
                           "if it isn't found, the built-in Percolator is used. Both write the model weights. "
-                          "'none': no score recalibration.", false, false);
+                          "'none': no score recalibration.", "Percolator backend", false, false);
     setValidStrings_("percolator_backend", {"builtin", "executable", "none"});
 
 
     // NuXL specific
     registerTOPPSubsection_("NuXL", "NuXL Options");
 
-    registerStringOption_("NuXL:presets", "<option>", "none", "Set precursor and fragment adducts from presets (recommended). Custom presets can be defined in a 'nuxl_presets.json' file placed in the share/OpenMS/NUXL/ directory or specified via NuXL:presets_file.", false, false);
-    registerInputFile_("NuXL:presets_file", "<file>", "", "Optional custom path to nuxl_presets.json file. If not provided, the default file in share/OpenMS/NUXL/ will be used.", false, true);
+    registerStringOption_("NuXL:presets", "<option>", "none", "Set precursor and fragment adducts from presets (recommended). Custom presets can be defined in a 'nuxl_presets.json' file placed in the share/OpenMS/NUXL/ directory or specified via NuXL:presets_file.", "Presets", false, false);
+    registerInputFile_("NuXL:presets_file", "<file>", "", "Optional custom path to nuxl_presets.json file. If not provided, the default file in share/OpenMS/NUXL/ will be used.", "Presets file", false, true);
     setValidFormats_("NuXL:presets_file", ListUtils::create<std::string>("json"));
     // append StringLists
     std::string custom_presets_file = getStringOption_("NuXL:presets_file");
@@ -1298,41 +1298,41 @@ protected:
       std::string oligo_fragment_adducts;
       NuXLPresets::getPresets(p, custom_presets_file, target_nucleotides, mappings, modifications, fragment_adducts, can_cross_link, standalone, localization, oligo_fragment_adducts);
 
-      registerStringList_(subsection_name + ":target_nucleotides", "", target_nucleotides, "", false, true);
-      registerStringList_(subsection_name + ":mapping", "", mappings, "", false, true);
-      registerStringOption_(subsection_name + ":can_cross_link", "", can_cross_link, "", false, true);
-      if (!standalone.empty()) { registerStringOption_(subsection_name + ":standalone", "", standalone, "", false, true); }
-      if (!localization.empty()) { registerStringOption_(subsection_name + ":localization", "", localization, "", false, true); }
-      if (!oligo_fragment_adducts.empty()) { registerStringOption_(subsection_name + ":oligo_fragment_adducts", "", oligo_fragment_adducts, "", false, true); }
-      registerStringList_(subsection_name + ":modifications", "", modifications, "", false, true);
-      registerStringList_(subsection_name + ":fragment_adducts", "", fragment_adducts, "", false, true);
+      registerStringList_(subsection_name + ":target_nucleotides", "", target_nucleotides, "", "Target nucleotides", false, true);
+      registerStringList_(subsection_name + ":mapping", "", mappings, "", "Mapping", false, true);
+      registerStringOption_(subsection_name + ":can_cross_link", "", can_cross_link, "", "Allow cross-links", false, true);
+      if (!standalone.empty()) { registerStringOption_(subsection_name + ":standalone", "", standalone, "", "Standalone", false, true); }
+      if (!localization.empty()) { registerStringOption_(subsection_name + ":localization", "", localization, "", "Localization", false, true); }
+      if (!oligo_fragment_adducts.empty()) { registerStringOption_(subsection_name + ":oligo_fragment_adducts", "", oligo_fragment_adducts, "", "Oligo fragment adducts", false, true); }
+      registerStringList_(subsection_name + ":modifications", "", modifications, "", "Modifications", false, true);
+      registerStringList_(subsection_name + ":fragment_adducts", "", fragment_adducts, "", "Fragment adducts", false, true);
     }
 
-    registerIntOption_("NuXL:length", "", 2, "Oligonucleotide maximum length. 0 = disable search for NA variants.", false);
+    registerIntOption_("NuXL:length", "", 2, "Oligonucleotide maximum length. 0 = disable search for NA variants.", "Oligo length", false);
 
-    registerStringOption_("NuXL:sequence", "", "", "Sequence to restrict the generation of oligonucleotide chains. (disabled for empty sequence).", false);
+    registerStringOption_("NuXL:sequence", "", "", "Sequence to restrict the generation of oligonucleotide chains. (disabled for empty sequence).", "Oligo sequence", false);
 
     registerStringList_("NuXL:target_nucleotides", 
                         "", 
                         {"A=C10H14N5O7P", "C=C9H14N3O8P", "G=C10H14N5O8P", "U=C9H13N2O9P"}, 
-                        "format:  target nucleotide=empirical formula of nucleoside monophosphate \n e.g. A=C10H14N5O7P, ..., U=C10H14N5O7P, X=C9H13N2O8PS  where X represents e.g. tU \n or e.g. Y=C10H14N5O7PS where Y represents tG.", 
+                        "format:  target nucleotide=empirical formula of nucleoside monophosphate \n e.g. A=C10H14N5O7P, ..., U=C10H14N5O7P, X=C9H13N2O8PS  where X represents e.g. tU \n or e.g. Y=C10H14N5O7PS where Y represents tG.", "Target nucleotides",
                         false, 
                         false);
 
     registerStringList_("NuXL:nt_groups",
         "",
         {},
-	"Restrict which nucleotides can cooccur in a precursor adduct to be able to search both RNA and DNA (format: 'AU CG').",
+	"Restrict which nucleotides can cooccur in a precursor adduct to be able to search both RNA and DNA (format: 'AU CG').", "Nucleotide groups",
         false,
         false);
 
-    registerStringList_("NuXL:mapping", "", {"A->A", "C->C", "G->G", "U->U"}, "format: source->target e.g. A->A, ..., U->U, U->X.", false, false);
+    registerStringList_("NuXL:mapping", "", {"A->A", "C->C", "G->G", "U->U"}, "format: source->target e.g. A->A, ..., U->U, U->X.", "Nucleotide mapping", false, false);
 
     // define if nucleotide can cross-link (produce y,b,a,immonium-ion shifts) in addition to marker ions
     registerStringOption_("NuXL:can_cross_link", 
                         "<option>", 
                         "U", 
-                        "format: 'U' if only U forms cross-links. 'CATG' if C, A, G, and T form cross-links.", 
+                        "format: 'U' if only U forms cross-links. 'CATG' if C, A, G, and T form cross-links.", "Allow cross-links",
                         false, 
                         false);
 
@@ -1340,14 +1340,14 @@ protected:
     registerStringOption_("NuXL:standalone",
                         "<option>",
                         "",
-                        "Target nucleotides that only form precursor adducts on their own (e.g. 's' for a cross-linker without nucleotide). They are never combined with other nucleotides and are not restricted by NuXL:sequence. They need a NuXL:target_nucleotides entry, NuXL:modifications and NuXL:fragment_adducts, and must be listed in NuXL:can_cross_link. Hits with only standalone nucleotides count as peptides, not cross-links (FDR and reports), and are not searched with NuXL:only_xl.",
+                        "Target nucleotides that only form precursor adducts on their own (e.g. 's' for a cross-linker without nucleotide). They are never combined with other nucleotides and are not restricted by NuXL:sequence. They need a NuXL:target_nucleotides entry, NuXL:modifications and NuXL:fragment_adducts, and must be listed in NuXL:can_cross_link. Hits with only standalone nucleotides count as peptides, not cross-links (FDR and reports), and are not searched with NuXL:only_xl.", "Standalone mode",
                         false,
                         true);
 
     registerStringOption_("NuXL:localization",
                         "<method>",
                         "loss_aware",
-                        "How cross-links are localized. 'fragments': at the residue the shifted fragment ions point to. 'loss_aware' (default): at the residue most consistent with all fragment ions: shifted ions count for the residues they contain and against all others, unshifted ions count against the residues they contain unless a shifted ion of the same length shows that the cross-link was merely lost, and the C-terminal residue the enzyme cleaved after is excluded unless the peptide ends the protein. Reports the tied residues (equally likely, as no fragment ion tells them apart) in NuXL:localization_range and the score distance to the best residue not tied with them in NuXL:localization_delta. If the fragment ions also show a second cross-linked form, distinguishable from the first by shifted ions only it explains, reports its site in NuXL:secondary_localization_position, the residues tied with it in NuXL:secondary_localization_range, and how much it improves the explanation of the fragment ions in NuXL:secondary_localization_gain (at least 0.2, in the units of NuXL:localization_delta; -1, NA and 0 if there is none). 'NHS': for cross-linkers attached through an NHS ester (e.g. SDA), by its chemistry among the residues the fragment ions can't tell apart: the free protein N-terminus, then lysine, then S/T/Y with a histidine within four residues, skipping residues with a modification other than a pure isotope substitution (e.g. Acetyl (K) or TMT6plex (K), but not Label:13C(6) (K)) and, if the enzyme cleaves after lysine, a C-terminal lysine unless the peptide ends the protein; otherwise unlocalized. Reports how the site was chosen in NuXL:localization_method and the supported residues in NuXL:localization_range.",
+                        "How cross-links are localized. 'fragments': at the residue the shifted fragment ions point to. 'loss_aware' (default): at the residue most consistent with all fragment ions: shifted ions count for the residues they contain and against all others, unshifted ions count against the residues they contain unless a shifted ion of the same length shows that the cross-link was merely lost, and the C-terminal residue the enzyme cleaved after is excluded unless the peptide ends the protein. Reports the tied residues (equally likely, as no fragment ion tells them apart) in NuXL:localization_range and the score distance to the best residue not tied with them in NuXL:localization_delta. If the fragment ions also show a second cross-linked form, distinguishable from the first by shifted ions only it explains, reports its site in NuXL:secondary_localization_position, the residues tied with it in NuXL:secondary_localization_range, and how much it improves the explanation of the fragment ions in NuXL:secondary_localization_gain (at least 0.2, in the units of NuXL:localization_delta; -1, NA and 0 if there is none). 'NHS': for cross-linkers attached through an NHS ester (e.g. SDA), by its chemistry among the residues the fragment ions can't tell apart: the free protein N-terminus, then lysine, then S/T/Y with a histidine within four residues, skipping residues with a modification other than a pure isotope substitution (e.g. Acetyl (K) or TMT6plex (K), but not Label:13C(6) (K)) and, if the enzyme cleaves after lysine, a C-terminal lysine unless the peptide ends the protein; otherwise unlocalized. Reports how the site was chosen in NuXL:localization_method and the supported residues in NuXL:localization_range.", "Site localization",
                         false,
                         true);
     setValidStrings_("NuXL:localization", {"fragments", "loss_aware", "NHS"});
@@ -1355,7 +1355,7 @@ protected:
     registerStringOption_("NuXL:oligo_fragment_adducts",
                         "<nucleotides>",
                         "preset",
-                        "Larger fragment adducts for precursor adducts of two or more nucleotides. For every cross-linked nucleotide: the complete adduct, also after loss of H2O. For the cross-linked nucleotides N listed here (e.g. 'U'; each must be in NuXL:can_cross_link): N with the phosphate of its neighbour (N+HPO3, annotated 'pNp', and 'pNp-H2O') and N after loss of two waters ('N-H2O-H2O'). Only those that are a subformula of the precursor adduct are used, and none of them as marker ion. 'preset': as the preset says ('U' for the RNA-UV presets of the unmodified nucleotides, none without preset). 'none': no larger fragment adducts.",
+                        "Larger fragment adducts for precursor adducts of two or more nucleotides. For every cross-linked nucleotide: the complete adduct, also after loss of H2O. For the cross-linked nucleotides N listed here (e.g. 'U'; each must be in NuXL:can_cross_link): N with the phosphate of its neighbour (N+HPO3, annotated 'pNp', and 'pNp-H2O') and N after loss of two waters ('N-H2O-H2O'). Only those that are a subformula of the precursor adduct are used, and none of them as marker ion. 'preset': as the preset says ('U' for the RNA-UV presets of the unmodified nucleotides, none without preset). 'none': no larger fragment adducts.", "Oligo fragment adducts",
                         false,
                         true);
 
@@ -1378,13 +1378,13 @@ protected:
     registerStringList_("NuXL:fragment_adducts", 
                         "", 
                         fragment_adducts, 
-                        "format: [target nucleotide]:[formula] or [precursor adduct]->[fragment adduct formula];[name]: e.g., 'U:C9H10N2O5;U-H3PO4' or 'U:U-H2O->C9H11N2O8P1;U-H2O'.", 
+                        "format: [target nucleotide]:[formula] or [precursor adduct]->[fragment adduct formula];[name]: e.g., 'U:C9H10N2O5;U-H3PO4' or 'U:U-H2O->C9H11N2O8P1;U-H2O'.", "Fragment adducts",
                         false, 
                         false);
 
-    registerStringList_("NuXL:modifications", "", modifications, "format: empirical formula e.g U:  U:-H2O, ..., U:H2O+PO3.", false, false);
+    registerStringList_("NuXL:modifications", "", modifications, "format: empirical formula e.g U:  U:-H2O, ..., U:H2O+PO3.", "Modifications", false, false);
 
-    registerStringOption_("NuXL:scoring", "<method>", "slow", "Scoring algorithm used in prescoring (fast: total-loss only, slow: all losses).", false, false);
+    registerStringOption_("NuXL:scoring", "<method>", "slow", "Scoring algorithm used in prescoring (fast: total-loss only, slow: all losses).", "Scoring", false, false);
     setValidStrings_("NuXL:scoring", {"fast", "slow"});
 
     registerStringOption_("NuXL:rescoring", "<mode>", "none",
@@ -1392,25 +1392,25 @@ protected:
       "'features': annotate the score margin over the best hit of another peptide sequence (NuXL:delta_score, and NuXL:delta_score_class within cross-links or peptides; needs slow scoring) "
       "and a fragment ion likelihood learned from the confident hits of the run (NuXL:ion_llr, NuXL:ion_llr_shifted, NuXL:ion_explained, NuXL:ion_topk_observed; needs decoys), "
       "and pass them to Percolator. The hits of each half of the spectra are scored by the ion model trained on the other half. "
-      "'native': in addition, add the delta score of cross-links and 0.3 times NuXL:ion_llr to the score of every hit, which ranks the hits and is reported in the idXML, the TSV report and the FDR filtered outputs (needs decoys).", false, false);
+      "'native': in addition, add the delta score of cross-links and 0.3 times NuXL:ion_llr to the score of every hit, which ranks the hits and is reported in the idXML, the TSV report and the FDR filtered outputs (needs decoys).", "Rescoring", false, false);
     setValidStrings_("NuXL:rescoring", {"none", "features", "native"});
 
-    registerStringOption_("NuXL:decoys", "<bool>", "true", "Generate decoys internally (recommended).", false, false);
+    registerStringOption_("NuXL:decoys", "<bool>", "true", "Generate decoys internally (recommended).", "Decoys", false, false);
     setValidStrings_("NuXL:decoys", {"true", "false"});
-    registerIntOption_("NuXL:decoy_factor", "<num>", 1, "Ratio of decoys to targets.", false, true);
+    registerIntOption_("NuXL:decoy_factor", "<num>", 1, "Ratio of decoys to targets.", "Decoy factor", false, true);
 
-    registerFlag_("NuXL:CysteineAdduct", "Use this flag if the +152 adduct is expected.", true);
-    registerFlag_("NuXL:filter_fractional_mass", "Use this flag to filter non-crosslinks by fractional mass.", true);
-    registerFlag_("NuXL:carbon_labeled_fragments", "Generate fragment shifts assuming full labeling of carbon (e.g. completely labeled U13).", true);
-    registerFlag_("NuXL:only_xl", "Only search cross-links and ignore non-cross-linked peptides.", true);
+    registerFlag_("NuXL:CysteineAdduct", "Use this flag if the +152 adduct is expected.", "Cysteine adduct", true);
+    registerFlag_("NuXL:filter_fractional_mass", "Use this flag to filter non-crosslinks by fractional mass.", "Filter fractional mass", true);
+    registerFlag_("NuXL:carbon_labeled_fragments", "Generate fragment shifts assuming full labeling of carbon (e.g. completely labeled U13).", "Carbon labeled fragments", true);
+    registerFlag_("NuXL:only_xl", "Only search cross-links and ignore non-cross-linked peptides.", "Only cross-links", true);
 
-    registerDoubleOption_("NuXL:filter_small_peptide_mass", "<threshold>", 600.0, "Filter precursor that can only correspond to non-crosslinks by mass.", false, true);
-    registerDoubleOption_("NuXL:marker_ions_tolerance", "<tolerance>", 0.03, "Tolerance used to determine marker ions (Da).", false, true);
+    registerDoubleOption_("NuXL:filter_small_peptide_mass", "<threshold>", 600.0, "Filter precursor that can only correspond to non-crosslinks by mass.", "Filter small peptide mass", false, true);
+    registerDoubleOption_("NuXL:marker_ions_tolerance", "<tolerance>", 0.03, "Tolerance used to determine marker ions (Da).", "Marker ion tolerance", false, true);
   
-    registerStringList_("filter", "<list>", {"filter_pc_mass_error", "autotune", "idfilter"}, "Filtering steps applied to results.", false, true);
+    registerStringList_("filter", "<list>", {"filter_pc_mass_error", "autotune", "idfilter"}, "Filtering steps applied to results.", "Filter", false, true);
     setValidStrings_("filter", {"filter_pc_mass_error", "impute_decoy_medians", "filter_bad_partial_loss_scores", "autotune", "idfilter", "spectrumclusterfilter", "pcrecalibration", "optimize", "RTpredict"}); 
-    registerDoubleOption_("window_size", "<number>", 75.0, "Peak window for spectra precprocessing.", false, true);
-    registerIntOption_("peak_count", "<number>", 20, "Retained peaks in peak window.", false, true);
+    registerDoubleOption_("window_size", "<number>", 75.0, "Peak window for spectra precprocessing.", "Window size", false, true);
+    registerIntOption_("peak_count", "<number>", 20, "Retained peaks in peak window.", "Peak count", false, true);
   }
 
   void definePercolatorFeatureSet_(const StringList& data_dependent_features)

@@ -160,7 +160,7 @@ protected:
   void registerOptionsAndFlags_() override
   {
     // initialize with the first available type
-    registerStringOption_("type", "<mode>", quant_methods_.begin()->first, "Isobaric Quantitation method used in the experiment.", false);
+    registerStringOption_("type", "<mode>", quant_methods_.begin()->first, "Isobaric Quantitation method used in the experiment.", "Quantitation method", false);
     StringList valid_types;
     for (const auto& qm : quant_methods_)
     {
@@ -168,13 +168,13 @@ protected:
     }
     setValidStrings_("type", valid_types);
 
-    registerInputFile_("in", "<file>", "", "input raw/picked data file ");
+    registerInputFile_("in", "<file>", "", "input raw/picked data file ", "Input file");
     setValidFormats_("in", {"mzML",
 #ifdef WITH_THERMO_RAW
       "raw",
 #endif
     });
-    registerOutputFile_("out", "<file>", "", "output consensusXML file with quantitative information");
+    registerOutputFile_("out", "<file>", "", "output consensusXML file with quantitative information", "Output file");
     setValidFormats_("out", {"consensusXML"});
 
     registerSubsection_("extraction", "Parameters for the channel extraction.");

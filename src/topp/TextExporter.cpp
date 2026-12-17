@@ -638,63 +638,63 @@ protected:
 
     void registerOptionsAndFlags_() override
     {
-      registerInputFile_("in", "<file>", "", "Input file ");
+      registerInputFile_("in", "<file>", "", "Input file ", "Input file");
       setValidFormats_("in", ListUtils::create<std::string>("featureXML,featureparquet,consensusXML,consensusparquet,idXML,idparquet,mzML,xic"));
-      registerOutputFile_("out", "<file>", "", "Output file.");
+      registerOutputFile_("out", "<file>", "", "Output file.", "Output file");
       setValidFormats_("out", ListUtils::create<std::string>("tsv,csv,txt"));
-      registerStringOption_("out_type", "<type>", "", "Output file type -- default: determined from file extension, ambiguous file extensions are interpreted as tsv", false);
+      registerStringOption_("out_type", "<type>", "", "Output file type -- default: determined from file extension, ambiguous file extensions are interpreted as tsv", "Output type", false);
       setValidStrings_("out_type", ListUtils::create<std::string>("tsv,csv,txt"));
-      registerStringOption_("replacement", "<string>", "_", "Used to replace occurrences of the separator in strings before writing, if 'quoting' is 'none'", false);
-      registerStringOption_("quoting", "<method>", "none", "Method for quoting of strings: 'none' for no quoting, 'double' for quoting with doubling of embedded quotes,\n'escape' for quoting with backslash-escaping of embedded quotes", false);
+      registerStringOption_("replacement", "<string>", "_", "Used to replace occurrences of the separator in strings before writing, if 'quoting' is 'none'", "Replacement", false);
+      registerStringOption_("quoting", "<method>", "none", "Method for quoting of strings: 'none' for no quoting, 'double' for quoting with doubling of embedded quotes,\n'escape' for quoting with backslash-escaping of embedded quotes", "Quoting", false);
       setValidStrings_("quoting", ListUtils::create<std::string>("none,double,escape"));
-      registerFlag_("no_ids", "Suppresses output of identification data.");
+      registerFlag_("no_ids", "Suppresses output of identification data.", "No ID output");
       addEmptyLine_();
 
       registerTOPPSubsection_("feature", "Options for featureXML input files");
-      registerFlag_("feature:minimal", "Set this flag to write only three attributes: RT, m/z, and intensity.");
-      registerIntOption_("feature:add_metavalues", "<min_frequency>", -1, "Add columns for meta values which occur with a certain frequency (0-100%). Set to -1 to omit meta values (default).", false);
+      registerFlag_("feature:minimal", "Set this flag to write only three attributes: RT, m/z, and intensity.", "Minimal");
+      registerIntOption_("feature:add_metavalues", "<min_frequency>", -1, "Add columns for meta values which occur with a certain frequency (0-100%). Set to -1 to omit meta values (default).", "Add metavalues", false);
       setMinInt_("feature:add_metavalues", -1);
       setMaxInt_("feature:add_metavalues", 100);
       addEmptyLine_();
 
       registerTOPPSubsection_("id", "Options for idXML input files");
-      registerFlag_("id:proteins_only", "Set this flag if you want only protein information from an idXML file");
-      registerFlag_("id:peptides_only", "Set this flag if you want only peptide information from an idXML file");
-      registerFlag_("id:protein_groups", "Set this flag if you want to also write indist. group information from an idXML file");
-      registerFlag_("id:first_dim_rt", "If this flag is set the first_dim RT of the peptide hits will also be printed (if present).");
-      registerIntOption_("id:add_metavalues", "<min_frequency>", -1, "Add columns for meta values of PeptideID (=spectrum) entries which occur with a certain frequency (0-100%). Set to -1 to omit meta values (default).", false);
+      registerFlag_("id:proteins_only", "Set this flag if you want only protein information from an idXML file", "Proteins only");
+      registerFlag_("id:peptides_only", "Set this flag if you want only peptide information from an idXML file", "Peptides only");
+      registerFlag_("id:protein_groups", "Set this flag if you want to also write indist. group information from an idXML file", "Protein groups");
+      registerFlag_("id:first_dim_rt", "If this flag is set the first_dim RT of the peptide hits will also be printed (if present).", "First-dimension RT");
+      registerIntOption_("id:add_metavalues", "<min_frequency>", -1, "Add columns for meta values of PeptideID (=spectrum) entries which occur with a certain frequency (0-100%). Set to -1 to omit meta values (default).", "Add metavalues", false);
       setMinInt_("id:add_metavalues", -1);
       setMaxInt_("id:add_metavalues", 100);
-      registerIntOption_("id:add_hit_metavalues", "<min_frequency>", -1, "Add columns for meta values of PeptideHit (=PSM) entries which occur with a certain frequency (0-100%). Set to -1 to omit meta values (default).", false);
+      registerIntOption_("id:add_hit_metavalues", "<min_frequency>", -1, "Add columns for meta values of PeptideHit (=PSM) entries which occur with a certain frequency (0-100%). Set to -1 to omit meta values (default).", "Add hit metavalues", false);
       setMinInt_("id:add_hit_metavalues", -1);
       setMaxInt_("id:add_hit_metavalues", 100);
-      registerIntOption_("id:add_protein_hit_metavalues", "<min_frequency>", -1, "Add columns for meta values on protein level which occur with a certain frequency (0-100%). Set to -1 to omit meta values (default).", false);
+      registerIntOption_("id:add_protein_hit_metavalues", "<min_frequency>", -1, "Add columns for meta values on protein level which occur with a certain frequency (0-100%). Set to -1 to omit meta values (default).", "Add protein hit metavalues", false);
       setMinInt_("id:add_protein_hit_metavalues", -1);
       setMaxInt_("id:add_protein_hit_metavalues", 100);
 
-      registerStringOption_("id:annotations", "<method>", "none", "Format of peak annotations.", false);
+      registerStringOption_("id:annotations", "<method>", "none", "Format of peak annotations.", "ID annotations", false);
       setValidStrings_("id:annotations", ListUtils::create<std::string>("none,default"));
-      registerFlag_("id:add_usi", "Add a column with Universal Spectrum Identifiers (USI) for exported peptide identifications. Set 'id:usi_dataset_id' to generate complete USIs.", false);
-      registerStringOption_("id:usi_dataset_id", "<dataset>", "", "ProteomeXchange dataset identifier for USI generation (e.g., 'PXD000561'). Needed for complete USIs when 'id:add_usi' is set.", false);
+      registerFlag_("id:add_usi", "Add a column with Universal Spectrum Identifiers (USI) for exported peptide identifications. Set 'id:usi_dataset_id' to generate complete USIs.", "Add USI", false);
+      registerStringOption_("id:usi_dataset_id", "<dataset>", "", "ProteomeXchange dataset identifier for USI generation (e.g., 'PXD000561'). Needed for complete USIs when 'id:add_usi' is set.", "USI dataset ID", false);
       
       addEmptyLine_();
 
       registerTOPPSubsection_("consensus", "Options for consensusXML input files");
-      registerOutputFile_("consensus:centroids", "<file>", "", "Output file for centroids of consensus features", false);
+      registerOutputFile_("consensus:centroids", "<file>", "", "Output file for centroids of consensus features", "Consensus centroids", false);
       setValidFormats_("consensus:centroids", ListUtils::create<std::string>("csv"));
-      registerOutputFile_("consensus:elements", "<file>", "", "Output file for elements of consensus features", false);
+      registerOutputFile_("consensus:elements", "<file>", "", "Output file for elements of consensus features", "Consensus elements", false);
       setValidFormats_("consensus:elements", ListUtils::create<std::string>("csv"));
-      registerOutputFile_("consensus:features", "<file>", "", "Output file for consensus features and contained elements from all maps (writes 'nan's if elements are missing)", false);
+      registerOutputFile_("consensus:features", "<file>", "", "Output file for consensus features and contained elements from all maps (writes 'nan's if elements are missing)", "Consensus features", false);
       setValidFormats_("consensus:features", ListUtils::create<std::string>("csv"));
-      registerStringOption_("consensus:sorting_method", "<method>", "none", "Sorting options can be combined. The precedence is: sort_by_size, sort_by_maps, sorting_method", false);
+      registerStringOption_("consensus:sorting_method", "<method>", "none", "Sorting options can be combined. The precedence is: sort_by_size, sort_by_maps, sorting_method", "Sorting method", false);
       setValidStrings_("consensus:sorting_method", ListUtils::create<std::string>("none,RT,MZ,RT_then_MZ,intensity,quality_decreasing,quality_increasing"));
-      registerFlag_("consensus:sort_by_maps", "Apply a stable sort by the covered maps, lexicographically", false);
-      registerFlag_("consensus:sort_by_size", "Apply a stable sort by decreasing size (i.e., the number of elements)", false);
-      registerFlag_("consensus:add_metavalues", "Add columns for ConsensusFeature meta values.", false);
+      registerFlag_("consensus:sort_by_maps", "Apply a stable sort by the covered maps, lexicographically", "Sort by maps", false);
+      registerFlag_("consensus:sort_by_size", "Apply a stable sort by decreasing size (i.e., the number of elements)", "Sort by size", false);
+      registerFlag_("consensus:add_metavalues", "Add columns for ConsensusFeature meta values.", "Add metavalues", false);
 
       addEmptyLine_();
       registerTOPPSubsection_("xic", "Options for OpenSWATH chromatogram parquet (.xic) input files");
-      registerStringOption_("xic:mode", "<mode>", "summary", "Output mode: 'summary' (one row per chromatogram) or 'explode' (one row per RT/intensity point)", false);
+      registerStringOption_("xic:mode", "<mode>", "summary", "Output mode: 'summary' (one row per chromatogram) or 'explode' (one row per RT/intensity point)", "XIC mode", false);
       setValidStrings_("xic:mode", ListUtils::create<std::string>("summary,explode"));
     }
 

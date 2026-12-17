@@ -75,7 +75,7 @@ class SimpleSearchEngine :
   protected:
     void registerOptionsAndFlags_() override
     {
-      registerInputFile_("in", "<file>", "", "input file ");
+      registerInputFile_("in", "<file>", "", "input file ", "Input file");
       setValidFormats_("in", { "mzML",
 #ifdef WITH_OPENTIMS
         "d",
@@ -85,10 +85,10 @@ class SimpleSearchEngine :
 #endif
       });
 
-      registerInputFile_("database", "<file>", "", "input file ");
+      registerInputFile_("database", "<file>", "", "input file ", "Database");
       setValidFormats_("database", ListUtils::create<std::string>("fasta"));
 
-      registerOutputFile_("out", "<file>", "", "output file ");
+      registerOutputFile_("out", "<file>", "", "output file ", "Output file");
       setValidFormats_("out", ListUtils::create<std::string>("idXML"));
 
       // put search algorithm parameters at Search: subtree of parameters

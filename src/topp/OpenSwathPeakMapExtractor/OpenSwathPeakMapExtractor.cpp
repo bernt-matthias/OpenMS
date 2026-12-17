@@ -75,7 +75,7 @@ public:
 protected:
   void registerOptionsAndFlags_() override
   {
-    registerInputFileList_("in", "<files>", StringList(), "Input files separated by blank");
+    registerInputFileList_("in", "<files>", StringList(), "Input files separated by blank", "Input file");
     StringList in_formats = {"mzML", "mzXML", "sqMass"};
 #ifdef WITH_OPENTIMS
     in_formats.push_back("d");
@@ -88,62 +88,62 @@ protected:
 #endif
     setValidFormats_("in", in_formats);
 
-    registerInputFile_("tr", "<file>", "", "transition file ('TraML','tsv','pqp','oswpq')");
+    registerInputFile_("tr", "<file>", "", "transition file ('TraML','tsv','pqp','oswpq')", "Transition");
     StringList tr_formats = {"traML", "tsv", "pqp", "oswpq"};
     setValidFormats_("tr", tr_formats);
-    registerStringOption_("tr_type", "<type>", "", "Input transition file type -- default: determined from file extension", false);
+    registerStringOption_("tr_type", "<type>", "", "Input transition file type -- default: determined from file extension", "Transition type", false);
     setValidStrings_("tr_type", tr_formats);
 
-    registerInputFile_("swath_windows_file", "<file>", "", "Optional, tab-separated file containing the SWATH windows for extraction: lower_offset upper_offset. The first line is treated as a header.", false);
-    registerFlag_("sort_swath_maps", "Sort input SWATH files when matching to SWATH windows from swath_windows_file", true);
+    registerInputFile_("swath_windows_file", "<file>", "", "Optional, tab-separated file containing the SWATH windows for extraction: lower_offset upper_offset. The first line is treated as a header.", "SWATH window file", false);
+    registerFlag_("sort_swath_maps", "Sort input SWATH files when matching to SWATH windows from swath_windows_file", "Sort SWATH maps", true);
 
-    registerOutputFile_("out", "<file>", "", "Output .xipm parquet file containing all runs. Required unless -separate_runs is set.", false);
+    registerOutputFile_("out", "<file>", "", "Output .xipm parquet file containing all runs. Required unless -separate_runs is set.", "Output file", false);
     setValidFormats_("out", ListUtils::create<std::string>("xipm"));
-    registerOutputDir_("out_dir", "<dir>", "", "Output directory for per-run .xipm files when -separate_runs is set.", false);
-    registerFlag_("separate_runs", "Write one .xipm file per input run instead of aggregating all runs into -out", false);
+    registerOutputDir_("out_dir", "<dir>", "", "Output directory for per-run .xipm files when -separate_runs is set.", "Output directory", false);
+    registerFlag_("separate_runs", "Write one .xipm file per input run instead of aggregating all runs into -out", "Separate runs", false);
 
-    registerStringOption_("enable_ms1", "<true|false>", "true", "Extract precursor peak maps from the MS1 map if present", false, true);
+    registerStringOption_("enable_ms1", "<true|false>", "true", "Extract precursor peak maps from the MS1 map if present", "Enable MS1", false, true);
     setValidStrings_("enable_ms1", ListUtils::create<std::string>("true,false"));
-    registerIntOption_("ms1_isotopes", "<number>", 0, "The number of additional MS1 isotopes used for extraction", false, true);
+    registerIntOption_("ms1_isotopes", "<number>", 0, "The number of additional MS1 isotopes used for extraction", "MS1 isotopes", false, true);
     setMinInt_("ms1_isotopes", 0);
 
-    registerDoubleOption_("min_upper_edge_dist", "<double>", 0.0, "Minimal distance to the upper edge of a SWATH window to still consider a precursor, in Thomson", false, true);
-    registerFlag_("pasef", "Data is PASEF data");
-    registerStringOption_("matching_window_only", "<name>", "false", "Assume the input data is targeted / PRM-like data with potentially overlapping DIA windows. Only extract each assay from the best matching DIA window.", false, true);
+    registerDoubleOption_("min_upper_edge_dist", "<double>", 0.0, "Minimal distance to the upper edge of a SWATH window to still consider a precursor, in Thomson", "Min upper edge distance", false, true);
+    registerFlag_("pasef", "Data is PASEF data", "PASEF");
+    registerStringOption_("matching_window_only", "<name>", "false", "Assume the input data is targeted / PRM-like data with potentially overlapping DIA windows. Only extract each assay from the best matching DIA window.", "Matching window only", false, true);
     setValidStrings_("matching_window_only", ListUtils::create<std::string>("true,false"));
 
-    registerDoubleOption_("rt_extraction_window", "<double>", 600.0, "Only extract RT around this value. This is the full window size. Non-positive values disable RT filtering during peak-map extraction.", false);
-    registerDoubleOption_("extra_rt_extraction_window", "<double>", 0.0, "Extract additional RT beyond the primary window for inspection.", false, true);
+    registerDoubleOption_("rt_extraction_window", "<double>", 600.0, "Only extract RT around this value. This is the full window size. Non-positive values disable RT filtering during peak-map extraction.", "RT extraction window", false);
+    registerDoubleOption_("extra_rt_extraction_window", "<double>", 0.0, "Extract additional RT beyond the primary window for inspection.", "Extra RT extraction window", false, true);
     setMinFloat_("extra_rt_extraction_window", 0.0);
-    registerDoubleOption_("ion_mobility_window", "<double>", -1.0, "Extraction window in ion mobility dimension. This is the full window size. Non-positive values extract the full IM range.", false);
-    registerDoubleOption_("mz_extraction_window", "<double>", 50.0, "Extraction window in Thomson or ppm (see mz_extraction_window_unit)", false);
+    registerDoubleOption_("ion_mobility_window", "<double>", -1.0, "Extraction window in ion mobility dimension. This is the full window size. Non-positive values extract the full IM range.", "Ion mobility window", false);
+    registerDoubleOption_("mz_extraction_window", "<double>", 50.0, "Extraction window in Thomson or ppm (see mz_extraction_window_unit)", "m/z extraction window", false);
     setMinFloat_("mz_extraction_window", 0.0);
-    registerStringOption_("mz_extraction_window_unit", "<name>", "ppm", "Unit for mz extraction", false, true);
+    registerStringOption_("mz_extraction_window_unit", "<name>", "ppm", "Unit for mz extraction", "m/z extraction window unit", false, true);
     setValidStrings_("mz_extraction_window_unit", ListUtils::create<std::string>("Th,ppm"));
 
-    registerDoubleOption_("mz_extraction_window_ms1", "<double>", 50.0, "Extraction window used in MS1 in Thomson or ppm (see mz_extraction_window_ms1_unit)", false);
+    registerDoubleOption_("mz_extraction_window_ms1", "<double>", 50.0, "Extraction window used in MS1 in Thomson or ppm (see mz_extraction_window_ms1_unit)", "m/z extraction window MS1", false);
     setMinFloat_("mz_extraction_window_ms1", 0.0);
-    registerStringOption_("mz_extraction_window_ms1_unit", "<name>", "ppm", "Unit of the MS1 m/z extraction window", false, true);
+    registerStringOption_("mz_extraction_window_ms1_unit", "<name>", "ppm", "Unit of the MS1 m/z extraction window", "MS1 extraction window unit", false, true);
     setValidStrings_("mz_extraction_window_ms1_unit", ListUtils::create<std::string>("ppm,Th"));
-    registerDoubleOption_("im_extraction_window_ms1", "<double>", -1.0, "Extraction window in ion mobility dimension for MS1. -1 extracts the full IM range.", false);
-    registerStringOption_("use_ms1_ion_mobility", "<name>", "true", "Also apply ion mobility extraction to MS1 peak-map extraction", false, true);
+    registerDoubleOption_("im_extraction_window_ms1", "<double>", -1.0, "Extraction window in ion mobility dimension for MS1. -1 extracts the full IM range.", "IM extraction window MS1", false);
+    registerStringOption_("use_ms1_ion_mobility", "<name>", "true", "Also apply ion mobility extraction to MS1 peak-map extraction", "Use MS1 ion mobility", false, true);
     setValidStrings_("use_ms1_ion_mobility", ListUtils::create<std::string>("true,false"));
 
-    registerDoubleOption_("irt_mz_extraction_window", "<double>", 50.0, "Extraction window used for iRT and m/z correction in Thomson or ppm (see irt_mz_extraction_window_unit)", false, true);
+    registerDoubleOption_("irt_mz_extraction_window", "<double>", 50.0, "Extraction window used for iRT and m/z correction in Thomson or ppm (see irt_mz_extraction_window_unit)", "iRT m/z extraction window", false, true);
     setMinFloat_("irt_mz_extraction_window", 0.0);
-    registerStringOption_("irt_mz_extraction_window_unit", "<name>", "ppm", "Unit for iRT mz extraction", false, true);
+    registerStringOption_("irt_mz_extraction_window_unit", "<name>", "ppm", "Unit for iRT mz extraction", "iRT m/z window unit", false, true);
     setValidStrings_("irt_mz_extraction_window_unit", ListUtils::create<std::string>("Th,ppm"));
-    registerDoubleOption_("irt_im_extraction_window", "<double>", -1.0, "Ion mobility extraction window used for iRT calibration. -1 disables IM calibration.", false, true);
+    registerDoubleOption_("irt_im_extraction_window", "<double>", -1.0, "Ion mobility extraction window used for iRT calibration. -1 disables IM calibration.", "iRT IM extraction window", false, true);
 
-    registerFlag_("split_file_input", "The input files each contain one single SWATH window (alternatively: all SWATHs are in separate files)", true);
-    registerStringOption_("readOptions", "<name>", "normal", "Whether to run directly on the input data, cache data to disk first, or load working sets into memory", false, true);
+    registerFlag_("split_file_input", "The input files each contain one single SWATH window (alternatively: all SWATHs are in separate files)", "Split file input", true);
+    registerStringOption_("readOptions", "<name>", "normal", "Whether to run directly on the input data, cache data to disk first, or load working sets into memory", "Read options", false, true);
     setValidStrings_("readOptions", ListUtils::create<std::string>("normal,cache,cacheWorkingInMemory,workingInMemory"));
-    registerStringOption_("tempDirectory", "<tmp>", SystemSettings::getTempDirectory(), "Temporary directory used for cached files", false, true);
-    registerFlag_("keep_cached_files", "Do not remove cached files created in tempDirectory", false);
+    registerStringOption_("tempDirectory", "<tmp>", SystemSettings::getTempDirectory(), "Temporary directory used for cached files", "Temp directory", false, true);
+    registerFlag_("keep_cached_files", "Do not remove cached files created in tempDirectory", "Keep cached files", false);
 
-    registerStringOption_("extraction_function", "<name>", "tophat", "Function used to extract the signal", false, true);
+    registerStringOption_("extraction_function", "<name>", "tophat", "Function used to extract the signal", "Extraction function", false, true);
     setValidStrings_("extraction_function", ListUtils::create<std::string>("tophat"));
-    registerIntOption_("batchSize", "<number>", 1000, "Compound batch size per SWATH window. Set 0 to process all compounds for a window in one batch.", false, true);
+    registerIntOption_("batchSize", "<number>", 1000, "Compound batch size per SWATH window. Set 0 to process all compounds for a window in one batch.", "Batch size", false, true);
     setMinInt_("batchSize", 0);
 
     registerSubsection_("Library", "Library parameters section");
@@ -153,9 +153,9 @@ protected:
     registerSubsection_("MRMMapping", "Parameters for mapping chromatograms to transitions during iRT calibration.");
 
     registerTOPPSubsection_("Debugging", "Debugging");
-    registerOutputFile_("Debugging:irt_mzml", "<file>", "", "Chromatogram mzML containing the iRT peptides", false);
+    registerOutputFile_("Debugging:irt_mzml", "<file>", "", "Chromatogram mzML containing the iRT peptides", "iRT mzML", false);
     setValidFormats_("Debugging:irt_mzml", ListUtils::create<std::string>("mzML"));
-    registerOutputFile_("Debugging:irt_trafo", "<file>", "", "Transformation file for RT transform", false);
+    registerOutputFile_("Debugging:irt_trafo", "<file>", "", "Transformation file for RT transform", "iRT trafo", false);
     setValidFormats_("Debugging:irt_trafo", ListUtils::create<std::string>("trafoXML"));
   }
 

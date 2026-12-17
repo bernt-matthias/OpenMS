@@ -10,11 +10,12 @@
 
 namespace OpenMS
 {
-  ParameterInformation::ParameterInformation(const std::string& n, ParameterTypes t, const std::string& arg, const ParamValue& def, const std::string& desc, bool req, bool adv, const StringList& tag_values) :
+  ParameterInformation::ParameterInformation(const std::string& n, ParameterTypes t, const std::string& arg, const ParamValue& def, const std::string& desc, const std::string& short_desc, bool req, bool adv, const StringList& tag_values) :
     name(n),
     type(t),
     default_value(def),
     description(desc),
+    short_description(short_desc),
     argument(arg),
     required(req),
     advanced(adv),
@@ -32,6 +33,7 @@ namespace OpenMS
     type(NONE),
     default_value(),
     description(),
+    short_description(),
     argument(),
     required(true),
     advanced(false),
@@ -54,6 +56,7 @@ namespace OpenMS
     type = rhs.type;
     default_value = rhs.default_value;
     description = rhs.description;
+    short_description = rhs.short_description;
     argument = rhs.argument;
     required = rhs.required;
     advanced = rhs.advanced;

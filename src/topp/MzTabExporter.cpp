@@ -88,15 +88,15 @@ protected:
 
     void registerOptionsAndFlags_() override
     {
-      registerInputFile_("in", "<file>", "", "Input files used to generate the mzTab file.", false);
+      registerInputFile_("in", "<file>", "", "Input files used to generate the mzTab file.", "Input file", false);
       setValidFormats_("in", ListUtils::create<std::string>("featureXML,featureparquet,consensusXML,consensusparquet,idXML,idparquet,mzid"));
-      registerOutputFile_("out", "<file>", "", "Output file (mzTab)", true);
+      registerOutputFile_("out", "<file>", "", "Output file (mzTab)", "Output file", true);
       setValidFormats_("out", ListUtils::create<std::string>("mzTab"));
       registerFlag_("first_run_inference_only", "Does the first IdentificationRun in the file "
                                                 "only represent (protein) inference results? If so, read peptide information only "
-                                                "from second to last runs.", true);
-      registerFlag_("export_all_psms", "Export all PSMs instead of only the best per spectrum", true);
-      registerStringList_("opt_columns", "<mods>", {"subfeatures"}, "Add optional columns which are not part of the mzTab standard.", false);
+                                                "from second to last runs.", "First run inference only", true);
+      registerFlag_("export_all_psms", "Export all PSMs instead of only the best per spectrum", "Export all PSMs", true);
+      registerStringList_("opt_columns", "<mods>", {"subfeatures"}, "Add optional columns which are not part of the mzTab standard.", "Optional columns", false);
       setValidStrings_("opt_columns", {"subfeatures"});
     }
 
